@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Torts Practice - Midterm, Final, or Both</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{
+  --paper:#F5F6F2; --ink:#1A2433; --ink-2:#4B5563; --rule:#C9CDC4; --rule-soft:#E2E5DE;
+  --blue:#2B4C7E; --blue-soft:#E4EAF4; --green:#2F6B4F; --green-soft:#E3EFE7; --red:#9A3A3A; --red-soft:#F4E3E3;
+  --card:#FFFFFF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#171B21; --ink:#ECEEF1; --ink-2:#A5ACB8; --rule:#3A414C; --rule-soft:#2A3039;
+  --blue:#8FB0E6; --blue-soft:#1F2C40; --green:#7FC3A0; --green-soft:#1C3328; --red:#E39A9A; --red-soft:#3D2222;
+  --card:#1F242C;
+}}
+:root[data-theme="dark"]{
+  --paper:#171B21; --ink:#ECEEF1; --ink-2:#A5ACB8; --rule:#3A414C; --rule-soft:#2A3039;
+  --blue:#8FB0E6; --blue-soft:#1F2C40; --green:#7FC3A0; --green-soft:#1C3328; --red:#E39A9A; --red-soft:#3D2222;
+  --card:#1F242C;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:28px;gap:12px;flex-wrap:wrap}
+header h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
+header .meta{font-size:15px;color:var(--ink-2)}
+.progress{height:4px;background:var(--rule-soft);margin:0 0 32px;position:relative}
+.progress > i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);transition:width .25s}
+.q{display:grid;grid-template-columns:72px 1fr;gap:0 16px}
+.num{font-size:56px;line-height:1;font-weight:500;color:var(--ink);letter-spacing:-.03em;margin-top:-4px}
+.num small{display:block;font-size:14px;color:var(--ink-2);letter-spacing:0;margin-top:10px;line-height:1.3}
+.body{min-width:0}
+.prompt{font-size:21px;line-height:1.45;margin:0 0 22px}
+.opts{list-style:none;margin:0;padding:0}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule-soft);padding:13px 6px;font:inherit;color:inherit;cursor:pointer;border-radius:4px}
+.opt:last-child{border-bottom:1px solid var(--rule-soft)}
+.opt:hover:not(:disabled){background:var(--blue-soft)}
+.opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.opt .l{font-weight:600;color:var(--ink-2)}
+.opt.correct{background:var(--green-soft)} .opt.correct .l{color:var(--green)}
+.opt.wrong{background:var(--red-soft)} .opt.wrong .l{color:var(--red)}
+.opt:disabled{cursor:default}
+.verdict{margin:22px 0 0;padding:16px 18px;border-left:3px solid var(--blue);background:var(--card);border-radius:0 6px 6px 0}
+.verdict.ok{border-color:var(--green)} .verdict.bad{border-color:var(--red)}
+.verdict b{display:block;margin-bottom:4px;font-weight:600}
+.verdict.ok b{color:var(--green)} .verdict.bad b{color:var(--red)}
+.verdict p{margin:0;font-size:17.5px;color:var(--ink-2)}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center}
+button.btn{font:inherit;font-size:17px;padding:10px 18px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--ink)}
+button.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.kbd{margin-left:auto;font-size:14px;color:var(--ink-2)}
+.hidden{display:none}
+/* results */
+.score{font-size:72px;line-height:1;font-weight:500;letter-spacing:-.03em;margin:8px 0 4px}
+.score small{font-size:22px;color:var(--ink-2);letter-spacing:0;font-weight:400}
+.topics{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.topics li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-soft);font-size:17px}
+.topics li span:last-child{color:var(--ink-2)}
+.topics li.weak span:last-child{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:24px 0}
+.grid button{font:inherit;font-size:15px;padding:8px 0;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.grid button.ok{background:var(--green-soft);border-color:var(--green)} .grid button.bad{background:var(--red-soft);border-color:var(--red)}
+.grid button:focus-visible{outline:2px solid var(--blue)}
+.intro p{font-size:18px;color:var(--ink-2);margin:0 0 14px}
+@media (max-width:520px){
+  body{font-size:17.5px} main{padding:20px 16px 60px}
+  .q{grid-template-columns:1fr;gap:10px}
+  .num{font-size:40px;display:flex;align-items:baseline;gap:12px} .num small{margin:0}
+  .prompt{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){ .progress > i{transition:none} }
+
+.disclaimer{margin:0 0 22px}
+.disclaimer mark{background:var(--hl);color:var(--hl-ink);padding:3px 8px;border-radius:4px;font-size:16px;font-weight:600;line-height:1.7;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root{--hl:#FFE58A;--hl-ink:#3A2E00;--warn:#B45309}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--hl:#5C4A00;--hl-ink:#FFF3C4;--warn:#F5B76B} }
+:root[data-theme="dark"]{--hl:#5C4A00;--hl-ink:#FFF3C4;--warn:#F5B76B}
+.timerbox{margin:22px 0 4px;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.timerbox legend{font-weight:600;padding:0 6px;font-size:17px}
+.timerbox label{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:17px;cursor:pointer;flex-wrap:wrap}
+.timerbox input[type=radio]{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.timerbox .hint{color:var(--ink-2);font-size:15px}
+.timerbox input[type=number]{font:inherit;font-size:16px;width:78px;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);margin-left:10px;padding:2px 8px;border:1px solid var(--rule);border-radius:999px;font-size:15px}
+.clock.low{color:var(--warn);border-color:var(--warn)}
+.timeup{color:var(--warn);font-weight:600;margin:6px 0 0}
+
+
+.choose{margin:22px 0 4px;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.choose legend{font-weight:600;padding:0 6px;font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-block;padding:8px 16px;border:1px solid var(--rule);border-radius:999px;font-size:17px;background:var(--paper)}
+.seg input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.seg small{color:inherit;opacity:.7;font-size:14px;margin-left:4px}
+.count{margin:16px 0 0;font-size:17px;color:var(--ink-2)}
+.count b{color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:17px;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.scenario{margin:0 0 22px;padding:14px 16px;background:var(--card);border:1px solid var(--rule);border-radius:8px;font-size:18px;line-height:1.5}
+.scenario .tag{display:block;font-size:14px;color:var(--ink-2);margin-bottom:6px;font-weight:600;letter-spacing:.02em}
+.why{margin:14px 0 0;padding:0;list-style:none}
+.why li{display:grid;grid-template-columns:26px 1fr;gap:6px;font-size:16.5px;color:var(--ink-2);padding:5px 0;border-top:1px solid var(--rule-soft)}
+.why li b{display:inline;margin:0;color:var(--red);font-weight:600}
+.why-h{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.chip{display:inline-block;font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--ink-2);vertical-align:2px;font-weight:400}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Torts Practice - Midterm, Final, or Both</h1>
+  <div class="meta"><span id="meta"></span><span class="clock hidden" id="clock" role="timer" aria-live="off"></span></div>
+</header>
+
+<section id="intro" class="intro">
+  <p class="disclaimer"><mark>AI generated based off course material, use at own risk</mark></p>
+  <p>Every practice question in one place. Midterm covers the intentional torts plus negligence duty and breach. Final covers what came after: cause in fact, proximate cause, duty to act, NIED, premises and professionals, defenses and apportionment, vicarious and strict liability, and damages. One credited response per question.</p>
+  <p>Some final questions share a scenario: read it once and answer each question about it. After each answer you get the explanation and a note on why each wrong choice is wrong. Your place is saved in this browser if you close the tab.</p>
+  <fieldset class="choose">
+    <legend>Exam</legend>
+    <div class="seg" id="exam">
+      <label><input type="radio" name="exam" value="mid"><span>Midterm only<small id="c-mid"></small></span></label>
+      <label><input type="radio" name="exam" value="fin" checked><span>Final only<small id="c-fin"></small></span></label>
+      <label><input type="radio" name="exam" value="both"><span>Both<small id="c-both"></small></span></label>
+    </div>
+  </fieldset>
+  <fieldset class="choose">
+    <legend>Difficulty</legend>
+    <div class="seg" id="diff">
+      <label><input type="checkbox" name="diff" value="easy" checked><span>Easy<small id="c-easy"></small></span></label>
+      <label><input type="checkbox" name="diff" value="hard" checked><span>Hard<small id="c-hard"></small></span></label>
+      <label><input type="checkbox" name="diff" value="xhard" checked><span>Extra hard<small id="c-xhard"></small></span></label>
+    </div>
+    <label class="toggle"><input type="checkbox" id="showtopic"> Show the topic with each question</label>
+  </fieldset>
+  <p class="count" id="count"></p>
+  <fieldset class="timerbox">
+    <legend>Timer</legend>
+    <label><input type="radio" name="tmode" value="none" checked> No timer</label>
+    <label><input type="radio" name="tmode" value="per"> 1 minute per question <span class="hint" id="perhint"></span></label>
+    <label><input type="radio" name="tmode" value="custom"> Custom: <input type="number" id="custommin" min="1" max="999" step="1" aria-label="Custom minutes"> minutes total <span class="hint">(e.g. for accommodations)</span></label>
+  </fieldset>
+  <div class="actions">
+    <button class="btn" id="shuffle">Shuffle and start</button>
+    <button class="btn ghost" id="start">Start in order</button>
+    <button class="btn ghost hidden" id="resume">Resume</button>
+  </div>
+  <div class="actions" style="margin-top:14px">
+    <label for="from" style="color:var(--ink-2);font-size:17px">Or start in order from question</label>
+    <input id="from" type="number" min="1" value="1" style="font:inherit;font-size:17px;width:80px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)">
+    <button class="btn ghost" id="startfrom">Go</button>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="progress"><i id="bar" style="width:0%"></i></div>
+  <div class="q">
+    <div class="num" id="num"></div>
+    <div class="body">
+      <div class="scenario hidden" id="scenario"></div>
+      <p class="prompt" id="prompt"></p>
+      <ul class="opts" id="opts"></ul>
+      <div class="verdict hidden" id="verdict"><b id="vhead"></b><p id="vtext"></p><div id="vwhy"></div></div>
+      <div class="actions">
+        <button class="btn hidden" id="next">Next question</button>
+        <button class="btn ghost" id="quit">Finish early</button>
+        <span class="kbd">Enter for next</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="hidden">
+  <div class="score" id="scoreline"></div>
+  <p id="scoretext" style="color:var(--ink-2);margin:0"></p>
+  <p class="timeup hidden" id="timeup"></p>
+  <ul class="topics" id="topics"></ul>
+  <p style="margin:26px 0 6px;color:var(--ink-2);font-size:16px">Jump back to any question to review it.</p>
+  <div class="grid" id="grid"></div>
+  <div class="actions">
+    <button class="btn" id="again">Start over</button>
+    <button class="btn ghost" id="missed">Retry missed only</button>
+  </div>
+</section>
+</main>
+
+<script src="questions.js"></script>
+<script>
+const LETTERS = ["A","B","C","D","E"];
+const KEY = "torts-quiz-combined-v1";
+const EXAM = {mid:"Midterm", fin:"Final"};
+const DIFF = {easy:"Easy", hard:"Hard", xhard:"Extra hard"};
+let order = [], idx = 0, answers = {}, done = false, showTopic = false;
+let timeLeft = null, timedOut = false, tick = null, lastTick = 0;
+
+const $ = id => document.getElementById(id);
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({order, idx, answers, timeLeft, done, showTopic})); }catch(e){} }
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s && Array.isArray(s.order) && s.order.length && s.order.every(i=>Number.isInteger(i)&&i>=0&&i<Q.length)) return s; }catch(e){} return null; }
+function clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+function show(id){ for(const s of ["intro","quiz","results"]) $(s).classList.toggle("hidden", s!==id); window.scrollTo({top:0}); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function paras(s){ return s.split("\n\n").map(esc).join("<br><br>"); }
+
+/* ---------- selection ---------- */
+function exam(){ const r=document.querySelector('input[name="exam"]:checked'); return r?r.value:"fin"; }
+function diffs(){ return [...document.querySelectorAll('input[name="diff"]:checked')].map(x=>x.value); }
+function selected(){
+  const e=exam(), d=diffs();
+  const keep = Q.map((q,i)=>i).filter(i=>(e==="both"||Q[i].m===e) && d.includes(Q[i].d));
+  // in order: midterm before final, then easy, hard, extra hard; scenario sets stay together
+  const rank = i => (Q[i].m==="mid"?0:3) + ({easy:0,hard:1,xhard:2})[Q[i].d];
+  return keep.sort((a,b)=>rank(a)-rank(b) || a-b);
+}
+function units(list){ // group consecutive scenario questions into one unit
+  const u=[]; list.forEach(i=>{ const g=Q[i].g; const last=u[u.length-1]; if(g && last && Q[last[0]].g===g) last.push(i); else u.push([i]); }); return u;
+}
+function refreshCounts(){
+  const n = (f)=>Q.filter(f).length, d=diffs(), e=exam();
+  $("c-mid").textContent = n(q=>q.m==="mid"&&d.includes(q.d));
+  $("c-fin").textContent = n(q=>q.m==="fin"&&d.includes(q.d));
+  $("c-both").textContent = n(q=>d.includes(q.d));
+  for(const k of ["easy","hard","xhard"]) $("c-"+k).textContent = n(q=>q.d===k&&(e==="both"||q.m===e));
+  const s = selected().length;
+  $("count").innerHTML = s ? `<b>${s}</b> question${s>1?"s":""} selected.` : "Pick at least one difficulty.";
+  $("from").max = Math.max(1,s);
+  for(const id of ["start","shuffle","startfrom"]) $(id).disabled = !s;
+  updateHints(s);
+}
+document.querySelectorAll('input[name="exam"],input[name="diff"]').forEach(x=>x.addEventListener("change",refreshCounts));
+
+/* ---------- timer ---------- */
+function mode(){ const r=document.querySelector('input[name="tmode"]:checked'); return r?r.value:"none"; }
+function minutesFor(n){
+  const m = mode();
+  if(m==="per") return n;
+  if(m==="custom"){ const v=parseFloat($("custommin").value); return (isFinite(v)&&v>0)? v : null; }
+  return null;
+}
+function fmt(ms){ const s=Math.max(0,Math.ceil(ms/1000)); const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), x=s%60;
+  return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(x).padStart(2,"0"); }
+function paintClock(){
+  const c=$("clock");
+  if(timeLeft===null || done){ c.classList.add("hidden"); return; }
+  c.classList.remove("hidden"); c.textContent = fmt(timeLeft)+" left";
+  c.classList.toggle("low", timeLeft <= 5*60*1000);
+  c.setAttribute("aria-label", "Time remaining "+fmt(timeLeft));
+}
+function startClock(){
+  stopClock(); if(timeLeft===null || done) return;
+  lastTick = Date.now(); paintClock();
+  tick = setInterval(()=>{
+    const now=Date.now(); timeLeft -= (now-lastTick); lastTick=now;
+    if(timeLeft<=0){ timeLeft=0; timedOut=true; paintClock(); stopClock(); finish(); return; }
+    paintClock(); save();
+  }, 250);
+}
+function stopClock(){ if(tick){ clearInterval(tick); tick=null; } }
+let customTouched=false;
+function updateHints(s){
+  $("perhint").textContent = `(${s} min for this selection; scales to the questions you attempt)`;
+  if(!customTouched) $("custommin").value = Math.max(1,Math.round(s*1.5));
+}
+document.querySelectorAll('input[name="tmode"]').forEach(r=>r.addEventListener("change",()=>{ if(mode()==="custom") $("custommin").focus(); }));
+$("custommin").addEventListener("focus",()=>{ document.querySelector('input[name="tmode"][value="custom"]').checked=true; });
+$("custommin").addEventListener("input",()=>{ customTouched=true; });
+
+/* ---------- quiz ---------- */
+function begin(ord, start){
+  if(!ord.length) return;
+  order = ord; idx = start||0; answers = {}; done=false; timedOut=false; showTopic=$("showtopic").checked;
+  const mins = minutesFor(order.length - idx);
+  if(mode()==="custom" && mins===null){ $("custommin").focus(); return; }
+  timeLeft = mins===null ? null : mins*60*1000;
+  save(); render(); show("quiz"); startClock();
+}
+function shuffled(list){
+  const u = units(list);
+  for(let i=u.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [u[i],u[j]]=[u[j],u[i]]; }
+  return u.flat();
+}
+
+function render(){
+  const qi = order[idx], q = Q[qi];
+  $("meta").textContent = done ? `Reviewing ${idx+1} of ${order.length}` : `Question ${idx+1} of ${order.length}`;
+  $("bar").style.width = (idx/order.length*100)+"%";
+  $("num").innerHTML = showTopic ? `${idx+1}<small>${esc(q.t)}<br>${EXAM[q.m]} · ${DIFF[q.d]}</small>` : `${idx+1}`;
+  const sc = $("scenario");
+  if(q.g){
+    const sib = order.filter(i=>Q[i].g===q.g);
+    sc.innerHTML = `<span class="tag">Scenario · question ${sib.indexOf(qi)+1} of ${sib.length} on these facts</span>${paras(P[q.g])}`;
+    sc.classList.remove("hidden");
+  } else sc.classList.add("hidden");
+  $("prompt").innerHTML = paras(q.q);
+  const ul = $("opts"); ul.innerHTML = "";
+  q.o.forEach((text,i)=>{
+    const li = document.createElement("li");
+    const b = document.createElement("button"); b.className="opt"; b.type="button";
+    b.innerHTML = `<span class="l">${LETTERS[i]}</span><span>${esc(text)}</span>`;
+    b.addEventListener("click", ()=>answer(i));
+    li.appendChild(b); ul.appendChild(li);
+  });
+  $("verdict").classList.add("hidden"); $("next").classList.add("hidden");
+  $("quit").textContent = done ? "Back to results" : "Finish early";
+  if(answers[qi] !== undefined) reveal(answers[qi]);
+  else if(done) reveal(null);
+}
+function answer(i){ if(done) return; const qi = order[idx]; if(answers[qi] !== undefined) return; answers[qi]=i; save(); reveal(i); }
+function reveal(i){
+  const qi = order[idx], q = Q[qi];
+  const btns = $("opts").querySelectorAll(".opt");
+  btns.forEach((b,k)=>{ b.disabled=true; if(k===q.a) b.classList.add("correct"); else if(k===i) b.classList.add("wrong"); });
+  const ok = i===q.a;
+  const v = $("verdict"); v.className = "verdict " + (ok?"ok":"bad");
+  $("vhead").textContent = i===null ? `Unanswered. The answer is ${LETTERS[q.a]}.` : ok ? "Correct." : `Not quite. The answer is ${LETTERS[q.a]}.`;
+  $("vtext").textContent = q.e;
+  const w = $("vwhy"); w.innerHTML = "";
+  if(q.x){
+    const items = q.x.map((n,k)=>k===q.a?"":`<li><b>${LETTERS[k]}</b><span>${esc(n)}</span></li>`).join("");
+    w.innerHTML = `<p class="why-h">Why the others are wrong</p><ul class="why">${items}</ul>`;
+  }
+  const n = $("next"); n.classList.remove("hidden");
+  n.textContent = idx === order.length-1 ? (done?"Back to results":"See results") : "Next question";
+  n.focus({preventScroll:true});
+}
+function next(){ if(idx < order.length-1){ idx++; save(); render(); window.scrollTo({top:0}); } else finish(); }
+function finish(){
+  stopClock(); done = true; save(); paintClock();
+  const answered = order.filter(qi=>answers[qi]!==undefined);
+  const right = answered.filter(qi=>answers[qi]===Q[qi].a).length;
+  const unanswered = order.length - answered.length;
+  $("meta").textContent = "Results";
+  const denom = timedOut ? order.length : answered.length;
+  $("scoreline").innerHTML = `${right}<small> / ${denom}</small>`;
+  const pct = denom ? Math.round(right/denom*100) : 0;
+  $("scoretext").textContent = denom ? (timedOut ? `${pct}% of the questions in this run.` : `${pct}% on the questions you answered.`) : "You didn't answer any questions.";
+  const tu=$("timeup");
+  if(timedOut){ tu.classList.remove("hidden"); tu.textContent = unanswered ? `Time ran out with ${unanswered} question${unanswered>1?"s":""} unanswered (counted as wrong).` : "Time ran out just as you finished."; }
+  else tu.classList.add("hidden");
+  const scored = timedOut ? order : answered;
+  const mixed = new Set(order.map(qi=>Q[qi].m)).size>1;
+  const t = {};
+  scored.forEach(qi=>{ const k=Q[qi].t+(mixed?"\u0000"+Q[qi].m:""); t[k]=t[k]||{r:0,n:0}; t[k].n++; if(answers[qi]===Q[qi].a) t[k].r++; });
+  const ul = $("topics"); ul.innerHTML="";
+  Object.keys(t).sort((a,b)=>(t[a].r/t[a].n)-(t[b].r/t[b].n) || t[b].n-t[a].n).forEach(k=>{
+    const [name,m] = k.split("\u0000");
+    const li=document.createElement("li"); if(t[k].r/t[k].n < .6) li.classList.add("weak");
+    li.innerHTML=`<span>${esc(name)}${m?`<span class="chip">${EXAM[m]}</span>`:""}</span><span>${t[k].r} of ${t[k].n}</span>`; ul.appendChild(li);
+  });
+  const g = $("grid"); g.innerHTML="";
+  order.forEach((qi,k)=>{
+    const b=document.createElement("button"); b.textContent=k+1;
+    if(answers[qi]!==undefined) b.classList.add(answers[qi]===Q[qi].a?"ok":"bad");
+    b.addEventListener("click",()=>{ idx=k; render(); show("quiz"); });
+    g.appendChild(b);
+  });
+  $("missed").classList.toggle("hidden", answered.length === right && !timedOut);
+  show("results");
+}
+
+$("start").addEventListener("click", ()=>begin(selected()));
+$("shuffle").addEventListener("click", ()=>begin(shuffled(selected())));
+$("startfrom").addEventListener("click", ()=>{ const s=selected(); let n=parseInt($("from").value,10); if(isNaN(n)) n=1; n=Math.min(Math.max(n,1),s.length); begin(s, n-1); });
+$("resume").addEventListener("click", ()=>{ const s=load(); if(s){ order=s.order; idx=Math.min(s.idx||0,order.length-1); answers=s.answers||{}; showTopic=!!s.showTopic; timeLeft=(typeof s.timeLeft==="number")?s.timeLeft:null; done=!!s.done; timedOut=false; if(done){ finish(); } else { render(); show("quiz"); startClock(); } } });
+$("next").addEventListener("click", next);
+$("quit").addEventListener("click", ()=>{ if(done) show("results"); else finish(); });
+$("again").addEventListener("click", ()=>{ stopClock(); clear(); timeLeft=null; done=false; paintClock(); show("intro"); $("meta").textContent=`${Q.length} questions`; $("resume").classList.add("hidden"); refreshCounts(); });
+$("missed").addEventListener("click", ()=>{ const m = order.filter(qi=>answers[qi]===undefined || answers[qi]!==Q[qi].a); if(m.length) begin(m); });
+document.addEventListener("keydown", e=>{
+  if($("quiz").classList.contains("hidden")) return;
+  if(e.target && e.target.tagName==="INPUT") return;
+  const k = e.key.toUpperCase();
+  const btns=$("opts").querySelectorAll(".opt");
+  if(k.length===1 && LETTERS.indexOf(k)>-1 && LETTERS.indexOf(k)<btns.length){ const b=btns[LETTERS.indexOf(k)]; if(!b.disabled) b.click(); }
+  else if(e.key==="Enter" && !$("next").classList.contains("hidden")){ e.preventDefault(); next(); }
+});
+
+$("meta").textContent = `${Q.length} questions`;
+refreshCounts();
+const saved = load();
+if(saved && (Object.keys(saved.answers||{}).length || saved.timeLeft)){ $("resume").classList.remove("hidden"); }
+</script>
+</body>
+</html>

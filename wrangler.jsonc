@@ -1,0 +1,10 @@
+{
+  // Static site served by Cloudflare Workers (no build step).
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "torts",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}
