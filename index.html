@@ -296,6 +296,13 @@ nav a[aria-current]{background:#fff;color:#2350d8;box-shadow:0 -4px 0 #08101f in
 .timer.low{color:#ff3b4a;text-shadow:3px 3px 0 #08101f}
 .chibi.face img{width:58px;height:58px;object-fit:cover;object-position:50% 20%;border:3px solid #08101f;transform:rotate(-4deg);background:#2350d8}
 .done .why li{color:#fff}
+.say{grid-template-columns:128px minmax(0,1fr)!important}
+.say .face{width:128px!important}
+.say .nm{position:relative!important;left:auto!important;bottom:auto!important;display:inline-block;margin-top:10px;max-width:124px;white-space:normal!important;line-height:1.15;text-align:left}
+@media(max-width:600px){.say{grid-template-columns:84px minmax(0,1fr)!important}.say .face{width:84px!important}.say .nm{max-width:84px}}
+.src{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed #33415e;font-size:14px;color:#c9c9c9}
+.src b{color:#fff}
+.hint .src{border-top-color:rgba(255,255,255,.3);color:#d3f1df}
 
 </style>
 </head>
@@ -316,9 +323,9 @@ nav a[aria-current]{background:#fff;color:#2350d8;box-shadow:0 -4px 0 #08101f in
   <div class="grp">
    <span class="lbl" id="l-topic">Questions from</span>
    <div class="seg" role="group" aria-labelledby="l-topic">
-    <button data-t="mid" aria-pressed="false">Midterm <span class="n" id="n-mid"></span></button>
-    <button data-t="fin" aria-pressed="true">Final <span class="n" id="n-fin"></span></button>
-    <button data-t="both" aria-pressed="false">Both <span class="n" id="n-both"></span></button>
+    <button data-t="mid" aria-pressed="false">Midterm only <span class="n" id="n-mid"></span></button>
+    <button data-t="fin" aria-pressed="true">Final only <span class="n" id="n-fin"></span></button>
+    <button data-t="both" aria-pressed="false">Final (all) <span class="n" id="n-both"></span></button>
    </div>
   </div>
   <div class="grp">
@@ -462,6 +469,7 @@ function stat(){
  $('#grid').innerHTML=deck.map((n,k)=>{let c=[];if(revealed(k)&&ans[k]!=null)c.push(ans[k]===Q[n].a?'ok':'no');else if(done)c.push('no');else if(ans[k]!=null)c.push('an');if(flags.has(ID[n]))c.push('fl');if(k===cur&&(review||!done))c.push('cur');return `<button class="${c.join(' ')}" data-k="${k}" aria-label="Question ${k+1}${flags.has(ID[n])?', flagged':''}">${k+1}</button>`}).join('');
  $('#grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{sfx('move');cur=+b.dataset.k;if(done)review=true;show()});
 }
+function srcLine(q,lab='Sources'){const r=(typeof SRC!=='undefined'&&SRC[q.t])||null;const parts=[`Outline and Pre-Outline: ${esc(q.t)}`];if(r){if(r.l)parts.push(r.l);if(r.s)parts.push(r.s);if(r.u)parts.push('Underwood '+r.u)}return `<span class="src"><b>${lab}:</b> ${parts.join(' · ')}</span>`}
 function whyList(q,pm,skip){if(!q.x)return '';const items=pm.map((oi,k)=>oi===q.a||oi===skip?'':`<li><span class="k">${LET[k]}</span><span>${esc(q.x[oi])}</span></li>`).join('');return items?`<p class="whyh">Why the others are wrong</p><ul class="why">${items}</ul>`:''}
 function show(){
  disarm();
@@ -485,11 +493,11 @@ function show(){
  const n=deck[cur],q=Q[n],rv=revealed(cur),a=ans[cur],last=cur===deck.length-1,pm=P[cur],AL=LET[pm.indexOf(q.a)];
  const fl=flags.has(ID[n]);
  let fb='';
- if(rv){const ok=a===q.a,md=a==null?'blank':ok?'ok':'no';if(!LS[cur])LS[cur]=pickL(LINES[md]);fb=say(judge(ok?'ok':'no'),JN,LS[cur],`<p><b class="${ok?'ok':'no'}">${a==null?'Not answered. Answer: '+AL+'.':ok?'Right.':'Not quite. Answer: '+AL+'.'}</b> ${esc(q.e)}</p>${whyList(q,pm)}<span class="ref">Topic: ${esc(q.t)}</span>`,'fb '+md)}
+ if(rv){const ok=a===q.a,md=a==null?'blank':ok?'ok':'no';if(!LS[cur])LS[cur]=pickL(LINES[md]);fb=say(judge(ok?'ok':'no'),JN,LS[cur],`<p><b class="${ok?'ok':'no'}">${a==null?'Not answered. Answer: '+AL+'.':ok?'Right.':'Not quite. Answer: '+AL+'.'}</b> ${esc(q.e)}</p>${whyList(q,pm)}${srcLine(q)}`,'fb '+md)}
  let scen='';
  if(q.g){const sib=deck.filter(m=>Q[m].g===q.g);scen=`<div class="scen"><b>Facts for question${sib.length>1?`s ${deck.indexOf(sib[0])+1}–${deck.indexOf(sib[sib.length-1])+1}`:` ${cur+1}`}</b>${paras(SCEN[q.g])}</div>`}
  let hint='';
- if(H[cur]&&!rv){const xo=X[cur],xl=LET[pm.indexOf(xo)];hint=say(counsel(),AN,H[cur]>1?HL2[cur%3]:HL[cur%3],`<p><b>The issue:</b> ${esc(q.t)}. Check that part of your outline.</p>${H[cur]>1?`<p class="more"><b>Cross off ${xl}.</b> ${q.x?esc(q.x[xo]):'It doesn\'t fit the rule.'}</p>`:`<button class="link" id="more">A little more help</button>`}`,'hint'+(H[cur]>1?' h2':''))}
+ if(H[cur]&&!rv){const xo=X[cur],xl=LET[pm.indexOf(xo)];hint=say(counsel(),AN,H[cur]>1?HL2[cur%3]:HL[cur%3],`<p><b>The issue:</b> ${esc(q.t)}.</p>${H[cur]>1?`<p class="more"><b>Cross off ${xl}.</b> ${q.x?esc(q.x[xo]):'It doesn\'t fit the rule.'}</p>`:`<button class="link" id="more">A little more help</button>`}${srcLine(q,'Where to look')}`,'hint'+(H[cur]>1?' h2':''))}
  let nextBtn;
  if(done)nextBtn=last?`<button class="btn" id="toRes">Results</button>`:`<button class="btn" id="next">Next</button>`;
  else if(last)nextBtn=`<button class="btn" id="fin">${mode==='end'?'Submit all':'Finish'}</button>`;
