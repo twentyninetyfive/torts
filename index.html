@@ -304,6 +304,12 @@ nav a[aria-current]{background:#fff;color:#2350d8;box-shadow:0 -4px 0 #08101f in
 .src b{color:#fff}
 .hint .src{border-top-color:rgba(255,255,255,.3);color:#d3f1df}
 
+/* per-question notes */
+.note{margin-top:14px}
+.note label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:#08101f}
+.note textarea{display:block;width:100%;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:2px solid #08101f;border-radius:0;background:#fff;color:#08101f;resize:vertical;min-height:72px}
+.note textarea:focus{outline:3px solid #2350d8;outline-offset:1px}
+.note small{display:block;margin-top:4px;font-size:12px;color:#5b6475}
 </style>
 </head>
 <body>
@@ -335,6 +341,7 @@ nav a[aria-current]{background:#fff;color:#2350d8;box-shadow:0 -4px 0 #08101f in
     <button data-t="flag" aria-pressed="false">Flagged <span class="n" id="fc">0</span></button>
    </div>
    <div class="mini"><button class="link" id="resetMiss">Reset missed</button><span aria-hidden="true">·</span><button class="link" id="resetFlag">Clear flags</button></div>
+   <div class="mini"><button class="link" id="copyNotes">Copy notes for Claude (<span id="nc">0</span>)</button><span aria-hidden="true">·</span><button class="link" id="clearNotes">Clear notes</button></div>
   </div>
   <div class="grp">
    <span class="lbl"><label for="len">Length</label> and grading</span>
@@ -402,6 +409,9 @@ const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i)
 const ID=Q.map(q=>hash(q.q+'|'+q.o.join('|')));
 const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}};
 let missed=load('torts-missed'),flags=load('torts-flags');
+let NOTES={};try{NOTES=JSON.parse(localStorage.getItem('torts-notes')||'{}')||{}}catch(e){}
+const NOPEN={};
+const saveNotes=()=>{try{localStorage.setItem('torts-notes',JSON.stringify(NOTES))}catch(e){};const c=Object.keys(NOTES).length;const el=$('#nc');if(el)el.textContent=c};
 const save=()=>{try{localStorage.setItem('torts-missed',JSON.stringify([...missed]));localStorage.setItem('torts-flags',JSON.stringify([...flags]))}catch(e){};const live=new Set(ID);$('#mc').textContent=[...missed].filter(x=>live.has(x)).length;$('#fc').textContent=[...flags].filter(x=>live.has(x)).length};
 let dsel='any',tlim='none',limitMs=0,RES=null,QT=[],NUDGED=[],qT0=0,qArm=-1,nudgeT=null,LS=[],H=[],P=[],X=[],topic='fin',deck=[],ans=[],cur=0,mode='go',done=false,review=false,t0=0,tick=null,elapsed=0,acc=0,paused=false,timedOut=false;
 
@@ -492,6 +502,8 @@ function show(){
  }
  const n=deck[cur],q=Q[n],rv=revealed(cur),a=ans[cur],last=cur===deck.length-1,pm=P[cur],AL=LET[pm.indexOf(q.a)];
  const fl=flags.has(ID[n]);
+ const nHas=!!NOTES[ID[n]],nOpen=!!(NOPEN[ID[n]]??nHas);
+ const nFocus=document.activeElement&&document.activeElement.id==='note';
  let fb='';
  if(rv){const ok=a===q.a,md=a==null?'blank':ok?'ok':'no';if(!LS[cur])LS[cur]=pickL(LINES[md]);fb=say(judge(ok?'ok':'no'),JN,LS[cur],`<p><b class="${ok?'ok':'no'}">${a==null?'Not answered. Answer: '+AL+'.':ok?'Right.':'Not quite. Answer: '+AL+'.'}</b> ${esc(q.e)}</p>${whyList(q,pm)}${srcLine(q)}`,'fb '+md)}
  let scen='';
@@ -503,8 +515,10 @@ function show(){
  else if(last)nextBtn=`<button class="btn" id="fin">${mode==='end'?'Submit all':'Finish'}</button>`;
  else nextBtn=`<button class="btn" id="next">Next</button>`;
  const chibi=!rv&&NUDGED[cur]&&!H[cur]&&!done?`<button class="chibi ${NUDGED[cur]===1?'pop':''}" id="chibi" aria-label="Anita says: ask me! Open a hint"><img src="img/anita-chibi.webp" alt="" onerror="this.onerror=null;this.src='img/anita-happy-closed.webp';this.parentNode.classList.add('face')"></button>`:'';
- box.innerHTML=`<div class="qhead"><span class="qtags"><span class="qtag ${q.m}">${EXAM[q.m]}</span>${rv?`<span class="diff ${q.d}">${DIFF[q.d]}</span>`:''}</span><span class="qtools">${chibi}${rv?'':`<button class="flag" id="hint" aria-expanded="${!!H[cur]}">${H[cur]?'Hide hint':'Hint'}</button>`}<button class="flag" id="flag" aria-pressed="${fl}">${FLAG}${fl?'Flagged':'Flag'}</button></span></div><div class="qscroll" id="qs">${scen}<div class="qtext">${paras(q.q)}</div>${hint}<div class="opts">${pm.map((oi,k)=>{let c='opt';if(rv){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(oi===a)c+=' sel';return `<button class="${c}" data-k="${oi}" ${rv?'disabled':''}><span class="k">${LET[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>${fb}<div id="warn"></div></div><div class="qfoot"><div class="nav2"><div class="pn"><button class="btn ghost" id="prev" ${cur?'':'disabled'}>Previous</button>${nextBtn}</div></div>${!done&&!last?`<div class="finrow"><button class="link endlink" id="fin">${mode==='end'?'Submit all and end round':'End round now'}</button></div>`:''}</div>`;
+ box.innerHTML=`<div class="qhead"><span class="qtags"><span class="qtag ${q.m}">${EXAM[q.m]}</span>${rv?`<span class="diff ${q.d}">${DIFF[q.d]}</span>`:''}</span><span class="qtools">${chibi}${rv?'':`<button class="flag" id="hint" aria-expanded="${!!H[cur]}">${H[cur]?'Hide hint':'Hint'}</button>`}<button class="flag" id="noteb" aria-expanded="${nOpen}" aria-controls="notebox">${nHas?'Note ✓':'Note'}</button><button class="flag" id="flag" aria-pressed="${fl}">${FLAG}${fl?'Flagged':'Flag'}</button></span></div><div class="qscroll" id="qs">${scen}<div class="qtext">${paras(q.q)}</div>${hint}<div class="opts">${pm.map((oi,k)=>{let c='opt';if(rv){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(oi===a)c+=' sel';return `<button class="${c}" data-k="${oi}" ${rv?'disabled':''}><span class="k">${LET[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>${fb}${nOpen?`<div class="note" id="notebox"><label for="note">Your note on this question</label><textarea id="note" rows="3" placeholder="What's wrong or unclear? e.g. Is a broken leg really serious bodily injury here?">${esc(NOTES[ID[n]]||'')}</textarea><small>Saved on this device as you type. Use “Copy notes for Claude” in the sidebar to send them all at once.</small></div>`:''}<div id="warn"></div></div><div class="qfoot"><div class="nav2"><div class="pn"><button class="btn ghost" id="prev" ${cur?'':'disabled'}>Previous</button>${nextBtn}</div></div>${!done&&!last?`<div class="finrow"><button class="link endlink" id="fin">${mode==='end'?'Submit all and end round':'End round now'}</button></div>`:''}</div>`;
  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ $('#noteb').onclick=()=>{NOPEN[ID[n]]=!nOpen;show();if(!nOpen)$('#note').focus()};
+ const nt=$('#note');if(nt){nt.oninput=()=>{const v=nt.value.trim();if(v)NOTES[ID[n]]=nt.value;else delete NOTES[ID[n]];saveNotes();$('#noteb').textContent=v?'Note ✓':'Note'};if(nFocus){nt.focus();nt.selectionStart=nt.selectionEnd=nt.value.length}}
  $('#chibi')&&($('#chibi').onclick=()=>{H[cur]=1;sfx('hint');show()});
  if(NUDGED[cur]===1)NUDGED[cur]=2;
  armNudge();
@@ -543,8 +557,12 @@ $('#pause').onclick=pause;$('#resume').onclick=resume;
 $('#start').onclick=()=>live()?guard(()=>{}):begin();
 function confirm2(btn,label,act){let t;btn.onclick=()=>{sfx(btn.dataset.armed?'wrong':'flag');if(btn.dataset.armed){clearTimeout(t);delete btn.dataset.armed;btn.textContent=label;act();return}btn.dataset.armed=1;btn.textContent='Are you sure?';t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=label},4000)}}
 confirm2($('#resetMiss'),'Reset missed',()=>{missed.clear();save();if(topic==='miss')ready()});
+function notesText(){const ids=Object.keys(NOTES);const out=[`Torts practice feedback: ${ids.length} note${ids.length===1?'':'s'}`];ids.forEach((id,k)=>{const i=ID.indexOf(id);out.push('');if(i<0){out.push(`${k+1}. (question has since been edited) [id ${id}]`,`Note: ${NOTES[id].trim()}`);return}const q=Q[i];out.push(`${k+1}. [${q.t} · ${EXAM[q.m]} · ${DIFF[q.d]}] [id ${id}]`);if(q.g&&typeof SCEN!=='undefined'&&SCEN[q.g])out.push(`Facts: ${SCEN[q.g]}`);out.push(`Q: ${q.q}`,`Options: ${q.o.map((o,j)=>(j===q.a?'*':'')+o).join(' | ')}`,`Explanation: ${q.e}`,`Note: ${NOTES[id].trim()}`)});return out.join('\n')}
+$('#copyNotes').onclick=async()=>{const b=$('#copyNotes'),old=b.innerHTML;if(!Object.keys(NOTES).length){b.textContent='No notes yet';setTimeout(()=>{b.innerHTML=old;saveNotes()},1500);return}const t=notesText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e2){}ta.remove()}sfx('flag');b.textContent=ok?'Copied! Paste it to Claude':'Copy failed';setTimeout(()=>{b.innerHTML=old;saveNotes()},2000)};
+confirm2($('#clearNotes'),'Clear notes',()=>{NOTES={};for(const k in NOPEN)delete NOPEN[k];saveNotes();if(deck.length)show()});
+saveNotes();
 confirm2($('#resetFlag'),'Clear flags',()=>{flags.clear();save();if(topic==='flag')ready();else if(deck.length)show()});
-document.addEventListener('keydown',e=>{if(!$('#modal').hidden||!deck.length||paused||/SELECT|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else{const k='abcdef'.indexOf(e.key.toLowerCase());if(k>=0&&k<P[cur].length&&!(done&&!review))pick(P[cur][k])}});
+document.addEventListener('keydown',e=>{if(!$('#modal').hidden||!deck.length||paused||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else{const k='abcdef'.indexOf(e.key.toLowerCase());if(k>=0&&k<P[cur].length&&!(done&&!review))pick(P[cur][k])}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#mno').click()},true);
 
 /* original synthesized UI sounds (Web Audio) */
