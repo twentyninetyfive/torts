@@ -296,7 +296,20 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 .timer.low{color:#ff5468;text-shadow:3px 3px 0 #140709}
 .chibi.face img{width:58px;height:58px;object-fit:cover;object-position:50% 20%;border:3px solid #140709;transform:rotate(-4deg);background:#b3122e}
 .done .why li{color:#fff}
-.catg{grid-column:1/-1}
+.lede{position:relative;z-index:1;max-width:46ch;font-size:18px;font-weight:600;color:#fff;margin:0 0 16px;line-height:1.45}
+.lede .tl{font:inherit;color:#f2c14e;text-decoration:underline;text-underline-offset:3px;padding:0}
+.lede .tl:hover{color:#fff}
+.catg{grid-column:1/-1;border-bottom:1px dashed #5a2a33;padding-bottom:14px}
+.cats summary{background:#b3122e;padding:10px 16px;min-height:56px;gap:14px;flex-wrap:wrap;box-shadow:5px 5px 0 #fff;transform:skewX(-6deg)}
+.cats summary>*{transform:skewX(6deg)}
+.cats summary::before{color:#fff;font-size:14px;transform:skewX(6deg)}
+.cats[open] summary::before{transform:skewX(6deg) rotate(90deg)}
+.cats summary:hover{background:#8e0f26}
+.ttl{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:24px;letter-spacing:.02em;color:#fff;line-height:1}
+.csum{background:#140709!important;color:#f2c14e!important;font-size:15px!important}
+.cta{margin-left:auto;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:16px;background:#f2c14e;color:#140709;padding:4px 12px}
+.cats[open] .cta{background:#fff}
+.cats[open] .cbar{margin-top:16px}
 .cats summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;min-height:40px}
 .cats summary::-webkit-details-marker{display:none}
 .cats summary::before{content:"\25B6";font-size:12px;color:#ff9aa8;transition:transform .15s}
@@ -338,6 +351,7 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
  <div class="wrap">
   <h1>Torts review</h1>
   <button class="mute" id="mute" aria-pressed="false" aria-label="Sound on">♪ Sound on</button>
+  <p class="lede">All topics from Torts 1, Prof. Conway's class. Click <button class="link tl" id="openTopics">Topics</button> to focus on the ones you need to practice the most.</p>
   <div><p class="badge"><span>AI generated based off course material, use at own risk</span></p></div>
  </div>
 </header>
@@ -346,17 +360,17 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 
 <section id="practice" aria-label="Practice questions">
  <div class="panel">
-  <div class="grp">
-   <span class="lbl" id="l-topic">Questions from</span>
-   <div class="seg" role="group" aria-labelledby="l-topic">
-    <button data-t="mid" aria-pressed="false">Midterm only <span class="n" id="n-mid"></span></button>
-    <button data-t="fin" aria-pressed="true">Final only <span class="n" id="n-fin"></span></button>
-    <button data-t="both" aria-pressed="false">Final (all) <span class="n" id="n-both"></span></button>
-   </div>
+  <div class="grp catg">
+   <details class="cats" id="catbox">
+    <summary><span class="ttl">Topics</span><span class="csum" id="csum">All topics</span><span class="cta" id="cta">Choose topics</span></summary>
+    <div class="cbar"><button class="link" id="catAll">Select all</button><span aria-hidden="true">·</span><button class="link" id="catNone">Clear all</button><span class="chint">Tap a heading to toggle its whole group.</span></div>
+    <div id="cats"></div>
+   </details>
   </div>
   <div class="grp">
-   <span class="lbl" id="l-pile">Or review your piles</span>
+   <span class="lbl" id="l-pile">Questions</span>
    <div class="seg" role="group" aria-labelledby="l-pile">
+    <button data-t="all" aria-pressed="true">All <span class="n" id="n-all"></span></button>
     <button data-t="miss" aria-pressed="false">Missed <span class="n" id="mc">0</span></button>
     <button data-t="flag" aria-pressed="false">Flagged <span class="n" id="fc">0</span></button>
    </div>
@@ -377,8 +391,8 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
    <div class="seg" role="group" aria-labelledby="l-diff">
     <button data-dd="any" aria-pressed="true">Any</button>
     <button data-dd="easy" aria-pressed="false">Easy</button>
-    <button data-dd="hard" aria-pressed="false">Hard</button>
-    <button data-dd="xhard" aria-pressed="false">Extra hard</button>
+    <button data-dd="hard" aria-pressed="false">Medium</button>
+    <button data-dd="xhard" aria-pressed="false">Hard</button>
    </div>
   </div>
   <div class="grp wide">
@@ -391,13 +405,6 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
     </div>
     <label class="limit" id="limwrap" hidden><input id="mins" type="number" min="1" max="999" step="1" value="75" aria-label="Custom time limit in minutes"> minutes total (e.g. for accommodations)</label>
    </div>
-  </div>
-  <div class="grp catg">
-   <details class="cats" id="catbox">
-    <summary><span class="lbl">Topics</span> <span class="csum" id="csum">All topics</span></summary>
-    <div class="cbar"><button class="link" id="catAll">Select all</button><span aria-hidden="true">·</span><button class="link" id="catNone">Clear all</button><span class="chint">Tap a heading to toggle its whole group.</span></div>
-    <div id="cats"></div>
-   </details>
   </div>
   <div class="grp startg">
    <button class="btn" id="start">Start</button>
@@ -412,7 +419,7 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
  <div class="paused" id="paused" hidden><div><p class="pbig">Paused</p><p>The timer is stopped and the question is hidden.</p><button class="btn" id="resume">Resume</button></div></div>
  </div>
  <div class="note">
-  <p><b>Laptop/desktop recommended.</b> Midterm covers the intentional torts and negligence duty and breach. Final covers what came after: cause in fact, proximate cause, duty to act, NIED, premises and professionals, defenses and apportionment, vicarious and strict liability, and damages. Some final questions share one set of facts. There's no login or cross-device save, but your missed and flagged questions are saved on this current device.</p>
+  <p><b>Laptop/desktop recommended.</b> Questions cover the whole semester, from the intentional torts through strict liability. Some share one set of facts. There's no login or cross-device save, but your missed and flagged questions are saved on this current device.</p>
   <p><b>AI GENERATED BASED OFF COURSE MATERIAL, USE AT OWN RISK. NOT RESPONSIBLE FOR ANY ERRORS.</b> Please check the outline and lecture slides if in doubt.</p>
   <p>Corrections? Questions? Threats? <a href="mailto:ewanmacdonald@my.untdallas.edu">ewanmacdonald@my.untdallas.edu</a></p>
  </div>
@@ -426,7 +433,7 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 {
 const $=s=>document.querySelector(s);
 const LET='ABCDEFGH';
-const EXAM={mid:'Midterm',fin:'Final'},DIFF={easy:'Easy',hard:'Hard',xhard:'Extra hard'};
+const EXAM={mid:'Midterm',fin:'Final'},DIFF={easy:'Easy',hard:'Medium',xhard:'Hard'};
 const FLAG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14M3 2h9l-2 3 2 3H3" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const paras=s=>s.split('\n\n').map(esc).join('<br><br>');
@@ -441,7 +448,7 @@ const ALLC=CATS.flatMap(([g,cs])=>cs.map(c=>c[0]));
 const catOf=q=>q.c||CAT_OF[q.t];
 let csel=(()=>{try{const a=JSON.parse(localStorage.getItem('torts-cats')||'null');if(Array.isArray(a))return new Set(a.filter(c=>ALLC.includes(c)))}catch(e){}return new Set(ALLC)})();
 const saveC=()=>{try{localStorage.setItem('torts-cats',JSON.stringify([...csel]))}catch(e){}};
-let dsel='any',tlim='none',limitMs=0,RES=null,QT=[],NUDGED=[],qT0=0,qArm=-1,nudgeT=null,LS=[],H=[],P=[],X=[],topic='fin',deck=[],ans=[],cur=0,mode='go',done=false,review=false,t0=0,tick=null,elapsed=0,acc=0,paused=false,timedOut=false;
+let dsel='any',tlim='none',limitMs=0,RES=null,QT=[],NUDGED=[],qT0=0,qArm=-1,nudgeT=null,LS=[],H=[],P=[],X=[],topic='all',deck=[],ans=[],cur=0,mode='go',done=false,review=false,t0=0,tick=null,elapsed=0,acc=0,paused=false,timedOut=false;
 
 /* characters */
 const LINES={ok:['Sustained!','Correct. The court is satisfied.','Well argued, counsel.','Precisely right.','The record supports you.'],no:['Overruled!','Objection noted. You are mistaken.','Counsel, check your outline.','That will not stand.','Hmph. Try again.'],blank:['No answer? The court is not amused.']};
@@ -463,14 +470,14 @@ function stopT(){if(tick){clearInterval(tick);tick=null;acc+=Date.now()-t0}elaps
 function pause(){if(!tick)return;sfx('pause');disarm();clearInterval(tick);tick=null;acc+=Date.now()-t0;paused=true;drawT();$('#paused').hidden=false;$('#pause').hidden=true;$('#resume').focus()}
 function resume(){if(!paused)return;sfx('resume');paused=false;t0=Date.now();tick=setInterval(drawT,250);$('#paused').hidden=true;$('#pause').hidden=false;drawT();armNudge()}
 
-const inExam=q=>topic==='both'||topic==='miss'||topic==='flag'||q.m===topic;
+const inExam=q=>true;
 const inPool=(q,n)=>(dsel==='any'||q.d===dsel)&&inExam(q)&&csel.has(catOf(q))&&(topic==='miss'?missed.has(ID[n]):topic==='flag'?flags.has(ID[n]):true);
 const revealed=k=>done||(mode==='go'&&ans[k]!=null);
 const nRight=()=>deck.reduce((c,n,k)=>c+(ans[k]===Q[n].a?1:0),0);
 const nAns=()=>ans.filter(x=>x!=null).length;
 function drawCats(){const d=q=>(dsel==='any'||q.d===dsel)&&inExam(q);const n={};Q.forEach(q=>{if(d(q)){const c=catOf(q);n[c]=(n[c]||0)+1}});$('#cats').innerHTML=CATS.map(([g,cs],gi)=>`<div class="cg"><button class="cgl" data-g="${gi}">${esc(g)}</button><div class="chips">${cs.map(([c])=>`<button data-c="${esc(c)}" aria-pressed="${csel.has(c)}" ${n[c]?'':'disabled'}><span>${esc(c)}</span><span class="n">${n[c]||0}</span></button>`).join('')}</div></div>`).join('');const k=ALLC.filter(c=>csel.has(c)).length;$('#csum').textContent=k===ALLC.length?'All topics':k?`${k} of ${ALLC.length} topics`:'No topics selected';$('#cats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>changeCats(()=>{const c=b.dataset.c;csel.has(c)?csel.delete(c):csel.add(c)}));$('#cats').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>changeCats(()=>{const cs=CATS[+b.dataset.g][1].map(x=>x[0]);const on=cs.every(c=>csel.has(c));cs.forEach(c=>on?csel.delete(c):csel.add(c))}))}
 function changeCats(f){sfx('select');const apply=()=>{f();saveC();counts()};live()?guard(apply):(apply(),ready())}
-function counts(){drawCats();const d=q=>(dsel==='any'||q.d===dsel)&&csel.has(catOf(q));$('#n-mid').textContent=Q.filter(q=>q.m==='mid'&&d(q)).length;$('#n-fin').textContent=Q.filter(q=>q.m==='fin'&&d(q)).length;$('#n-both').textContent=Q.filter(d).length}
+function counts(){drawCats();const d=q=>(dsel==='any'||q.d===dsel)&&csel.has(catOf(q));$('#n-all').textContent=Q.filter(d).length}
 function limitText(n){return tlim==='per'?` You have ${n} minute${n>1?'s':''}, one per question.`:tlim==='custom'?` You have ${+$('#mins').value||0} minutes.`:' The timer counts up from when you press Start.'}
 
 function ready(){
@@ -519,7 +526,7 @@ function show(){
   const wrongK=deck.map((n,k)=>k).filter(k=>ans[k]!==Q[deck[k]].a);
   if(!RES)RES={j:judgeLine(pct),l:pickL(['Here\'s what to work on.','Let\'s tighten these up.','A few to revisit.'])};
   let anita;
-  if(!wrongK.length)anita=say(counsel(),AN,'A clean sweep!','<p>Nothing to review from this round. Try another, or switch to the other exam to keep it fresh.</p>','hint');
+  if(!wrongK.length)anita=say(counsel(),AN,'A clean sweep!','<p>Nothing to review from this round. Try another round, or pick some new topics to keep it fresh.</p>','hint');
   else{
    const byT={};wrongK.forEach(k=>{const t=Q[deck[k]].t;byT[t]=(byT[t]||0)+1});
    const tl=Object.entries(byT).sort((a,b)=>b[1]-a[1]);
@@ -579,6 +586,8 @@ const wire=(sel,set)=>document.querySelectorAll(sel).forEach(c=>c.onclick=()=>{i
 wire('.seg [data-t]',setTopic);wire('[data-dd]',setDiff);wire('[data-m]',setMode);wire('[data-tl]',setLim);
 $('#mins').oninput=()=>{if(!live())ready()};
 $('#len').onchange=()=>{if(live())guard(()=>{lenPrev=$('#len').value},()=>{$('#len').value=lenPrev});else{lenPrev=$('#len').value;ready()}};
+$('#catbox').addEventListener('toggle',()=>{$('#cta').textContent=$('#catbox').open?'Done':'Choose topics'});
+$('#openTopics').onclick=()=>{$('#catbox').open=true;$('#catbox').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('#catAll').onclick=()=>changeCats(()=>ALLC.forEach(c=>csel.add(c)));$('#catNone').onclick=()=>changeCats(()=>csel.clear());
 $('#pause').onclick=pause;$('#resume').onclick=resume;
 $('#start').onclick=()=>live()?guard(()=>{}):begin();
