@@ -402,6 +402,39 @@ body.dopen .panel .startg{padding-top:10px}
 @keyframes flash{0%{background:rgba(242,193,78,.45)}100%{background:transparent}}
 .olink{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .olink:hover{color:#f2c14e}
+
+/* profile */
+.phead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.bigav{width:112px;height:112px;flex:none;background:#b3122e;border:4px solid #fff;box-shadow:6px 6px 0 #5e0b1c;transform:rotate(-3deg);display:grid;place-items:center;overflow:hidden}
+.bigav img{width:100%;height:100%;object-fit:cover}
+.bigav .ini{font-family:"Anton",Impact,sans-serif;font-size:48px;color:#fff}
+.pname{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:#d8c5ca}
+#pname{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border:0;background:#fff;color:#140709;width:220px;max-width:100%}
+#pname:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.avgrid button{aspect-ratio:1;padding:0;border:3px solid #5a2a33;background:#1f0b10;cursor:pointer;overflow:hidden;transition:transform .12s}
+.avgrid button img{width:100%;height:100%;object-fit:cover;display:block}
+.avgrid button:hover{transform:translateY(-3px);border-color:#ff9aa8}
+.avgrid button[aria-pressed=true]{border-color:#f2c14e;box-shadow:0 0 0 3px #f2c14e}
+.avgrid button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.avempty{color:#d8c5ca;font-size:15px;grid-column:1/-1;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:#1f0b10;border-left:5px solid #b3122e;padding:10px 12px}
+.tile b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:30px;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:#d8c5ca}
+.pbar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.pbar .t{color:#f2e6e8}
+.pbar .track{height:12px;background:#2c0c13;position:relative}
+.pbar .fill{position:absolute;inset:0 auto 0 0;background:#b3122e}
+.pbar .fill.hi{background:#f2c14e}
+.pbar .v{text-align:right;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.pbar.sub{font-size:13px;margin:4px 0 4px 12px}
+.pbar.sub .t{color:#d8c5ca}
+.pcount{font-size:14px;color:#d8c5ca;font-weight:600}
+#pcase .tg h4{margin-top:10px}
+.pnav{display:inline-flex!important;align-items:center;gap:8px}
+.pav{width:26px;height:26px;display:inline-block;overflow:hidden;border:2px solid #fff;flex:none}
+.pav img{width:100%;height:100%;object-fit:cover;display:block}
 html body.dopen main.wrap .panel{grid-template-columns:minmax(0,1fr)!important}
 html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
 
@@ -461,6 +494,7 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
   <nav id="nav">
    <a href="#practice">Practice questions</a>
    <a href="#outline">Outline</a>
+   <a href="#profile" class="pnav" id="pnav"><span class="pav" id="pnavav" hidden></span><span id="pnavtx">Your profile</span></a>
   </nav>
   <p class="lede">All topics from Torts 1, Prof. Conway's class. Click <button class="link tl" id="openTopics">Topics</button> to focus on the ones you need to practice the most.</p>
   <div><p class="badge"><span>AI generated based off course material, use at own risk</span></p></div>
@@ -484,7 +518,7 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
     <p class="tnote">Score 80% or more on a topic in a round to earn <b class="silv">silver</b>, 100% for <b class="gold">gold</b>. A topic counts once a round has at least 5 of its questions (or all of them, for small topics); a group needs at least 10.</p>
     <div id="tcase"></div>
     <div class="savebox">
-     <p class="tnote"><b>Save your progress</b> (missed and flagged questions, trophies, topic picks and any round in progress). There's no login, so the save travels as a link you can email to yourself and open on any device.</p>
+     <p class="tnote"><b>Save your progress</b> (missed and flagged questions, trophies, stats, avatar, topic picks and any round in progress). There's no login, so the save travels as a link you can email to yourself and open on any device.</p>
      <div class="row srow"><input id="semail" type="email" placeholder="you@example.com" aria-label="Your email address" autocomplete="email"><button class="btn" id="sMail">Email me a save link</button><button class="btn ghost" id="sCopy">Copy save link</button></div>
      <p class="smsg" id="smsg" aria-live="polite"></p>
      <details class="sload"><summary>Load a save code instead</summary><div class="row srow"><input id="scode" type="text" placeholder="Paste a save link or code" aria-label="Save link or code"><button class="btn ghost" id="sLoad">Load</button></div></details>
@@ -556,10 +590,10 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
  </div>
 </section>
 </main>
-<nav class="rail" aria-label="Reference"><a href="#outline">Outline</a></nav>
+<nav class="rail" aria-label="Reference"><a href="#outline">Outline</a><a href="#profile">Profile</a></nav>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Outline" aria-hidden="true">
- <div class="dhead"><div class="dtabs" id="dtabs"><a href="#outline">Outline</a></div><a class="dclose" href="#practice" aria-label="Close the outline">✕ Close</a></div>
+ <div class="dhead"><div class="dtabs" id="dtabs"><a href="#outline">Outline</a><a href="#profile">Profile</a></div><a class="dclose" href="#practice" aria-label="Close">✕ Close</a></div>
  <div class="dbody">
 <section id="outline" class="sheet" hidden>
  <p class="lead">The class Outline, laid out for quick reference. Question sources link straight to the matching heading.</p>
@@ -1103,6 +1137,18 @@ Wild/dangerous animal: strict liability, but only for the kind of harm it's know
 </li></ul>
 </li></ul>
 </section>
+<section id="profile" class="sheet" hidden>
+ <div class="phead"><div class="bigav" id="bigav"></div><div><h2 style="margin:0">Your profile</h2><label class="pname">Name <input id="pname" type="text" maxlength="40" placeholder="Counsel" autocomplete="nickname"></label></div></div>
+ <h3>Choose an avatar</h3>
+ <div class="avgrid" id="avgrid"></div>
+ <h3>Your numbers</h3>
+ <div class="tiles" id="tiles"></div>
+ <h3>Accuracy by area</h3>
+ <div id="pbars"></div>
+ <h3>Trophy case <span class="pcount" id="pcount"></span></h3>
+ <div id="pcase"></div>
+ <p class="lead">Stats count every round you finish from now on. They live on this device and travel with your save link (Trophies &amp; saving on the main page). <button class="link" id="resetStats">Reset stats</button></p>
+</section>
  </div>
 </aside>
 
@@ -1193,7 +1239,7 @@ function grade(k){const n=deck[k];if(ans[k]===Q[n].a){if(topic==='miss')missed.d
 function finish(){
  if(mode==='end')deck.forEach((n,k)=>grade(k));
  else deck.forEach((n,k)=>{if(ans[k]==null&&timedOut)missed.add(ID[n])});
- done=true;review=false;stopT();save();awardTrophies();show();sfx('fanfare');
+ done=true;review=false;stopT();save();awardTrophies();recordRound();show();sfx('fanfare');
 }
 function stat(){
  if(!deck.length)return;
@@ -1287,6 +1333,40 @@ confirm2($('#resetFlag'),'Clear flags',()=>{flags.clear();save();if(topic==='fla
 document.addEventListener('keydown',e=>{if(!$('#modal').hidden||e.target.closest?.('#drawer')||$('#drawer').classList.contains('open')||!deck.length||paused||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else{const k='abcdef'.indexOf(e.key.toLowerCase());if(k>=0&&k<P[cur].length&&!(done&&!review))pick(P[cur][k])}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#mno').click()},true);
 
+
+/* profile: avatar, name, lifetime stats */
+const AVATARS=window.AVATARS||[];
+let STATS=(()=>{try{const o=JSON.parse(localStorage.getItem('torts-stats')||'null');if(o&&typeof o==='object')return o}catch(e){}return null})()||{v:1,rounds:0,answered:0,right:0,ms:0,best:null,by:{},since:Date.now()};
+const saveStats=()=>{try{localStorage.setItem('torts-stats',JSON.stringify(STATS))}catch(e){}};
+let AV=(()=>{try{return localStorage.getItem('torts-avatar')||''}catch(e){return ''}})();
+let PNAME=(()=>{try{return localStorage.getItem('torts-name')||''}catch(e){return ''}})();
+function recordRound(){
+ const answered=deck.map((n,k)=>k).filter(k=>ans[k]!=null);if(!answered.length)return;
+ const right=answered.filter(k=>ans[k]===Q[deck[k]].a).length;
+ STATS.rounds++;STATS.answered+=answered.length;STATS.right+=right;STATS.ms+=elapsed;
+ answered.forEach(k=>{const c=catOf(Q[deck[k]]);const b=STATS.by[c]||(STATS.by[c]=[0,0]);b[1]++;if(ans[k]===Q[deck[k]].a)b[0]++});
+ if(deck.length>=10){const pct=Math.round(right/deck.length*100);if(!STATS.best||pct>STATS.best.pct||(pct===STATS.best.pct&&deck.length>STATS.best.n))STATS.best={pct,n:deck.length,d:Date.now()}}
+ saveStats();
+}
+const avImg=f=>`<img src="img/avatars/${encodeURIComponent(f)}" alt="">`;
+function initials(){const n=(PNAME||'').trim();return n?n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'?'}
+function drawAvatarChip(){const a=$('#pnavav');if(AV){a.innerHTML=avImg(AV);a.hidden=false}else a.hidden=true;$('#pnavtx').textContent=PNAME.trim()?PNAME.trim():'Your profile'}
+function drawProfile(){
+ $('#bigav').innerHTML=AV?avImg(AV):`<span class="ini">${esc(initials())}</span>`;
+ $('#pname').value=PNAME;
+ $('#avgrid').innerHTML=AVATARS.length?AVATARS.map(([f,l])=>`<button data-av="${esc(f)}" aria-pressed="${f===AV}" aria-label="${esc(l)}" title="${esc(l)}">${avImg(f)}</button>`).join(''):'<p class="avempty">Avatars are on their way.</p>';
+ $('#avgrid').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{AV=b.dataset.av;try{localStorage.setItem('torts-avatar',AV)}catch(e){};sfx('select');drawProfile();drawAvatarChip()});
+ const S=STATS,acc=S.answered?Math.round(S.right/S.answered*100):null,per=S.answered?S.ms/S.answered:null;
+ const tile=(v,l)=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`;
+ $('#tiles').innerHTML=tile(S.rounds,'rounds finished')+tile(S.answered,'questions answered')+tile(acc==null?'–':acc+'%','answered correctly')+tile(per==null?'–':fmt(per),'average time per question')+tile(fmt(S.ms),'total time practising')+tile(S.best?S.best.pct+'%':'–',S.best?`best round (${S.best.n} questions)`:'best round (10+ questions)');
+ const bar=(t,[r,n],cls='')=>{const p=n?Math.round(r/n*100):0;return `<div class="pbar ${cls}"><span class="t">${esc(t)}</span><span class="track"><span class="fill ${p>=80?'hi':''}" style="width:${p}%"></span></span><span class="v">${n?p+'%':'–'} <small>(${r}/${n})</small></span></div>`};
+ $('#pbars').innerHTML=S.answered?CATS.map(([g,cs])=>{const sum=cs.reduce((a,[c])=>{const b=S.by[c]||[0,0];return [a[0]+b[0],a[1]+b[1]]},[0,0]);return bar(g,sum)+cs.filter(([c])=>S.by[c]).map(([c])=>bar(c,S.by[c],'sub')).join('')}).join(''):'<p class="avempty">Finish a round and your accuracy by area shows up here.</p>';
+ $('#pcase').innerHTML=$('#tcase').innerHTML;
+ const v=Object.values(TRO),g=v.filter(t=>t.l==='gold').length;$('#pcount').textContent=v.length?`${g} gold · ${v.length-g} silver`:'';
+}
+$('#pname').addEventListener('input',()=>{PNAME=$('#pname').value;try{localStorage.setItem('torts-name',PNAME)}catch(e){};drawAvatarChip();if(!AV)$('#bigav').innerHTML=`<span class="ini">${esc(initials())}</span>`});
+confirm2($('#resetStats'),'Reset stats',()=>{STATS={v:1,rounds:0,answered:0,right:0,ms:0,best:null,by:{},since:Date.now()};saveStats();drawProfile()});
+
 /* original synthesized UI sounds (Web Audio) */
 let AC=null,muted=false;try{muted=localStorage.getItem('torts-mute')==='1'}catch(e){}
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
@@ -1334,7 +1414,7 @@ function drawTro(){
 }
 
 /* save travels as a link: compressed, base64url, in the hash */
-const SAVE_KEYS=['torts-missed','torts-flags','torts-trophies','torts-cats','torts-showcat','torts-session'];
+const SAVE_KEYS=['torts-missed','torts-flags','torts-trophies','torts-cats','torts-showcat','torts-session','torts-stats','torts-avatar','torts-name'];
 const b64u=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function pack(o){const bytes=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream==='function'){const cs=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}return 'j'+b64u(bytes)}
@@ -1362,7 +1442,7 @@ async function checkHashSave(){const m=location.hash.match(/^#save=([A-Za-z0-9_-
 /* Outline drawer */
 const OALIAS={'Recklessness':'o-recklessness-gross-negligence','Causation: cause in fact':'o-breach-causation','Causation: proximate cause':'o-breach-causation'};
 function oid(c){return OALIAS[c]||'o-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-const sheets=['outline'];
+const sheets=['outline','profile'];
 function route(){const h=location.hash.slice(1);const v=sheets.includes(h)?h:null;const d=$('#drawer');
  sheets.forEach(id=>document.getElementById(id).hidden=id!==v);
  d.classList.toggle('open',!!v);d.setAttribute('aria-hidden',!v);$('#scrim').hidden=!v;document.body.classList.toggle('dopen',!!v);
@@ -1370,7 +1450,7 @@ function route(){const h=location.hash.slice(1);const v=sheets.includes(h)?h:nul
 let pendingO=null;
 function jumpTo(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-o]');if(!a)return;e.preventDefault();const id=a.dataset.o;if(location.hash!=='#outline'){pendingO=id;location.hash='outline'}else jumpTo(id)});
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#save='))return;sfx(location.hash==='#outline'?'hint':'move');route();if(location.hash==='#outline'){const db=$('.dbody');if(pendingO){const id=pendingO;pendingO=null;setTimeout(()=>jumpTo(id),340)}else if(db)db.scrollTop=db.scrollTop}});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#save='))return;sfx(location.hash==='#outline'||location.hash==='#profile'?'hint':'move');route();if(location.hash==='#profile')drawProfile();if(location.hash==='#outline'){const db=$('.dbody');if(pendingO){const id=pendingO;pendingO=null;setTimeout(()=>jumpTo(id),340)}else if(db)db.scrollTop=db.scrollTop}});
 $('#scrim').onclick=()=>{location.hash='practice'};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').hidden&&$('#drawer').classList.contains('open'))location.hash='practice'},true);
 
@@ -1400,7 +1480,7 @@ function restoreSess(){
 setInterval(()=>{if(tick)saveSess()},5000);
 ['pagehide','beforeunload'].forEach(ev=>addEventListener(ev,saveSess));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSess()});
-save();drawTro();route();if(!restoreSess())ready();checkHashSave();
+save();drawTro();drawAvatarChip();route();if(location.hash==='#profile')drawProfile();if(!restoreSess())ready();checkHashSave();
 }
 </script>
 </body>
