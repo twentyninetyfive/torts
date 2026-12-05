@@ -310,13 +310,16 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 .cgl:hover{color:#f2c14e}
 .cgl:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px 8px}
-.chips button{font:inherit;font-weight:600;font-size:14px;background:#fff;color:#140709;border:0;transform:skewX(-10deg);padding:6px 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button{font:inherit;font-weight:600;font-size:14px;background:transparent;color:#bb9aa2;border:2px dashed #785a61;transform:skewX(-10deg);padding:4px 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chips button>span{transform:skewX(10deg);display:inline-block}
-.chips button:hover{background:#ffdfe4}
-.chips button[aria-pressed=true]{background:#b3122e;color:#fff;box-shadow:3px 3px 0 #fff}
-.chips button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.chips button::before{content:"";width:14px;height:14px;border:2px solid currentColor;transform:skewX(10deg);flex:none}
+.chips button:hover{border-style:solid;border-color:#ff9aa8;color:#fff}
+.chips button[aria-pressed=true]{background:#b3122e;color:#fff;border:2px solid #b3122e;box-shadow:3px 3px 0 #fff}
+.chips button[aria-pressed=true]::before{content:"\2713";border-color:#fff;background:#fff;color:#b3122e;font-size:12px;line-height:14px;text-align:center;font-weight:800}
+.chips button[aria-pressed=true]:hover{background:#8e0f26;border-color:#8e0f26}
+.chips button:disabled{opacity:.3;cursor:default;box-shadow:none}
 .chips button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
-.chips .n{background:#140709;color:#fff;border-radius:99px;font-size:12px;padding:0 6px;min-width:1.6em;text-align:center}
+.chips .n{background:#140709;color:inherit;border-radius:99px;font-size:12px;padding:0 6px;min-width:1.6em;text-align:center}
 
 .say{grid-template-columns:128px minmax(0,1fr)!important}
 .say .face{width:128px!important}
