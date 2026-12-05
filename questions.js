@@ -320,250 +320,197 @@ const SCEN = {
 };
 
 
-// Where to read for each topic: l lecture notes (Pre-Outline numbering), s professor's class slides, u Underwood pages from that lecture's assignment
+// Where to read for each topic: s Prof. Conway's class slides, u Underwood pages assigned for it
 const SRC = {
  "Battery": {
-  "l": "Lecture #1 (Aug. 24) notes",
   "u": "pp. 1–49"
  },
  "Intent": {
-  "l": "Lecture #1 (Aug. 24) notes",
   "u": "pp. 1–49"
  },
  "Procedure": {
-  "l": "Lecture #1 (Aug. 24) notes",
   "u": "pp. 1–15"
  },
  "Assault": {
-  "l": "Lecture #2 (Aug. 31) notes",
   "u": "pp. 49–63"
  },
  "Transferred intent": {
-  "l": "Lecture #2 (Aug. 31) notes",
   "u": "pp. 49–63"
  },
  "False imprisonment": {
-  "l": "Lecture #3 (Sept. 1) notes",
   "u": "pp. 63–88"
  },
  "Shopkeeper's privilege": {
-  "l": "Lecture #3 (Sept. 1) notes",
   "u": "pp. 63–88"
  },
  "Trespass to land": {
-  "l": "Lecture #3 (Sept. 1) notes",
   "u": "pp. 63–88"
  },
  "Trespass to chattels": {
-  "l": "Lecture #3 (Sept. 1) notes",
   "u": "pp. 63–88"
  },
  "Conversion": {
-  "l": "Lecture #3 (Sept. 1) notes",
   "u": "pp. 63–88"
  },
  "IIED": {
-  "l": "Lecture #4 (Sept. 9) notes",
   "u": "pp. 97–131"
  },
  "Consent": {
-  "l": "Lecture #4 (Sept. 9) notes",
   "u": "pp. 97–131"
  },
  "Self-defense": {
-  "l": "Lecture #5 (Sept. 14) notes",
   "u": "pp. 132–147"
  },
  "Defense of others": {
-  "l": "Lecture #5 (Sept. 14) notes",
   "u": "pp. 132–147"
  },
  "Defense of property": {
-  "l": "Lecture #5 (Sept. 14) notes",
   "u": "pp. 132–147"
  },
  "Private necessity": {
-  "l": "Lecture #5 (Sept. 14) notes",
   "u": "pp. 125–147"
  },
  "Public necessity": {
-  "l": "Lecture #5 (Sept. 14) notes",
   "u": "pp. 125–147"
  },
  "Duty": {
-  "l": "Lecture #6 (Sept. 16) and Lecture #7 (Sept. 21) notes",
   "s": "Class 8 slides",
   "u": "pp. 149–185"
  },
  "Negligence": {
-  "l": "Lecture #6 (Sept. 16) notes",
   "u": "pp. 149–174"
  },
  "Standard of care": {
-  "l": "Lecture #6 (Sept. 16) and Lecture #7 (Sept. 21) notes",
   "s": "Class 8 slides",
   "u": "pp. 149–185"
  },
  "Reasonable person": {
-  "l": "Lecture #6 (Sept. 16) and Lecture #7 (Sept. 21) notes",
   "s": "Class 8 slides",
   "u": "pp. 149–185"
  },
  "Knowledge": {
-  "l": "Lecture #7 (Sept. 21) notes",
   "u": "pp. 174–185"
  },
  "Dangerous activities": {
-  "l": "Lecture #7 (Sept. 21) notes",
   "s": "Class 8 slides",
   "u": "pp. 174–185"
  },
  "Sudden emergency": {
-  "l": "Lecture #7 (Sept. 21) notes",
   "s": "Class 8 slides",
   "u": "pp. 174–185"
  },
  "Breach": {
-  "l": "Lecture #8 (Sept. 23) and Lecture #9 (Sept. 28) notes",
   "s": "Classes 8–9 slides",
   "u": "pp. 185–239"
  },
  "Hand formula": {
-  "l": "Lecture #8 (Sept. 23) notes",
   "s": "Classes 8–9 slides",
   "u": "pp. 185–216"
  },
  "Negligence per se": {
-  "l": "Lecture #8 (Sept. 23) notes",
   "s": "Classes 8–9 slides",
   "u": "pp. 185–216"
  },
  "Custom": {
-  "l": "Lecture #8 (Sept. 23) notes",
   "s": "Classes 8–9 slides",
   "u": "pp. 185–216"
  },
  "Res ipsa loquitur": {
-  "l": "Lecture #9 (Sept. 28) notes",
   "s": "Classes 9–10 slides",
   "u": "pp. 216–239"
  },
  "Recklessness": {
-  "l": "Lecture #9 (Sept. 28) notes",
   "s": "Classes 9–10 slides",
   "u": "pp. 216–239"
  },
  "Cause in fact": {
-  "l": "Lecture #9 (Sept. 28) and Lecture #10 (Sept. 30) notes",
   "s": "Classes 9–11 slides",
   "u": "pp. 216–259"
  },
  "Proximate cause": {
-  "l": "Lecture #11 (Oct. 5) and Lecture #13 (Oct. 19) notes",
   "s": "Classes 12–13 slides",
   "u": "pp. 267–305"
  },
  "Palsgraf": {
-  "l": "Lecture #11 (Oct. 5) notes",
   "s": "Class 12 slides",
   "u": "pp. 267–301"
  },
  "Duty to act": {
-  "l": "Lecture #13 (Oct. 21) notes",
   "s": "Classes 13–14 slides",
   "u": "pp. 305–329"
  },
  "Good Samaritan": {
-  "l": "Lecture #13 (Oct. 21) notes",
   "s": "Classes 13–14 slides",
   "u": "pp. 305–329"
  },
  "Rescue doctrine": {
-  "l": "Lecture #13 (Oct. 21) notes",
   "s": "Classes 13–14 slides",
   "u": "pp. 305–329"
  },
  "Firefighter rule": {
-  "l": "Lecture #13 (Oct. 21) notes",
   "s": "Classes 13–14 slides",
   "u": "pp. 305–329"
  },
  "Third parties": {
-  "l": "Lecture #14 (Oct. 26) notes",
   "s": "Classes 14–15 slides",
   "u": "pp. 329–349"
  },
  "NIED": {
-  "l": "Lecture #15 (Oct. 28) notes",
   "s": "Classes 14–15 slides",
   "u": "pp. 349–377"
  },
  "Primary assumption of risk": {
-  "l": "Lecture #17 (Nov. 2) notes",
   "s": "Classes 15–16 slides"
  },
  "Premises liability": {
-  "l": "Lecture #17 (Nov. 2) notes",
   "s": "Classes 15–17 slides",
   "u": "pp. 396–438"
  },
  "Professionals": {
-  "l": "Lecture #18 (Nov. 4) notes",
   "s": "Classes 16–17 slides",
   "u": "pp. 438–461"
  },
  "Contributory negligence": {
-  "l": "Lecture #19 (Nov. 9) notes",
   "s": "Classes 17–18 slides",
   "u": "pp. 465–475"
  },
  "Comparative fault": {
-  "l": "Lecture #19 (Nov. 9) notes",
   "s": "Classes 17–18 slides",
   "u": "pp. 465–475"
  },
  "Express assumption of risk": {
-  "l": "Lecture #19 (Nov. 9) notes",
   "s": "Classes 17–18 slides",
   "u": "pp. 487–507"
  },
  "Implied assumption of risk": {
-  "l": "Lecture #19 (Nov. 9) notes",
   "s": "Classes 17–18 slides",
   "u": "pp. 487–507"
  },
  "Assumption of risk": {
-  "l": "Lecture #19 (Nov. 9) notes",
   "s": "Classes 17–18 slides",
   "u": "pp. 487–507"
  },
  "Damages": {
-  "l": "Lecture #21 (Nov. 16) notes",
   "s": "Classes 18–19 slides",
   "u": "pp. 553–562, 585–599"
  },
  "Mitigation": {
-  "l": "Lecture #22 (Nov. 16) notes",
   "s": "Classes 19–20 slides",
   "u": "pp. 599–612"
  },
  "Apportionment": {
-  "l": "Lecture #22 (Nov. 16) notes",
   "s": "Classes 19–20 slides",
   "u": "pp. 651–654, 657–677"
  },
  "Vicarious liability": {
-  "l": "Lecture #23 (Nov. 18) notes",
   "s": "Class 20 slides",
   "u": "pp. 678–707"
  },
  "Concert of action": {
-  "l": "Lecture #23 (Nov. 18) notes",
   "s": "Class 20 slides",
   "u": "pp. 678–707"
  },
  "Strict liability": {
-  "l": "Lecture #24 (Nov. 30) notes",
   "u": "pp. 713–729"
  }
 };

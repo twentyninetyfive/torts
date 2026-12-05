@@ -9,7 +9,7 @@ It's a static site with no build step, served by a Cloudflare Worker (`wrangler.
 ## Files
 
 - `index.html` – the page (layout, styles, quiz logic)
-- `questions.js` – the question bank (`Q`), shared sets of facts (`SCEN`), sources per topic (`SRC`), and the Topics picker's categories, which follow the Outline's headings (`CATS`)
+- `questions.js` – the question bank (`Q`), shared sets of facts (`SCEN`), sources per topic: slides and Underwood pages (`SRC`), and the Topics picker's categories, which follow the Outline's headings (`CATS`)
 - `img/` – portraits of Justice Benjamin Cardozer and Anita Abogada, Esq. (`cardozer-happy|stern-open|closed.webp`, `anita-happy|stern-open|closed.webp`)
 
 ## Anita chibi
