@@ -301,6 +301,28 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 .lede .tl:hover{color:#fff}
 .qtext.long{font-size:clamp(17px,1.9vw,20px);line-height:1.45}
 .qtext.xlong{font-size:clamp(16px,1.7vw,18.5px);line-height:1.5}
+/* tighter quiz card */
+.qbody{padding:clamp(14px,2vw,24px) clamp(14px,2.4vw,28px) 12px!important;height:clamp(520px,calc(100svh - 96px),900px)!important}
+.qtext{margin:4px 0 12px!important}
+.opts{gap:6px!important}
+.opt{padding:7px 12px!important;gap:10px!important;font-size:16px;line-height:1.4;border-width:2.5px!important;min-height:40px!important;align-items:center!important}
+.opt .k{width:1.6em!important;height:1.6em!important;font-size:15px}
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px!important}
+.qfoot .finrow{order:-1;margin:0!important;padding:0!important;border:0!important}
+.qfoot .nav2{margin-left:auto}
+.qfoot .btn{font-size:17px;padding:6px 20px;min-height:40px;box-shadow:4px 4px 0 #140709}
+.qfoot .btn.ghost{box-shadow:4px 4px 0 #b3122e}
+.fslink{display:block;margin:14px auto 0}
+.fs{color:#140709}
+.qwrap:fullscreen,.qwrap:-webkit-full-screen{background:#140709;padding:14px clamp(12px,3vw,40px);overflow:auto;filter:none}
+.qwrap:fullscreen .card{max-width:1100px;margin:0 auto}
+.qwrap:fullscreen .grid{max-width:1100px;margin:12px auto 0}
+.qwrap:fullscreen .qbody{height:calc(100vh - 100px)!important}
+.qwrap:-webkit-full-screen .qbody{height:calc(100vh - 100px)!important}
+@media(max-width:760px){.qfoot .finrow{order:2;width:100%;justify-content:flex-end}.qfoot .nav2{width:100%}}
+
+.paused{align-items:start!important;place-items:start center!important}
+.paused>div{position:sticky;top:max(60px,12vh);padding-top:60px}
 .notes{margin:14px 0 4px}
 .notes label{display:flex;align-items:baseline;gap:10px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:16px;color:#140709;margin-bottom:6px}
 .nsaved{font-family:"Barlow",sans-serif;text-transform:none;letter-spacing:0;font-size:13px;color:#785a61;font-weight:600}
@@ -425,7 +447,7 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
  <div class="qwrap">
  <div class="card"><div class="meter"><i id="meter"></i></div><div class="qbody" id="q"></div></div>
  <div class="grid" id="grid" aria-label="Jump to question"></div>
- <div class="paused" id="paused" hidden><div><p class="pbig">Paused</p><p>The timer is stopped and the question is hidden.</p><button class="btn" id="resume">Resume</button></div></div>
+ <div class="paused" id="paused" hidden><div><p class="pbig">Paused</p><p id="ptxt">The timer is stopped and the question is hidden.</p><button class="btn" id="resume">Resume</button></div></div>
  </div>
  <div class="note">
   <p><b>Laptop/desktop recommended.</b> Questions cover the whole semester, from the intentional torts through strict liability. Some share one set of facts. There's no login or cross-device save, but your missed and flagged questions are saved on this current device.</p>
@@ -444,6 +466,11 @@ const $=s=>document.querySelector(s);
 const LET='ABCDEFGH';
 const EXAM={mid:'Midterm',fin:'Final'},DIFF={easy:'Easy',hard:'Medium',xhard:'Hard'};
 const FLAG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14M3 2h9l-2 3 2 3H3" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const QW=document.querySelector('.qwrap');
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const FS_OK=!!(QW.requestFullscreen||QW.webkitRequestFullscreen);
+function toggleFS(){try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(QW.requestFullscreen||QW.webkitRequestFullscreen).call(QW);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{const b=document.getElementById('fs');if(b){b.textContent=fsEl()?'Exit full screen':'Full screen';b.setAttribute('aria-pressed',!!fsEl())}}));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const paras=s=>s.split('\n\n').map(esc).join('<br><br>');
 /* stable ids so saved piles survive edits to the bank */
@@ -478,7 +505,7 @@ const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Mat
 const used=()=>acc+(tick?Date.now()-t0:0);
 const drawT=()=>{const t=$('#timer');if(limitMs){const left=limitMs-used();t.textContent=fmt(left);t.classList.toggle('low',left<=5*60000);if(left<=0&&tick&&!done){timedOut=true;finish()}}else{t.textContent=fmt(Math.floor(used()/1000)*1000);t.classList.remove('low')}};
 function stopT(){if(tick){clearInterval(tick);tick=null;acc+=Date.now()-t0}elapsed=acc;paused=false;$('#paused').hidden=true;$('#pause').hidden=true}
-function pause(){if(!tick)return;sfx('pause');disarm();clearInterval(tick);tick=null;acc+=Date.now()-t0;paused=true;drawT();$('#paused').hidden=false;$('#pause').hidden=true;$('#resume').focus()}
+function pause(){if(!tick)return;$('#ptxt').textContent='The timer is stopped and the question is hidden.';sfx('pause');disarm();clearInterval(tick);tick=null;acc+=Date.now()-t0;paused=true;drawT();$('#paused').hidden=false;$('#pause').hidden=true;$('#resume').focus()}
 function resume(){if(!paused)return;sfx('resume');paused=false;t0=Date.now();tick=setInterval(drawT,250);$('#paused').hidden=true;$('#pause').hidden=false;drawT();armNudge()}
 
 const inExam=q=>true;
@@ -492,11 +519,12 @@ function counts(){drawCats();const d=q=>(dsel==='any'||q.d===dsel)&&csel.has(cat
 function limitText(n){return tlim==='per'?` You have ${n} minute${n>1?'s':''}, one per question.`:tlim==='custom'?` You have ${+$('#mins').value||0} minutes.`:' The timer counts up from when you press Start.'}
 
 function ready(){
- disarm();stopT();acc=0;limitMs=0;deck=[];ans=[];done=false;review=false;timedOut=false;$('#timer').textContent='0:00';$('#timer').classList.remove('low');$('#score').innerHTML='';$('#meter').style.width='0';$('#grid').innerHTML='';$('#start').textContent='Start';counts();
+ disarm();stopT();try{localStorage.removeItem('torts-session')}catch(e){}acc=0;limitMs=0;deck=[];ans=[];done=false;review=false;timedOut=false;$('#timer').textContent='0:00';$('#timer').classList.remove('low');$('#score').innerHTML='';$('#meter').style.width='0';$('#grid').innerHTML='';$('#start').textContent='Start';counts();
  const n=Math.min(Q.filter(inPool).length,+$('#len').value);
  const empty=({miss:'No missed questions yet. Nice.',flag:'No flagged questions yet.',note:'No notes yet. You can add one to any question after you answer it.'}[topic]||'No questions here.')+(dsel!=='any'?` (Difficulty is set to ${DIFF[dsel]}.)`:'')+(csel.size<ALLC.length?' Try selecting more topics.':'');
- $('#q').innerHTML=n?`<div class="ready"><p>${n} question${n>1?'s':''}, graded ${mode==='go'?'as you go':'all at the end'}.${limitText(n)}</p><button class="btn" id="go">Start</button></div>`:`<div class="ready"><p>${empty}</p></div>`;
+ $('#q').innerHTML=n?`<div class="ready"><p>${n} question${n>1?'s':''}, graded ${mode==='go'?'as you go':'all at the end'}.${limitText(n)}</p><button class="btn" id="go">Start</button>${FS_OK?'<button class="link fslink" id="fs">Start in full screen</button>':''}</div>`:`<div class="ready"><p>${empty}</p></div>`;
  $('#go')?.addEventListener('click',begin);
+ $('#fs')?.addEventListener('click',e=>{e.stopPropagation();toggleFS();begin()});
 }
 const shuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 function begin(){
@@ -530,7 +558,7 @@ function stat(){
 function srcLine(q,lab='Sources'){const r=(typeof SRC!=='undefined'&&SRC[q.t])||null;const parts=[`Outline and Pre-Outline: ${esc(q.t)}`];if(r){if(r.l)parts.push(r.l);if(r.s)parts.push(r.s);if(r.u)parts.push('Underwood '+r.u)}return `<span class="src"><b>${lab}:</b> ${parts.join(' · ')}</span>`}
 function whyList(q,pm,skip){if(!q.x)return '';const items=pm.map((oi,k)=>oi===q.a||oi===skip?'':`<li><span class="k">${LET[k]}</span><span>${esc(q.x[oi])}</span></li>`).join('');return items?`<p class="whyh">Why the others are wrong</p><ul class="why">${items}</ul>`:''}
 function show(){
- disarm();
+ disarm();saveSess();
  stat();const box=$('#q');
  if(done&&!review){
   const r=nRight(),pct=Math.round(r/deck.length*100),skipped=deck.length-nAns();
@@ -561,7 +589,7 @@ function show(){
  else if(last)nextBtn=`<button class="btn" id="fin">${mode==='end'?'Submit all':'Finish'}</button>`;
  else nextBtn=`<button class="btn" id="next">Next</button>`;
  const chibi=!rv&&NUDGED[cur]&&!H[cur]&&!done?`<button class="chibi ${NUDGED[cur]===1?'pop':''}" id="chibi" aria-label="Anita says: ask me! Open a hint"><img src="img/anita-chibi.webp" alt="" onerror="this.onerror=null;this.src='img/anita-happy-closed.webp';this.parentNode.classList.add('face')"></button>`:'';
- box.innerHTML=`<div class="qhead"><span class="qtags"><span class="qtag ${q.m}">${EXAM[q.m]}</span>${rv?`<span class="diff ${q.d}">${DIFF[q.d]}</span>`:''}</span><span class="qtools">${chibi}${rv?'':`<button class="flag" id="hint" aria-expanded="${!!H[cur]}">${H[cur]?'Hide hint':'Hint'}</button>`}<button class="flag" id="flag" aria-pressed="${fl}">${FLAG}${fl?'Flagged':'Flag'}</button></span></div><div class="qscroll" id="qs">${scen}<div class="qtext${q.q.length>700?' xlong':q.q.length>420||q.g?' long':''}">${paras(q.q)}</div>${hint}<div class="opts">${pm.map((oi,k)=>{let c='opt';if(rv){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(oi===a)c+=' sel';return `<button class="${c}" data-k="${oi}" ${rv?'disabled':''}><span class="k">${LET[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>${fb}${rv?`<div class="notes"><label for="note">Your notes <span class="nsaved" id="nsaved" aria-live="polite">${(NOTES[ID[n]]||'').trim()?'Saved on this device':''}</span></label><textarea id="note" rows="3" placeholder="Anything to remember about this one? Saved on this device.">${esc(NOTES[ID[n]]||'')}</textarea></div>`:''}<div id="warn"></div></div><div class="qfoot"><div class="nav2"><div class="pn"><button class="btn ghost" id="prev" ${cur?'':'disabled'}>Previous</button>${nextBtn}</div></div>${!done&&!last?`<div class="finrow"><button class="link endlink" id="fin">${mode==='end'?'Submit all and end round':'End round now'}</button></div>`:''}</div>`;
+ box.innerHTML=`<div class="qhead"><span class="qtags"><span class="qtag ${q.m}">${EXAM[q.m]}</span>${rv?`<span class="diff ${q.d}">${DIFF[q.d]}</span>`:''}</span><span class="qtools">${chibi}${FS_OK?`<button class="flag fs" id="fs" aria-pressed="${!!fsEl()}">${fsEl()?'Exit full screen':'Full screen'}</button>`:''}${rv?'':`<button class="flag" id="hint" aria-expanded="${!!H[cur]}">${H[cur]?'Hide hint':'Hint'}</button>`}<button class="flag" id="flag" aria-pressed="${fl}">${FLAG}${fl?'Flagged':'Flag'}</button></span></div><div class="qscroll" id="qs">${scen}<div class="qtext${q.q.length>700?' xlong':q.q.length>420||q.g?' long':''}">${paras(q.q)}</div>${hint}<div class="opts">${pm.map((oi,k)=>{let c='opt';if(rv){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(oi===a)c+=' sel';return `<button class="${c}" data-k="${oi}" ${rv?'disabled':''}><span class="k">${LET[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>${fb}${rv?`<div class="notes"><label for="note">Your notes <span class="nsaved" id="nsaved" aria-live="polite">${(NOTES[ID[n]]||'').trim()?'Saved on this device':''}</span></label><textarea id="note" rows="3" placeholder="Anything to remember about this one? Saved on this device.">${esc(NOTES[ID[n]]||'')}</textarea></div>`:''}<div id="warn"></div></div><div class="qfoot"><div class="nav2"><div class="pn"><button class="btn ghost" id="prev" ${cur?'':'disabled'}>Previous</button>${nextBtn}</div></div>${!done&&!last?`<div class="finrow"><button class="link endlink" id="fin">${mode==='end'?'Submit all and end round':'End round now'}</button></div>`:''}</div>`;
  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
  $('#chibi')&&($('#chibi').onclick=()=>{H[cur]=1;sfx('hint');show()});
  if(NUDGED[cur]===1)NUDGED[cur]=2;
@@ -580,12 +608,13 @@ function armNudge(){disarm();if(!deck.length||done||paused||!tick||revealed(cur)
 function go(d){const k=cur+d;if(k<0||k>=deck.length)return;sfx('move');cur=k;show();$('#q').scrollIntoView({block:'nearest'})}
 function pick(k){
  if(done||revealed(cur))return;
- ans[cur]=k;
+ ans[cur]=k;saveSess();
  if(mode==='go'){grade(cur);save();sfx(k===Q[deck[cur]].a?'right':'wrong')}else sfx('select');
  show();
  if(mode==='go'){$('#next')?.focus({preventScroll:true});const f=document.querySelector('.say.fb'),qs=$('#qs');if(f&&qs)setTimeout(()=>{const top=f.offsetTop;const need=top+f.offsetHeight-qs.clientHeight;if(need>qs.scrollTop)qs.scrollTo({top:Math.min(top-12,need+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},60)}
 }
 const live=()=>deck.length&&!done;
+$('#q').addEventListener('click',e=>{if(e.target.closest('#fs'))toggleFS()});
 let pend=null,lenPrev=$('#len').value;
 function guard(act,cancel){if(!live()){act();return}pend={act,cancel};sfx('pause');$('#modal').hidden=false;$('#mno').focus()}
 $('#mno').onclick=()=>{$('#modal').hidden=true;sfx('resume');pend&&pend.cancel&&pend.cancel();pend=null};
@@ -630,7 +659,34 @@ function sfx(n){if(!muted&&SFX[n])try{SFX[n]()}catch(e){}}
 function drawMute(){const m=$('#mute');m.setAttribute('aria-pressed',muted);m.textContent=muted?'✕ Muted':'♪ Sound on';m.setAttribute('aria-label',muted?'Sound off, turn on':'Sound on, mute')}
 $('#mute').onclick=()=>{muted=!muted;try{localStorage.setItem('torts-mute',muted?'1':'0')}catch(e){};drawMute();if(!muted)sfx('select')};
 drawMute();
-save();saveNotes();ready();
+
+/* save the round so a refresh or an accidental Back doesn't lose it */
+const SKEY='torts-session';
+function saveSess(){try{if(!deck.length){localStorage.removeItem(SKEY);return}localStorage.setItem(SKEY,JSON.stringify({v:1,ids:deck.map(n=>ID[n]),ans,P,X,H,LS,cur,mode,done,timedOut,used:used(),limitMs,elapsed,topic,dsel,tlim,len:$('#len').value,at:Date.now()}))}catch(e){}}
+function restoreSess(){
+ let s;try{s=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
+ if(!s||s.v!==1||!Array.isArray(s.ids)||!s.ids.length)return false;
+ const at={};ID.forEach((id,n)=>at[id]=n);
+ const d=s.ids.map(id=>at[id]);
+ if(d.some(n=>n==null)||!Array.isArray(s.P)||s.P.length!==d.length||d.some((n,k)=>!Array.isArray(s.P[k])||s.P[k].length!==Q[n].o.length)){try{localStorage.removeItem(SKEY)}catch(e){}return false}
+ deck=d;ans=s.ans||deck.map(()=>null);P=s.P;X=s.X||deck.map(()=>0);H=s.H||deck.map(()=>0);LS=s.LS||[];cur=Math.min(s.cur||0,deck.length-1);timedOut=!!s.timedOut;limitMs=s.limitMs||0;RES=null;QT=[];NUDGED=[];
+ if(s.mode){mode=s.mode;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode))}
+ if(s.topic){topic=s.topic;document.querySelectorAll('.seg [data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===topic))}
+ if(s.dsel){dsel=s.dsel;document.querySelectorAll('[data-dd]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.dd===dsel))}
+ if(s.tlim){tlim=s.tlim;document.querySelectorAll('[data-tl]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tl===tlim))}
+ if(s.len){$('#len').value=s.len;lenPrev=s.len}
+ counts();$('#start').textContent='Restart';acc=s.used||0;tick=null;
+ if(s.done){done=true;review=false;elapsed=s.elapsed||acc;drawT();show();return true}
+ done=false;review=false;paused=true;drawT();show();
+ $('#paused').hidden=false;$('#pause').hidden=true;
+ setTimeout(()=>$('.qwrap').scrollIntoView({block:'start'}),50);
+ $('#ptxt').textContent=`Welcome back. Your round is saved: question ${cur+1} of ${deck.length}, ${nAns()} answered. The timer is paused.`;
+ return true;
+}
+setInterval(()=>{if(tick)saveSess()},5000);
+['pagehide','beforeunload'].forEach(ev=>addEventListener(ev,saveSess));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSess()});
+save();saveNotes();if(!restoreSess())ready();
 }
 </script>
 </body>
