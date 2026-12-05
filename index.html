@@ -296,6 +296,28 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 .timer.low{color:#ff5468;text-shadow:3px 3px 0 #140709}
 .chibi.face img{width:58px;height:58px;object-fit:cover;object-position:50% 20%;border:3px solid #140709;transform:rotate(-4deg);background:#b3122e}
 .done .why li{color:#fff}
+.catg{grid-column:1/-1}
+.cats summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;min-height:40px}
+.cats summary::-webkit-details-marker{display:none}
+.cats summary::before{content:"\25B6";font-size:12px;color:#ff9aa8;transition:transform .15s}
+.cats[open] summary::before{transform:rotate(90deg)}
+.cats summary:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.csum{font-weight:700;color:#fff;background:#b3122e;padding:2px 10px;transform:skewX(-12deg);font-size:14px}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;color:#c9c9c9;font-size:14px}
+.chint{opacity:.8;margin-left:6px}
+.cg{margin-top:12px}
+.cgl{font:inherit;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:15px;background:none;border:0;padding:0;color:#ff9aa8;cursor:pointer;margin-bottom:6px;display:inline-block}
+.cgl:hover{color:#f2c14e}
+.cgl:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 8px}
+.chips button{font:inherit;font-weight:600;font-size:14px;background:#fff;color:#140709;border:0;transform:skewX(-10deg);padding:6px 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button>span{transform:skewX(10deg);display:inline-block}
+.chips button:hover{background:#ffdfe4}
+.chips button[aria-pressed=true]{background:#b3122e;color:#fff;box-shadow:3px 3px 0 #fff}
+.chips button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.chips button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.chips .n{background:#140709;color:#fff;border-radius:99px;font-size:12px;padding:0 6px;min-width:1.6em;text-align:center}
+
 .say{grid-template-columns:128px minmax(0,1fr)!important}
 .say .face{width:128px!important}
 .say .nm{position:relative!important;left:auto!important;bottom:auto!important;display:inline-block;margin-top:10px;max-width:124px;white-space:normal!important;line-height:1.15;text-align:left}
@@ -367,6 +389,13 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
     <label class="limit" id="limwrap" hidden><input id="mins" type="number" min="1" max="999" step="1" value="75" aria-label="Custom time limit in minutes"> minutes total (e.g. for accommodations)</label>
    </div>
   </div>
+  <div class="grp catg">
+   <details class="cats" id="catbox">
+    <summary><span class="lbl">Topics</span> <span class="csum" id="csum">All topics</span></summary>
+    <div class="cbar"><button class="link" id="catAll">Select all</button><span aria-hidden="true">·</span><button class="link" id="catNone">Clear all</button><span class="chint">Tap a heading to toggle its whole group.</span></div>
+    <div id="cats"></div>
+   </details>
+  </div>
   <div class="grp startg">
    <button class="btn" id="start">Start</button>
    <span class="timer" id="timer" aria-live="off">0:00</span>
@@ -404,6 +433,11 @@ const ID=Q.map(q=>hash(q.q+'|'+q.o.join('|')));
 const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}};
 let missed=load('torts-missed'),flags=load('torts-flags');
 const save=()=>{try{localStorage.setItem('torts-missed',JSON.stringify([...missed]));localStorage.setItem('torts-flags',JSON.stringify([...flags]))}catch(e){};const live=new Set(ID);$('#mc').textContent=[...missed].filter(x=>live.has(x)).length;$('#fc').textContent=[...flags].filter(x=>live.has(x)).length};
+const CAT_OF={};CATS.forEach(([g,cs])=>cs.forEach(([c,ts])=>ts.forEach(t=>CAT_OF[t]=c)));
+const ALLC=CATS.flatMap(([g,cs])=>cs.map(c=>c[0]));
+const catOf=q=>q.c||CAT_OF[q.t];
+let csel=(()=>{try{const a=JSON.parse(localStorage.getItem('torts-cats')||'null');if(Array.isArray(a))return new Set(a.filter(c=>ALLC.includes(c)))}catch(e){}return new Set(ALLC)})();
+const saveC=()=>{try{localStorage.setItem('torts-cats',JSON.stringify([...csel]))}catch(e){}};
 let dsel='any',tlim='none',limitMs=0,RES=null,QT=[],NUDGED=[],qT0=0,qArm=-1,nudgeT=null,LS=[],H=[],P=[],X=[],topic='fin',deck=[],ans=[],cur=0,mode='go',done=false,review=false,t0=0,tick=null,elapsed=0,acc=0,paused=false,timedOut=false;
 
 /* characters */
@@ -427,17 +461,19 @@ function pause(){if(!tick)return;sfx('pause');disarm();clearInterval(tick);tick=
 function resume(){if(!paused)return;sfx('resume');paused=false;t0=Date.now();tick=setInterval(drawT,250);$('#paused').hidden=true;$('#pause').hidden=false;drawT();armNudge()}
 
 const inExam=q=>topic==='both'||topic==='miss'||topic==='flag'||q.m===topic;
-const inPool=(q,n)=>(dsel==='any'||q.d===dsel)&&inExam(q)&&(topic==='miss'?missed.has(ID[n]):topic==='flag'?flags.has(ID[n]):true);
+const inPool=(q,n)=>(dsel==='any'||q.d===dsel)&&inExam(q)&&csel.has(catOf(q))&&(topic==='miss'?missed.has(ID[n]):topic==='flag'?flags.has(ID[n]):true);
 const revealed=k=>done||(mode==='go'&&ans[k]!=null);
 const nRight=()=>deck.reduce((c,n,k)=>c+(ans[k]===Q[n].a?1:0),0);
 const nAns=()=>ans.filter(x=>x!=null).length;
-function counts(){const d=q=>dsel==='any'||q.d===dsel;$('#n-mid').textContent=Q.filter(q=>q.m==='mid'&&d(q)).length;$('#n-fin').textContent=Q.filter(q=>q.m==='fin'&&d(q)).length;$('#n-both').textContent=Q.filter(d).length}
+function drawCats(){const d=q=>(dsel==='any'||q.d===dsel)&&inExam(q);const n={};Q.forEach(q=>{if(d(q)){const c=catOf(q);n[c]=(n[c]||0)+1}});$('#cats').innerHTML=CATS.map(([g,cs],gi)=>`<div class="cg"><button class="cgl" data-g="${gi}">${esc(g)}</button><div class="chips">${cs.map(([c])=>`<button data-c="${esc(c)}" aria-pressed="${csel.has(c)}" ${n[c]?'':'disabled'}><span>${esc(c)}</span><span class="n">${n[c]||0}</span></button>`).join('')}</div></div>`).join('');const k=ALLC.filter(c=>csel.has(c)).length;$('#csum').textContent=k===ALLC.length?'All topics':k?`${k} of ${ALLC.length} topics`:'No topics selected';$('#cats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>changeCats(()=>{const c=b.dataset.c;csel.has(c)?csel.delete(c):csel.add(c)}));$('#cats').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>changeCats(()=>{const cs=CATS[+b.dataset.g][1].map(x=>x[0]);const on=cs.every(c=>csel.has(c));cs.forEach(c=>on?csel.delete(c):csel.add(c))}))}
+function changeCats(f){sfx('select');const apply=()=>{f();saveC();counts()};live()?guard(apply):(apply(),ready())}
+function counts(){drawCats();const d=q=>(dsel==='any'||q.d===dsel)&&csel.has(catOf(q));$('#n-mid').textContent=Q.filter(q=>q.m==='mid'&&d(q)).length;$('#n-fin').textContent=Q.filter(q=>q.m==='fin'&&d(q)).length;$('#n-both').textContent=Q.filter(d).length}
 function limitText(n){return tlim==='per'?` You have ${n} minute${n>1?'s':''}, one per question.`:tlim==='custom'?` You have ${+$('#mins').value||0} minutes.`:' The timer counts up from when you press Start.'}
 
 function ready(){
  disarm();stopT();acc=0;limitMs=0;deck=[];ans=[];done=false;review=false;timedOut=false;$('#timer').textContent='0:00';$('#timer').classList.remove('low');$('#score').innerHTML='';$('#meter').style.width='0';$('#grid').innerHTML='';$('#start').textContent='Start';counts();
  const n=Math.min(Q.filter(inPool).length,+$('#len').value);
- const empty=({miss:'No missed questions yet. Nice.',flag:'No flagged questions yet.'}[topic]||'No questions here.')+(dsel!=='any'?` (Difficulty is set to ${DIFF[dsel]}.)`:'');
+ const empty=({miss:'No missed questions yet. Nice.',flag:'No flagged questions yet.'}[topic]||'No questions here.')+(dsel!=='any'?` (Difficulty is set to ${DIFF[dsel]}.)`:'')+(csel.size<ALLC.length?' Try selecting more topics.':'');
  $('#q').innerHTML=n?`<div class="ready"><p>${n} question${n>1?'s':''}, graded ${mode==='go'?'as you go':'all at the end'}.${limitText(n)}</p><button class="btn" id="go">Start</button></div>`:`<div class="ready"><p>${empty}</p></div>`;
  $('#go')?.addEventListener('click',begin);
 }
@@ -488,7 +524,7 @@ function show(){
   }
   box.innerHTML=`<div class="done"><div class="big">${r}/${deck.length}</div><p>${pct}% in ${fmt(elapsed)} (about ${fmt(elapsed/deck.length)} per question)${timedOut?'. Time ran out, so unanswered questions count as wrong':''}.</p><div class="res">${say(judge(pct>=60?'ok':'no'),JN,RES.j.line,`<p>${RES.j.body}</p>`,'fb '+(pct>=60?'ok':'mid'))}${anita}</div><div class="nav2" style="justify-content:center"><button class="btn ghost" id="rev">Review answers</button><button class="btn" id="again">Another round</button></div></div>`;
   $('#rev').onclick=()=>{review=true;cur=0;show()};$('#again').onclick=begin;
-  const gm=$('#goMiss');if(gm)gm.onclick=()=>{setTopic(document.querySelector('.seg [data-t=miss]'));setDiff(document.querySelector('[data-dd=any]'));$('#len').value='999';lenPrev='999';begin()};
+  const gm=$('#goMiss');if(gm)gm.onclick=()=>{setTopic(document.querySelector('.seg [data-t=miss]'));setDiff(document.querySelector('[data-dd=any]'));ALLC.forEach(c=>csel.add(c));saveC();$('#len').value='999';lenPrev='999';begin()};
   return;
  }
  const n=deck[cur],q=Q[n],rv=revealed(cur),a=ans[cur],last=cur===deck.length-1,pm=P[cur],AL=LET[pm.indexOf(q.a)];
@@ -540,6 +576,7 @@ const wire=(sel,set)=>document.querySelectorAll(sel).forEach(c=>c.onclick=()=>{i
 wire('.seg [data-t]',setTopic);wire('[data-dd]',setDiff);wire('[data-m]',setMode);wire('[data-tl]',setLim);
 $('#mins').oninput=()=>{if(!live())ready()};
 $('#len').onchange=()=>{if(live())guard(()=>{lenPrev=$('#len').value},()=>{$('#len').value=lenPrev});else{lenPrev=$('#len').value;ready()}};
+$('#catAll').onclick=()=>changeCats(()=>ALLC.forEach(c=>csel.add(c)));$('#catNone').onclick=()=>changeCats(()=>csel.clear());
 $('#pause').onclick=pause;$('#resume').onclick=resume;
 $('#start').onclick=()=>live()?guard(()=>{}):begin();
 function confirm2(btn,label,act){let t;btn.onclick=()=>{sfx(btn.dataset.armed?'wrong':'flag');if(btn.dataset.armed){clearTimeout(t);delete btn.dataset.armed;btn.textContent=label;act();return}btn.dataset.armed=1;btn.textContent='Are you sure?';t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=label},4000)}}

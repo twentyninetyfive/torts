@@ -9,7 +9,7 @@ It's a static site with no build step, served by a Cloudflare Worker (`wrangler.
 ## Files
 
 - `index.html` – the page (layout, styles, quiz logic)
-- `questions.js` – the question bank (`Q`) and shared sets of facts (`SCEN`)
+- `questions.js` – the question bank (`Q`), shared sets of facts (`SCEN`), sources per topic (`SRC`), and the Topics picker's categories, which follow the Outline's headings (`CATS`)
 - `img/` – portraits of Justice Benjamin Cardozer and Anita Abogada, Esq. (`cardozer-happy|stern-open|closed.webp`, `anita-happy|stern-open|closed.webp`)
 
 ## Anita chibi
@@ -29,5 +29,6 @@ Add a line to `Q` in `questions.js`:
 - `x`: optional, one note per option, `""` for the correct one
 - `d`: `easy`, `hard` or `xhard`; `m`: `mid` (midterm) or `fin` (final)
 - `g`: optional; questions sharing a `g` show the facts from `SCEN[g]` above them and stay together
+- `c`: optional; puts the question in a different Topics category than its `t` would (see `CATS`)
 - `k`: `1` keeps the options in their written order (use it when the explanation names options by letter); otherwise options are shuffled each round
 - Keep the correct answer from being the longest option, and spread the correct letter around.
