@@ -351,6 +351,60 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 .sload summary{cursor:pointer;font-size:14px;color:#d8c5ca;text-decoration:underline;text-underline-offset:3px}
 .newtro{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
 
+/* reference drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(680px,96vw);z-index:60;background:#140709;border-left:4px solid #b3122e;box-shadow:-10px 0 0 #5e0b1c,-24px 0 60px rgba(0,0,0,.5);transform:translateX(110%);transition:transform .32s cubic-bezier(.2,.9,.3,1.05);display:flex;flex-direction:column;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#b3122e;flex:none;background-image:repeating-linear-gradient(-58deg,transparent 0 22px,rgba(0,0,0,.12) 22px 30px)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs a,.dclose{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:16px;text-decoration:none;color:#fff;background:#140709;padding:8px 14px;transform:skewX(-12deg);min-height:40px;display:inline-flex;align-items:center}
+.dtabs a[aria-current]{background:#fff;color:#b3122e}
+.dclose{background:#fff;color:#140709;box-shadow:4px 4px 0 #140709;flex:none}
+.dtabs a:focus-visible,.dclose:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.dbody{overflow-y:auto;padding:8px 22px 40px;flex:1;overscroll-behavior:contain}
+.scrim{display:none}
+body>header,main.wrap{transition:filter .3s,opacity .3s}
+body.dopen>header,body.dopen main.wrap{filter:saturate(.55) brightness(.8)}
+body.dopen main.wrap:hover,body.dopen main.wrap:focus-within{filter:none}
+@media(min-width:1000px){.drawer{width:min(680px,50vw)}body.dopen main.wrap{margin-left:max(16px,2vw);margin-right:calc(min(680px,50vw) + 24px);max-width:none;transition:margin .32s}body.dopen .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.dopen .grp.wide{grid-column:1/3}body.dopen .startg{grid-column:1/3;grid-row:auto;justify-self:start}}
+.scrim[hidden]{display:none}
+@media(max-width:600px){.dhead{flex-direction:column-reverse;align-items:stretch}.dclose{align-self:flex-end}.dtabs a{font-size:14px;padding:7px 10px}.dbody{padding:4px 16px 40px}}
+/* side rail of sheet tabs (desktop) */
+.rail{display:none}
+@media(min-width:900px){
+.rail{display:flex;flex-direction:column;gap:8px;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40}
+.rail a{transform:skewY(-8deg);opacity:1;border-radius:0;writing-mode:vertical-rl;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:16px;text-decoration:none;color:#fff;background:#b3122e;padding:16px 9px;border:3px solid #140709;border-right:0;box-shadow:-5px 5px 0 #5e0b1c;transition:transform .15s,background .15s}
+.rail a:nth-child(2n){background:#5e0b1c;box-shadow:-5px 5px 0 #b3122e}
+.rail a:hover{transform:skewY(-8deg) translateX(-6px);background:#fff;color:#140709}
+.rail a[aria-current]{background:#fff;color:#140709}
+.rail a:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+main.wrap{padding-right:max(4vw,56px)}
+body.dopen .rail{display:none}
+}
+body.dopen .panel{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+body.dopen .panel .startg{padding-top:10px}
+/* Outline sheet */
+.sheet h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,3.4vw,32px);line-height:1.05;margin:30px 0 6px;color:#fff;scroll-margin-top:12px}
+.sheet h2:first-of-type{margin-top:12px}
+.sheet h3{font-size:19px;font-weight:700;margin:24px 0 6px;padding-top:12px;border-top:1px solid #5a2a33;color:#f2c14e;scroll-margin-top:12px}
+.sheet .olead{margin:4px 0 8px;color:#f2e6e8}
+.sheet p{margin:6px 0;line-height:1.55}
+.sheet ul,.sheet ol{padding-left:22px;margin:6px 0}
+.sheet li{margin:5px 0;line-height:1.5}
+.sheet li::marker{color:#ff9aa8;font-weight:700}
+.sheet b{color:#fff}
+.sheet hr{border:0;border-top:3px solid #b3122e;margin:34px 0 8px}
+.sheet .lead{color:#d8c5ca;max-width:66ch;margin:8px 0 4px;font-size:15px}
+.ojump{position:sticky;top:-8px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;background:#140709;border-bottom:1px solid #5a2a33;margin:0 0 6px}
+.ojump a{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.02em;text-decoration:none;color:#fff;background:#5e0b1c;padding:5px 10px;transform:skewX(-10deg)}
+.ojump a:hover{background:#b3122e}
+.ojump a:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:rgba(242,193,78,.45)}100%{background:transparent}}
+.olink{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.olink:hover{color:#f2c14e}
+html body.dopen main.wrap .panel{grid-template-columns:minmax(0,1fr)!important}
+html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
+
 .notes{margin:14px 0 4px}
 .notes label{display:flex;align-items:baseline;gap:10px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:16px;color:#140709;margin-bottom:6px}
 .nsaved{font-family:"Barlow",sans-serif;text-transform:none;letter-spacing:0;font-size:13px;color:#785a61;font-weight:600}
@@ -409,6 +463,10 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
  <div class="wrap">
   <h1>Torts review</h1>
   <button class="mute" id="mute" aria-pressed="false" aria-label="Sound on">♪ Sound on</button>
+  <nav id="nav">
+   <a href="#practice">Practice questions</a>
+   <a href="#outline">Outline</a>
+  </nav>
   <p class="lede">All topics from Torts 1, Prof. Conway's class. Click <button class="link tl" id="openTopics">Topics</button> to focus on the ones you need to practice the most.</p>
   <div><p class="badge"><span>AI generated based off course material, use at own risk</span></p></div>
  </div>
@@ -504,6 +562,555 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
  </div>
 </section>
 </main>
+<nav class="rail" aria-label="Reference"><a href="#outline">Outline</a></nav>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Outline" aria-hidden="true">
+ <div class="dhead"><div class="dtabs" id="dtabs"><a href="#outline">Outline</a></div><a class="dclose" href="#practice" aria-label="Close the outline">✕ Close</a></div>
+ <div class="dbody">
+<section id="outline" class="sheet" hidden>
+ <p class="lead">The class Outline, laid out for quick reference. Question sources link straight to the matching heading.</p>
+ <div class="ojump"><a href="#outline" data-o="o-intentional-torts">Intentional torts</a><a href="#outline" data-o="o-defenses-to-intentional-torts">Defenses to Intentional torts</a><a href="#outline" data-o="o-negligence">Negligence</a><a href="#outline" data-o="o-damages">Damages</a><a href="#outline" data-o="o-strict-liability">Strict liability</a></div>
+<h2 id="o-intentional-torts">Intentional Torts</h2>
+<h3 id="o-intent">Intent</h3>
+<p class="olead">(all intentional torts): purpose/desire to cause the result, <b>or</b> substantial certainty it will result. Motive, good faith, age and mental illness don't matter.</p>
+<h3 id="o-battery">Battery</h3>
+<ol><li>
+Act with intent to cause harmful or offensive contact
+<ul><li>
+Single intent (minority; Restatement): intend only the contact
+</li><li>
+Dual intent (majority): intend the contact <b>and</b> appreciate it is harmful/offensive
+</li></ul>
+</li><li>
+Harmful or offensive contact results
+<ul><li>
+Harmful: physical injury
+</li><li>
+Offensive: offends a reasonable sense of personal dignity (objective, community standard)
+</li><li>
+Contact: direct or indirect; body or anything closely identified with it (clothing, held object); smoke, light etc.
+</li><li>
+Scope: liable for all resulting harm regardless of intended severity (mean to push, cause death = liable for death)
+</li></ul>
+</li></ol>
+<h3 id="o-assault">Assault</h3>
+<ol><li>
+Act with intent to cause h/o contact <b>or</b> apprehension of imminent h/o contact
+</li><li>
+P experiences reasonable imminent apprehension of h/o contact
+<ul><li>
+Reasonable: judged by a reasonable person, not P
+</li><li>
+Imminent: not future, not conditional, not by phone; D must be close enough to make contact
+</li><li>
+P must actually perceive it
+</li></ul>
+</li></ol>
+<h3 id="o-transferred-intent">Transferred intent</h3>
+<p class="olead">D intends one tort against P1 but instead commits:</p>
+<ul><li>
+a different tort on P1 (assault → battery), or
+</li><li>
+the same tort on P2, or
+</li><li>
+a different tort on P2
+</li></ul>
+<h3 id="o-false-imprisonment">False imprisonment</h3>
+<ol><li>
+Intent to confine P within boundaries fixed by D
+<ul><li>
+Only the detention need be intended; good faith irrelevant
+</li></ul>
+</li><li>
+D's act directly or indirectly causes confinement
+<ul><li>
+Physical barrier, force, or threat of immediate force; future threats or non-physical consequences insufficient; doesn’t apply if P is free to go elsewhere
+</li><li>
+Known reasonable means of escape defeats confinement; unknown one does not
+</li></ul>
+</li><li>
+P is aware of the confinement <b>or</b> harmed by it
+</li></ol>
+<h3 id="o-trespass-to-land">Trespass to Land</h3>
+<ol><li>
+P owns or has exclusive possessory interest in the land
+</li><li>
+D intentionally acts, causing a physical invasion of, or failure to leave, the land
+<ul><li>
+Intent = intending to be where you are; mistake, good faith, ignorance irrelevant
+</li><li>
+Includes placing objects, causing a third party to enter, remaining after permission ends
+</li><li>
+Scope: all harm during the trespass, foreseeable or not; nominal damages available if no actual harm takes place
+</li></ul>
+</li></ol>
+<h3 id="o-trespass-to-chattels">Trespass to chattels</h3>
+<p class="olead">D dispossesses P; <b>or</b> impairs condition/quality/value; <b>or</b> deprives P of use for a substantial time; <b>or</b> harms P or the chattel. No nominal damages.</p>
+<h3 id="o-conversion">Conversion</h3>
+<p class="olead">intentional act depriving P of possession, or interfering so seriously (extent, harm, bad faith) that P loses the use of the chattel. D must pay full value.</p>
+<h3 id="o-iied">IIED</h3>
+<ol><li>
+Intentionally <b>or</b> recklessly (conscious disregard of a known likelihood of distress). Only intentional tort with reckless standard
+<ul><li>
+Transferred intent cannot apply
+</li></ul>
+</li><li>
+Extreme <b>and</b> outrageous conduct
+<ul><li>
+Beyond all bounds of decency; more than insults, indignities, threats, petty oppressions
+</li><li>
+Judge screens first; totality of conduct
+</li><li>
+Aggravated by D's authority over P or knowledge of P's susceptibility
+</li></ul>
+</li><li>
+Causing P severe emotional distress
+<ul><li>
+So severe no reasonable person could endure it; intensity and duration
+</li><li>
+No expert proof needed, but some evidence required; no physical injury required
+</li><li>
+Defense: speech on a matter of public concern (1A)
+</li></ul>
+</li></ol>
+<h2 id="o-defenses-to-intentional-torts">Defenses to Intentional Torts</h2>
+<h3 id="o-consent">Consent</h3>
+<p class="olead">P manifests willingness that D's conduct occur</p>
+<ul><li>
+Express (words or written) or implied (conduct a reasonable person reads as consent; silence where protest is expected; ordinary everyday contact)
+</li><li>
+Games: consent to contact within the understood rules/norms until P gives notice of withdrawal
+</li><li>
+Unforeseen injury from consented contact does not void consent
+<ul><li>
+<i>Limits</i>: exceeding the scope of what was consented to; fraud/concealment of a fact D knew (not one D didn't know)
+</li></ul>
+</li></ul>
+<h3 id="o-self-defense">Self-defense</h3>
+<p class="olead">reasonable force to prevent a threatened h/o contact or confinement</p>
+<ul><li>
+Belief must be actual (subjective) <i>and</i> reasonable (objective); all circumstances considered
+</li><li>
+Only the amount and type of force reasonably necessary
+</li><li>
+Deadly force only on reasonable belief of imminent death or serious bodily injury
+</li><li>
+Duty to retreat vs. stand your ground varies by state
+</li></ul>
+<h3 id="o-defense-of-others">Defense of others</h3>
+<p class="olead">same limits as self-defense; threat must be immediate (not past, not future); pled affirmatively</p>
+<h3 id="o-defense-of-property">Defense of property</h3>
+<ol><li>
+Intrusion is not privileged
+</li><li>
+D reasonably believes force is necessary to end it
+</li><li>
+D first asks the intruder to leave
+</li><li>
+Only reasonable force; <i>never</i> force calculated to cause death or serious injury (no spring guns) unless self-defense also applies
+</li></ol>
+<h3 id="o-shopkeeper-s-privilege">Shopkeeper's privilege</h3>
+<p class="olead">(false imprisonment only): reasonable belief of theft; reasonable manner; reasonable time.</p>
+<hr>
+<h2 id="o-negligence">Negligence (ladder — fail one rung, claim fails)</h2>
+<ol><li>
+<b>Duty</b>: D owed P a duty of reasonable care
+</li><li>
+<b>Breach</b>: D's conduct fell below that standard
+</li><li>
+<b>Causation</b>: factual (but-for) <i>and</i> proximate
+</li><li>
+<b>Damage</b>: actual harm to P
+</li></ol>
+<h3 id="o-duty-reasonable-person-standard">Duty: reasonable person standard</h3>
+<ul><li>
+Duty = law (judge); breach = fact (jury).
+</li><li>
+Objective: what a person of ordinary prudence would do, not D's honest best judgment
+</li><li>
+Ordinarily prudent person: ever negligent; acts as the community expects, not as people usually do; not the jurors
+</li><li>
+Judged on knowledge at the time, no hindsight: actual knowledge + constructive knowledge (what a reasonable person would have known) - a question of law
+</li><li>
+"Under the circumstances" adjusts the standard:
+<ul><li>
+<b>Includes:</b>
+</li><li>
+Superior skill/knowledge: held to what a reasonable person <b>with D's</b> skill would do
+</li><li>
+Physical disability: reasonable person <b>with the same disability</b> (must take the precautions such a person would)
+</li><li>
+<b>Includes conditionally</b>
+</li><li>
+Children: reasonable child of the same age, intelligence, maturity, experience (subjective) is included, <b>unless</b> engaged in an inherently dangerous or adult activity (if so, adult standard)
+</li><li>
+<b>Does not include</b>
+</li><li>
+<i>Not</i> mental disability: <b>no</b> allowance for adults; same standard as everyone
+</li><li>
+Dangerous activity: still reasonable care, but more care is reasonable as danger rises; <i>no</i> separate "extraordinary care"
+</li><li>
+<b>Mitigation:</b>
+</li><li>
+Sudden emergency: instruction only if the emergency was not of D's own making (some states: no prior negligence), sudden; and no time to reflect
+</li></ul>
+</li></ul>
+<h3 id="o-breach-ways-to-prove-it">Breach: ways to prove it</h3>
+<ul><li>
+Duty = law (judge); breach = fact (jury).
+<ul><li>
+P bears the burden of production: enough evidence that reasonable jurors could find breach by a preponderance, viewing the evidence most favorably to P.
+</li><li>
+If P has none, directed verdict for D on the whole claim, since breach is a required element
+</li></ul>
+</li><li>
+Compare D's conduct to the reasonable prudent person's - a question of fact
+</li><li>
+(A person who is always reasonable and prudent, <i>not</i> an ‘everyman’)
+<ul><li>
+Adherence to statute <i>doesn’t exonerate</i> - can still be negligent (albeit not per se)
+</li></ul>
+</li><li>
+Learned Hand: breach if <b>B &lt; P <i>L</b></i> <i>(burden of precaution &lt; probability</i> gravity of loss)
+<ul><li>
+Custom: only evidence, never the standard
+<ul><li>
+Industry custom: shield (D followed it) or sword (D didn't); neither conclusive; a whole industry can lag
+</li><li>
+Personal custom: a company's own stricter policies are not evidence of ordinary care
+</li></ul>
+</li></ul>
+</li><li>
+Negligence per se: a statute sets the standard; breach established if:
+<ul><li>
+D violated a statute <i>prohibiting</i> certain conduct
+</li><li>
+Statute was intended to protect against the type of harm suffered (car accident caused by breach of traffic law)
+</li><li>
+P is in the class of persons the statute protects (child smoking law doesn’t protect a phone pole yard)
+</li><li>
+Violation not excused (incapacity; neither knew nor should have known of the occasion to comply; unable to comply after reasonable diligence; emergency not of D's making; compliance riskier) (condo owner had no knowledge of occasion to comply)
+</li></ul>
+</li><li>
+Res ipsa loquitur: inference of breach without direct evidence: (barrel out the window)
+<ul><li>
+Injury of a kind that ordinarily doesn't occur absent negligence
+</li><li>
+Instrumentality in D's control
+</li><li>
+No voluntary contribution by P
+</li><li>
+P is without the evidence peculiar to D
+</li><li>
+Permissible inference for the jury, not a presumption
+</li></ul>
+</li><li>
+Custom: (slip-and-fall at Walmart)
+<ul><li>
+Personal custom: Wal-Mart’s manuals exceed the law; they can’t be held to it (evidence only, not dispositive)
+</li><li>
+Industry custom: Can be evidence but not dispositive. (ship companies should carry radios by reasonable standard)
+</li></ul>
+</li></ul>
+<h3 id="o-recklessness-gross-negligence">Recklessness / gross negligence</h3>
+<p class="olead">(higher culpability; punitive damages)</p>
+<ol><li>
+Objectively, an extreme degree of risk (probability * magnitude)
+</li><li>
+D had actual, subjective awareness of the risk and proceeded with conscious indifference
+</li></ol>
+<h3 id="o-special-duty-duty-to-act">Special duty: duty to act</h3>
+<p class="olead">no general duty to rescue (acts vs. omissions)</p>
+<ul><li>
+No duty to aid unless D caused the peril; no duty to warn of an open and obvious peril; taunts alone don't count (unless P is a young child or mentally ill) (water-flooded cut)
+</li><li>
+<i>Special relationship</i> (innkeeper, common carrier, business inviting the public): first aid and summon help; not all medical care P needs (casino without the heart equipment)
+<ul><li>
+Ends with the relationship (carrier: once P is delivered to a reasonably safe place) (airline and the trash compactor)
+</li></ul>
+</li><li>
+<i>Rescue doctrine</i>: rescuer can recover from the D whose negligence created the peril if:
+<ul><li>
+D's negligence caused the peril (or appearance of peril) to the person rescued
+</li><li>
+Peril was imminent, and a reasonable person would have seen it, and the rescuer actually did
+</li><li>
+Rescuer acted with reasonable care
+</li><li>
+Rescuer's own injury still needs proximate cause (heart attack while helping = unforeseeable)
+</li></ul>
+</li><li>
+<i>Firefighter rule</i>: police/firefighters can't recover for the negligence that brought them to the scene
+</li></ul>
+<h3 id="o-if-you-act">If you act…</h3>
+<ul><li>
+<i>Good Samaritan statutes</i>: no liability for injury caused during good-faith emergency care unless wilful/wanton (TX); not if paid or D caused the emergency; vary by state
+</li><li>
+Anyone who undertakes to act for another, even gratuitously, must not do it negligently (coast guard helicopter)
+</li></ul>
+<h3 id="o-special-duty-protecting-third-parties">Special duty: protecting third parties</h3>
+<p class="olead">no duty to control others <b>unless</b> a special relationship with the actor (duty to control) or with the victim (right to protection)</p>
+<ul><li>
+Mental health professionals (Tarasoff): duty to warn when
+<ul><li>
+A specific, immediate threat of serious bodily injury is communicated to them, <b>and</b>
+</li><li>
+It targets a specifically identified or readily identifiable victim
+</li><li>
+Disclose only what's necessary to prevent the harm
+</li></ul>
+</li><li>
+Physicians: duty to warn family/others foreseeably exposed to a patient's contagious disease (cluster effect deaths)
+</li><li>
+Employers: if employer exercises control over an incapacitated employee, must act as a reasonably prudent employer to prevent risk to others (Drunk guy told to go home from work)
+</li><li>
+Duty to control others also owed by parents of minors, custodians of dangerous persons, and those using their property for certain activities (p. 348 n.2)
+</li></ul>
+<h3 id="o-special-duty-limited-by-nature-of-harm">Special duty: limited by nature of harm</h3>
+<ul><li>
+Zone of danger: P within the immediate area of physical danger can recover; replaced the impact rule (no recovery without impact plus contemporaneous physical injury)
+</li><li>
+Dillon bystander test (foreseeability):
+<ul><li>
+P near the scene (hears it from across the street = qualified!)
+</li><li>
+Shock from direct, contemporaneous sensory observation, not learning of it later (some jxs looser)
+</li><li>
+P and victim closely related: blood or marriage (fiancée excluded)
+</li><li>
+Victim suffered at least serious bodily injury (most jxs)
+</li></ul>
+</li><li>
+No independent NIED claim (TX; only CA, HI and a few allow it); mental anguish still recoverable via breach of another duty; no NIED claim for property loss (p. 355 n.4)
+</li><li>
+Pure economic loss: no recovery absent personal injury or property damage (not tested)
+</li></ul>
+<h3 id="o-special-duty-primary-assumption-of-risk">Special duty: primary assumption of risk</h3>
+<p class="olead">no duty to protect against risks inherent in the activity (foul balls, skiing)</p>
+<ul><li>
+Inherent = risks P wants to confront, or that can't be removed without changing the activity; risks D could remove with reasonable care are not inherent (snowboarding risk of crashing, vs. an obstacle left in the middle of a piste)
+</li></ul>
+<h3 id="o-premises-liability">Premises liability</h3>
+<p class="olead">P hurt on D's land; duty depends on P's status (about half of states)</p>
+<ul><li>
+<i>Trespasser</i>
+<ul><li>
+Mere trespasser: only no wilful or wanton injury (conscious act/omission knowing injury is likely)
+</li><li>
+Entered to commit a crime: only no intentional injury (copper stealers electrocuted, no liability)
+</li><li>
+Attractive nuisance (child trespassers): D liable if
+<ul><li>
+D knows/should know children are likely to trespass there
+</li><li>
+D knows/should know the condition risks death or serious harm to them
+</li><li>
+Because of youth, children don't discover the condition or realize the risk
+</li><li>
+Utility of the condition and burden of fixing it are slight vs. the risk
+</li><li>
+D fails to use reasonable care to eliminate the danger or protect them (unfenced pool when he knew kids lived next door)
+</li></ul>
+</li></ul>
+</li><li>
+<i>Licensee</i> (enters with consent, for own purposes): P must show
+<ul><li>
+Condition posed an unreasonable risk; owner <b>actually</b> knew of it; licensee didn't
+</li><li>
+Owner failed to use ordinary care to protect licensee; proximate cause (in-law cut down a tree, owner not liable)
+</li></ul>
+</li><li>
+<i>Invitee</i> (enters for mutual benefit): P must show
+<ul><li>
+Owner had actual <b>or</b> constructive knowledge of a condition posing an unreasonable risk
+</li><li>
+Owner failed to use reasonable care to reduce/eliminate it; proximate cause
+</li><li>
+Constructive notice: reasonable inspection would have found it; slow deterioration is no defense
+</li><li>
+Open and obvious dangers: no duty to warn
+</li><li>
+Third-party crime: duty rests on D's actual awareness of the danger; reasonable care to warn/protect; social host only if the crime is foreseeable (frat house and sexual assault) (past similar incidents, totality)
+</li></ul>
+</li><li>
+Some jxs reject the categories: reasonable care under the circumstances (trespassers still treated differently)
+</li></ul>
+<h3 id="o-professionals">Professionals</h3>
+<p class="olead">professional custom <b>sets</b> the standard (contrast to industry custom, which does not)</p>
+<ul><li>
+Not liable for failing to follow practices not accepted in the profession; lay jurors don't second-guess
+<ul><li>
+If you’re “governed” like an accountant, you count. A manufacturer does not
+</li></ul>
+</li><li>
+Doctors and lawyers, yes; not every skilled job (car designer); an industry can't claim the custom shield (Volkswagen and the battery in the passenger seat)
+</li><li>
+Informed consent: undisclosed inherent risk materializes, and P would have refused if told (distinct from malpractice)
+</li><li>
+Duty runs to the client only (will drafter owes no duty to intended beneficiaries, TX)
+</li></ul>
+<h3 id="o-breach-causation">Breach – Causation</h3>
+<ul><li>
+Breach is a question of fact for the jury
+</li><li>
+Cause in fact (aka actual cause). Usually <i>But-for</i>: remove D's breach, does the harm still happen? Negligence and cause are separate; a negligent D who didn't cause the harm wins
+<ul><li>
+When but-for fails, new ways to establish causation:
+<ul><li>
+Multiple sufficient independent causes: each act alone would have caused the harm → each is a factual cause (the two combining fires)
+</li><li>
+Alternative liability: 2+ named tortious Ds, P can't tell which caused it → burden shifts to Ds (the two hunters who both fired)
+</li><li>
+Market-share liability: fungible product, maker unidentifiable → liability by market share (DES only)
+</li></ul>
+</li></ul>
+</li><li>
+Proximate cause: limits liability where the harm is too remote or surprising; tie the specific harm P suffered to D's negligent conduct (Palsgraf and the exploding package)
+<ul><li>
+Palsgraf: Cardozo limits liability via duty to foreseeable Ps (law, for judge)
+</li><li>
+Andrews duty runs to everyone, limited only by proximate cause, which is flexible (fact, for jury)
+</li><li>
+Three distinct tests (can be combined):
+<ul><li>
+Direct cause (tiny minority): direct connection, not too many intervening causes; liable even if outcome unforeseeable
+</li><li>
+<b>Foreseeability</b> (<b>majority</b>): was the <b>type</b> of accident within the scope of the risk that made D negligent? Not the exact sequence or extent; breach alone doesn't prove proximate cause
+</li><li>
+(the bizarre Miami car crash was foreseeable in the type of damage)
+</li><li>
+(the slipping on the vomit because of the bad shrimp was not)
+</li><li>
+Substantial factor: number and effect of other factors; whether D's forces were continuous and active up to the harm, or created a harmless situation later acted on by others; lapse of time. D can be a substantial factor despite other causes (asbestos + heavy smoker); a fire put out the day before was not. (Brisboy, the asbestos case across multiple years and employers)
+</li></ul>
+</li><li>
+Eggshell plaintiff: D takes P as found; liable for full extent of harm; extent need not be foreseeable, only type
+</li><li>
+Shabby millionaire: D liable for unforeseeably large economic losses (lost wages) of a P who appeared to have low income
+</li><li>
+Intervening cause: third party's act after D's negligence; foreseeable ones (medical malpractice, even foreseeable crime) don't break the chain
+</li><li>
+Superseding cause: unforeseeable intervening act; breaks the chain; D not liable (it was foreseeable that a giant GWB mask would rile up a rowdy drunken patron at a casino, therefore not superseding)
+</li></ul>
+</li></ul>
+<h3 id="o-causation-3-step-analysis">Causation 3-step analysis</h3>
+<p class="olead">(1) but-for cause (or an alternative)? (2) proximate cause (foreseeability test unless told otherwise)? (3) any superseding cause? These are all separate!</p>
+<h3 id="o-damage">Damage</h3>
+<p class="olead">P must suffer actual harm (no nominal damages in negligence).</p>
+<h3 id="o-defenses-to-negligence">Defenses to Negligence</h3>
+<ul><li>
+<i>Contributory negligence</i>: any P negligence <b>bars</b> recovery (just 4-5 states still using it, e.g. AL) (riding the horse too fast and hitting a pole)
+</li><li>
+<i>Comparative fault</i> (45-46 states): recovery reduced by P's share
+<ul><li>
+“Pure”: P recovers minus their percentage of culpability. (Just 8-10 states left.)
+</li><li>
+Modified: P recovers only below a threshold (e.g. P less at fault than D, 50%, 49%, 51%...) (Most states.)
+</li><li>
+Jury apportions fault (blameworthiness vs. causal role)
+</li></ul>
+</li><li>
+<i>Express assumption of risk</i> (exculpatory clause) valid only if:
+<ul><li>
+It doesn't offend the public interest (hospital can't disclaim)
+</li><li>
+It clearly and unambiguously releases D from its own future negligence; strictly construed against D; ambiguity is a question of law (the gym which didn’t write the print with sufficient clarity)
+</li></ul>
+</li><li>
+<i>Secondary implied assumption of risk</i>: D breached; P knew of the risk and proceeded anyway
+<ul><li>
+Actual knowledge (or danger so obvious P must have known); appreciation of its gravity; voluntary exposure (the gymnast in the pyramid; the slippery ice at the hotel)
+</li><li>
+Reasonable (qualified, run into fire to save a child) vs. unreasonable (unqualified, to get a hat); largely absorbed by comparative fault and we don’t need the reasonable v. unreasonable distinction for the exam.
+</li></ul>
+</li></ul>
+<hr>
+<h2 id="o-damages">Damages</h2>
+<p class="olead">(compensatory: make P whole; jury decides; required in negligence, no nominal)</p>
+<ul><li>
+<i>Special</i> (economic): lost earnings and earning capacity, past and future medical, property repairs; can be done by formula (itemized verdict form helps P)
+</li><li>
+<i>General</i> (non-economic): pain and suffering, emotional anguish; no easy dollar value
+<ul><li>
+Wide jury latitude, <b>not</b> unlimited; sympathy/prejudice can't drive it; can't materially deviate from fair and reasonable compensation
+</li><li>
+<i>Remittitur</i>: judge cuts an excessive award; P takes it or gets a new trial. <i>Additur</i>: the reverse
+</li></ul>
+</li><li>
+<i>Survival claim</i>: <b>not</b> a new cause of action; the decedent's own claim passes on at death (wages lost before death, medical, pain and suffering); <b>no</b> consortium
+</li><li>
+<i>Wrongful death</i>: a <b>new</b> cause of action for the survivors' own loss (pecuniary: support and services they'd have received); <b>includes</b> consortium; some states hybrid, allowing both (TN)
+</li><li>
+<i>Property</i>: market value before minus after; most jxs no emotional value (the dog); heirloom exception for sentimental items
+</li></ul>
+<h3 id="o-limits-on-damages">Limits on damages</h3>
+<ul><li>
+<i>Failure to mitigate</i> (avoidable consequences rule): post-tort duty on P to use reasonable care to lessen the harm; either way, it reduces P's damages
+<ul><li>
+As damages (traditional): jury subtracts what P could have avoided
+</li><li>
+As fault (newer): P's failure counts as comparative fault
+</li><li>
+Seat-belt defense in TX = <b>fault</b>, not mitigation (it's pre-occurrence) (the unbelted passenger)
+</li></ul>
+</li><li>
+Collateral source rule and statutory caps: not covered
+</li></ul>
+<h3 id="o-apportionment">Apportionment</h3>
+<p class="olead">multiple tortfeasors, one indivisible harm</p>
+<ul><li>
+<i>Joint and several</i>: <b>any</b> D who was a cause can be liable for <b>all</b> of P's damages; P can sue one, some or all; the D who pays seeks contribution from the others (still law in 7 states)
+<ul><li>
+One-satisfaction rule: P recovers only once for a given harm
+</li></ul>
+</li><li>
+<i>Several only</i> (many courts): each D pays only its own share of fault; P recovers if under 50% at fault; no contribution suits needed (TN)
+</li><li>
+<i>Threshold joint and several</i> (most jxs that keep J&amp;S; statutory): a D above the threshold pays all, below it only its share (TX over 50%; NJ 60%+) (Balentine is back!)
+</li><li>
+Absent or immune actors: immunity <b>doesn't</b> stop fault being apportioned to them, so no D pays more than its share; dismissal (no duty as a matter of law) does stop fault being apportioned
+</li><li>
+<i>Negligent enabling</i>: a D who breached a duty to prevent the later intentional tort can't shift fault onto the intentional tortfeasor; jx split (TN won't apportion)
+</li></ul>
+<h3 id="o-vicarious-liability">Vicarious liability</h3>
+<p class="olead">liability by association; adds a deep-pocket D, doesn't release the employee</p>
+<ul><li>
+<i>Respondeat superior</i>: employer liable for an employee's torts within the course and scope of employment
+<ul><li>
+Independent contractor ≠ employee (defined carefully by statute)
+</li><li>
+Scope can reach outside the office if in furtherance of the employer's business (driving around town at a convention weekend to find colleagues)
+</li><li>
+Intentional torts only if within scope (road rage attack almost never is) (angry trucker attacks a motorist - company not liable)
+</li></ul>
+</li></ul>
+<h3 id="o-concert-of-action">Concert of action</h3>
+<p class="olead">liable for another's tort when acting in concert (like conspiracy, aiding and abetting); unlike vicarious liability, D did <b>some</b> wrong</p>
+<ul><li>
+P can sue any one concerted tortfeasor, who can seek contribution from the others (the group throwing
+</li><li>
+Substantial assistance or encouragement to the tortfeasor = liable
+</li><li>
+Duty to a third party only with actual knowledge or special reason to know the act creates a foreseeable risk (texting someone you <b>know</b> is driving and will look)
+</li></ul>
+<hr>
+<h2 id="o-strict-liability">Strict liability</h2>
+<p class="olead">no fault; <b>reasonable care is no defense</b>; a D who chooses an activity creating unique, significant risks acts as insurer</p>
+<ul><li>
+<i>Unusually dangerous activities</i>: whoever brings onto land anything likely to do mischief if it escapes keeps it at their peril (reservoir over unknown mine shafts floods the neighbor) (dynamite blasting)
+</li><li>
+<i>Animals</i>
+<ul><li>
+Wild/dangerous animal: strict liability, but only for the kind of harm it's known for (if a bear falls asleep on the highway and a car hits it, owner only liable if he was negligent in its keeping)
+</li><li>
+<i>Not strict liability:</i> Not dangerous animal (tame/useful by species): liable only if D intentionally caused the harm or negligently failed to prevent it
+</li><li>
+<i>Not strict liability:</i> scienter claim for a non-dangerous (tame/useful by species) animal  if <b>this</b> animal was abnormally dangerous <b>and</b> the owner knew or should have known of its propensity (Minn. babysitter scratched by a cat known to be rough during play, but not prone to attack)
+</li></ul>
+</li></ul>
+</section>
+ </div>
+</aside>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtxt"><div class="mbox"><p id="mtxt">This will end your current quiz and start a new one. Are you sure?</p><div class="mbtns"><button class="btn ghost" id="mno">Keep going</button><button class="btn" id="myes">Start new quiz</button></div></div></div>
 
@@ -604,7 +1211,7 @@ function stat(){
  $('#grid').innerHTML=deck.map((n,k)=>{let c=[];if(revealed(k)&&ans[k]!=null)c.push(ans[k]===Q[n].a?'ok':'no');else if(done)c.push('no');else if(ans[k]!=null)c.push('an');if(flags.has(ID[n]))c.push('fl');if(k===cur&&(review||!done))c.push('cur');return `<button class="${c.join(' ')}" data-k="${k}" aria-label="Question ${k+1}${flags.has(ID[n])?', flagged':''}">${k+1}</button>`}).join('');
  $('#grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{sfx('move');cur=+b.dataset.k;if(done)review=true;show()});
 }
-function srcLine(q,lab='Sources'){const r=(typeof SRC!=='undefined'&&SRC[q.t])||null;const parts=[`Outline: ${esc(catOf(q))}`];if(r){if(r.s)parts.push(r.s);if(r.u)parts.push('Underwood '+r.u)}return `<span class="src"><b>${lab}:</b> ${parts.join(' · ')}</span>`}
+function srcLine(q,lab='Sources'){const r=(typeof SRC!=='undefined'&&SRC[q.t])||null;const parts=[`<a class="olink" href="#outline" data-o="${oid(catOf(q))}">Outline: ${esc(catOf(q))}</a>`];if(r){if(r.s)parts.push(r.s);if(r.u)parts.push('Underwood '+r.u)}return `<span class="src"><b>${lab}:</b> ${parts.join(' · ')}</span>`}
 function whyList(q,pm,skip){if(!q.x)return '';const items=pm.map((oi,k)=>oi===q.a||oi===skip?'':`<li><span class="k">${LET[k]}</span><span>${esc(q.x[oi])}</span></li>`).join('');return items?`<p class="whyh">Why the others are wrong</p><ul class="why">${items}</ul>`:''}
 function show(){
  disarm();saveSess();
@@ -685,7 +1292,7 @@ $('#start').onclick=()=>live()?guard(()=>{}):begin();
 function confirm2(btn,label,act){let t;btn.onclick=()=>{sfx(btn.dataset.armed?'wrong':'flag');if(btn.dataset.armed){clearTimeout(t);delete btn.dataset.armed;btn.textContent=label;act();return}btn.dataset.armed=1;btn.textContent='Are you sure?';t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=label},4000)}}
 confirm2($('#resetMiss'),'Reset missed',()=>{missed.clear();save();if(topic==='miss')ready()});
 confirm2($('#resetFlag'),'Clear flags',()=>{flags.clear();save();if(topic==='flag')ready();else if(deck.length)show()});
-document.addEventListener('keydown',e=>{if(!$('#modal').hidden||!deck.length||paused||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else{const k='abcdef'.indexOf(e.key.toLowerCase());if(k>=0&&k<P[cur].length&&!(done&&!review))pick(P[cur][k])}});
+document.addEventListener('keydown',e=>{if(!$('#modal').hidden||e.target.closest?.('#drawer')||$('#drawer').classList.contains('open')||!deck.length||paused||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else{const k='abcdef'.indexOf(e.key.toLowerCase());if(k>=0&&k<P[cur].length&&!(done&&!review))pick(P[cur][k])}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#mno').click()},true);
 
 /* original synthesized UI sounds (Web Audio) */
@@ -759,6 +1366,22 @@ async function checkHashSave(){const m=location.hash.match(/^#save=([A-Za-z0-9_-
  pend={act:()=>{SAVE_KEYS.forEach(k=>{try{if(d[k]!=null)localStorage.setItem(k,d[k]);else localStorage.removeItem(k)}catch(e){}});history.replaceState(null,'',location.pathname);location.reload()},cancel:()=>{history.replaceState(null,'',location.pathname)},noBegin:true};
  return true}
 
+
+/* Outline drawer */
+const OALIAS={'Recklessness':'o-recklessness-gross-negligence','Causation: cause in fact':'o-breach-causation','Causation: proximate cause':'o-breach-causation'};
+function oid(c){return OALIAS[c]||'o-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+const sheets=['outline'];
+function route(){const h=location.hash.slice(1);const v=sheets.includes(h)?h:null;const d=$('#drawer');
+ sheets.forEach(id=>document.getElementById(id).hidden=id!==v);
+ d.classList.toggle('open',!!v);d.setAttribute('aria-hidden',!v);$('#scrim').hidden=!v;document.body.classList.toggle('dopen',!!v);
+ const cur=v||'practice';document.querySelectorAll('#nav a,#dtabs a,.rail a').forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));}
+let pendingO=null;
+function jumpTo(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-o]');if(!a)return;e.preventDefault();const id=a.dataset.o;if(location.hash!=='#outline'){pendingO=id;location.hash='outline'}else jumpTo(id)});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#save='))return;sfx(location.hash==='#outline'?'hint':'move');route();if(location.hash==='#outline'){const db=$('.dbody');if(pendingO){const id=pendingO;pendingO=null;setTimeout(()=>jumpTo(id),340)}else if(db)db.scrollTop=db.scrollTop}});
+$('#scrim').onclick=()=>{location.hash='practice'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').hidden&&$('#drawer').classList.contains('open'))location.hash='practice'},true);
+
 /* save the round so a refresh or an accidental Back doesn't lose it */
 const SKEY='torts-session';
 function saveSess(){try{if(!deck.length){localStorage.removeItem(SKEY);return}localStorage.setItem(SKEY,JSON.stringify({v:1,ids:deck.map(n=>ID[n]),ans,P,X,H,LS,cur,mode,done,timedOut,used:used(),limitMs,elapsed,topic,dsel,tlim,len:$('#len').value,newt:NEWT,at:Date.now()}))}catch(e){}}
@@ -785,7 +1408,7 @@ function restoreSess(){
 setInterval(()=>{if(tick)saveSess()},5000);
 ['pagehide','beforeunload'].forEach(ev=>addEventListener(ev,saveSess));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSess()});
-save();saveNotes();drawTro();if(!restoreSess())ready();checkHashSave();
+save();saveNotes();drawTro();route();if(!restoreSess())ready();checkHashSave();
 }
 </script>
 </body>
