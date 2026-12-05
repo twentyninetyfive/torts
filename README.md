@@ -32,3 +32,7 @@ Add a line to `Q` in `questions.js`:
 - `c`: optional; puts the question in a different Topics category than its `t` would (see `CATS`)
 - `k`: `1` keeps the options in their written order (use it when the explanation names options by letter); otherwise options are shuffled each round
 - Keep the correct answer from being the longest option, and spread the correct letter around.
+
+## Saving and trophies
+
+Everything (missed, flagged, notes, trophies, topic picks, the round in progress) lives in the browser's localStorage. **Trophies & saving** on the page packs it into a compressed `#save=` link people can email to themselves and open on another device. Trophies: silver for 80%+ and gold for 100% on a topic (needs at least 5 of its questions in a round, or all of them for small topics) or a top-level group (at least 10).

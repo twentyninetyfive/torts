@@ -324,6 +324,33 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 .paused{align-items:start!important;place-items:start center!important}
 .paused>div{position:sticky;top:max(60px,12vh);padding-top:60px}
 .qtag.cat{background:#140709;color:#fff;font-family:"Barlow",sans-serif;text-transform:none;font-weight:700;font-size:13px;letter-spacing:0}
+.progg{border-bottom:1px dashed #5a2a33;padding-bottom:14px}
+.tro summary{background:#5e0b1c}
+.tro summary:hover{background:#3e0a14}
+.tnote{font-size:15px;color:#d8c5ca;margin:14px 0 6px;max-width:70ch}
+.tnote .gold{color:#f2c14e}.tnote .silv{color:#d9dde3}
+.tg{margin-top:14px}
+.tg h4{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:15px;color:#ff9aa8;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.tlist{display:flex;flex-wrap:wrap;gap:6px 8px}
+.tr{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:4px 10px 4px 6px;border:2px dashed #5a2a33;color:#bb9aa2;transform:skewX(-8deg)}
+.tr>*{transform:skewX(8deg)}
+.tr.silver{border:2px solid #d9dde3;color:#fff}
+.tr.gold{border:2px solid #f2c14e;color:#fff;background:rgba(242,193,78,.12)}
+.cup{width:18px;height:18px;flex:none}
+.cup path{fill:#3e1b22}
+.silver .cup path{fill:#d9dde3}.gold .cup path{fill:#f2c14e}
+.tg h4 .cup{width:20px;height:20px}
+.savebox{margin-top:18px;padding-top:6px;border-top:1px dashed #5a2a33}
+.srow{gap:10px!important;flex-wrap:wrap}
+#semail,#scode{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:0;background:#fff;color:#140709;flex:1 1 240px;min-width:0}
+#semail:focus-visible,#scode:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.smsg{font-size:14px;color:#f2c14e;min-height:1.2em;margin:8px 0 0}
+.sload{margin-top:10px}
+.cats .sload summary{background:none!important;box-shadow:none;transform:none;min-height:0;padding:0;display:inline-block}
+.cats .sload summary::before{content:none}
+.sload summary{cursor:pointer;font-size:14px;color:#d8c5ca;text-decoration:underline;text-underline-offset:3px}
+.newtro{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
+
 .notes{margin:14px 0 4px}
 .notes label{display:flex;align-items:baseline;gap:10px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:16px;color:#140709;margin-bottom:6px}
 .nsaved{font-family:"Barlow",sans-serif;text-transform:none;letter-spacing:0;font-size:13px;color:#785a61;font-weight:600}
@@ -396,6 +423,19 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
     <summary><span class="ttl">Topics</span><span class="csum" id="csum">All topics</span><span class="cta" id="cta">Choose topics</span></summary>
     <div class="cbar"><button class="link" id="catAll">Select all</button><span aria-hidden="true">·</span><button class="link" id="catNone">Clear all</button><span class="chint">Tap a heading to toggle its whole group.</span></div>
     <div id="cats"></div>
+   </details>
+  </div>
+  <div class="grp catg progg">
+   <details class="cats tro" id="trobox">
+    <summary><span class="ttl">Trophies &amp; saving</span><span class="csum" id="tsum">0 trophies</span><span class="cta" id="tcta">Open</span></summary>
+    <p class="tnote">Score 80% or more on a topic in a round to earn <b class="silv">silver</b>, 100% for <b class="gold">gold</b>. A topic counts once a round has at least 5 of its questions (or all of them, for small topics); a group needs at least 10.</p>
+    <div id="tcase"></div>
+    <div class="savebox">
+     <p class="tnote"><b>Save your progress</b> (missed and flagged questions, notes, trophies, topic picks and any round in progress). There's no login, so the save travels as a link you can email to yourself and open on any device.</p>
+     <div class="row srow"><input id="semail" type="email" placeholder="you@example.com" aria-label="Your email address" autocomplete="email"><button class="btn" id="sMail">Email me a save link</button><button class="btn ghost" id="sCopy">Copy save link</button></div>
+     <p class="smsg" id="smsg" aria-live="polite"></p>
+     <details class="sload"><summary>Load a save code instead</summary><div class="row srow"><input id="scode" type="text" placeholder="Paste a save link or code" aria-label="Save link or code"><button class="btn ghost" id="sLoad">Load</button></div></details>
+    </div>
    </details>
   </div>
   <div class="grp">
@@ -542,7 +582,7 @@ function begin(){
  const units=[],byG={};pool.forEach(n=>{const g=Q[n].g;if(g){if(!byG[g]){byG[g]=[];units.push(byG[g])}byG[g].push(n)}else units.push([n])});
  shuf(units);deck=[];for(const u of units){if(deck.length>=len)break;if(deck.length+u.length<=len)deck.push(...u)}
  if(!deck.length&&units.length)deck=units[0].slice(0,len);
- ans=deck.map(()=>null);H=deck.map(()=>0);LS=[];RES=null;QT=[];NUDGED=[];timedOut=false;
+ ans=deck.map(()=>null);H=deck.map(()=>0);LS=[];RES=null;NEWT=[];QT=[];NUDGED=[];timedOut=false;
  P=deck.map(n=>{const q=Q[n],idx=q.o.map((_,i)=>i);if(q.k)return idx;const free=idx.filter(i=>!/^(None|All|Both|Neither) of/.test(q.o[i]));const sh=shuf([...free]);let f=0;return idx.map(i=>free.includes(i)?sh[f++]:i)});
  X=deck.map(n=>{const q=Q[n],w=q.o.map((_,i)=>i).filter(i=>i!==q.a);return w[Math.floor(Math.random()*w.length)]});
  cur=0;done=false;review=false;
@@ -554,7 +594,7 @@ function grade(k){const n=deck[k];if(ans[k]===Q[n].a){if(topic==='miss')missed.d
 function finish(){
  if(mode==='end')deck.forEach((n,k)=>grade(k));
  else deck.forEach((n,k)=>{if(ans[k]==null&&timedOut)missed.add(ID[n])});
- done=true;review=false;stopT();save();show();sfx('fanfare');
+ done=true;review=false;stopT();save();awardTrophies();show();sfx('fanfare');
 }
 function stat(){
  if(!deck.length)return;
@@ -580,7 +620,7 @@ function show(){
    const tl=Object.entries(byT).sort((a,b)=>b[1]-a[1]);
    anita=say(counsel(pct<60?'stern':'ok'),AN,RES.l,`<p>You missed ${wrongK.length}${skipped?` (including ${skipped} left blank${timedOut?' when time ran out':''})`:''}.</p><p><b>Worth rereading in your outline:</b> ${tl.slice(0,6).map(([t,c])=>esc(t)+(c>1?` (${c})`:'')).join(' · ')}${tl.length>6?` · and ${tl.length-6} more`:''}</p><button class="link" id="goMiss">Practice my missed questions →</button>`,'hint');
   }
-  box.innerHTML=`<div class="done"><div class="big">${r}/${deck.length}</div><p>${pct}% in ${fmt(elapsed)} (about ${fmt(elapsed/deck.length)} per question)${timedOut?'. Time ran out, so unanswered questions count as wrong':''}.</p><div class="res">${say(judge(pct>=60?'ok':'no'),JN,RES.j.line,`<p>${RES.j.body}</p>`,'fb '+(pct>=60?'ok':'mid'))}${anita}</div><div class="nav2" style="justify-content:center"><button class="btn ghost" id="rev">Review answers</button><button class="btn" id="again">Another round</button></div></div>`;
+  box.innerHTML=`<div class="done"><div class="big">${r}/${deck.length}</div><p>${pct}% in ${fmt(elapsed)} (about ${fmt(elapsed/deck.length)} per question)${timedOut?'. Time ran out, so unanswered questions count as wrong':''}.</p><div class="res">${say(judge(pct>=60?'ok':'no'),JN,RES.j.line,`<p>${RES.j.body}</p>${NEWT.length?`<p><b>New trophies:</b></p><ul class="newtro">${NEWT.map(t=>`<li class="tr ${t.l}">${CUP}<span>${esc(t.label)} (${t.r}/${t.n})</span></li>`).join('')}</ul>`:''}`,'fb '+(pct>=60?'ok':'mid'))}${anita}</div><div class="nav2" style="justify-content:center"><button class="btn ghost" id="rev">Review answers</button><button class="btn" id="again">Another round</button></div></div>`;
   $('#rev').onclick=()=>{review=true;cur=0;show()};$('#again').onclick=begin;
   const gm=$('#goMiss');if(gm)gm.onclick=()=>{setTopic(document.querySelector('.seg [data-t=miss]'));setDiff(document.querySelector('[data-dd=any]'));ALLC.forEach(c=>csel.add(c));saveC();$('#len').value='999';lenPrev='999';begin()};
   return;
@@ -625,9 +665,9 @@ function pick(k){
 const live=()=>deck.length&&!done;
 $('#q').addEventListener('click',e=>{if(e.target.closest('#fs'))toggleFS()});
 let pend=null,lenPrev=$('#len').value;
-function guard(act,cancel){if(!live()){act();return}pend={act,cancel};sfx('pause');$('#modal').hidden=false;$('#mno').focus()}
+function guard(act,cancel){if(!live()){act();return}$('#mtxt').textContent='This will end your current quiz and start a new one. Are you sure?';$('#myes').textContent='Start new quiz';$('#mno').textContent='Keep going';pend={act,cancel};sfx('pause');$('#modal').hidden=false;$('#mno').focus()}
 $('#mno').onclick=()=>{$('#modal').hidden=true;sfx('resume');pend&&pend.cancel&&pend.cancel();pend=null};
-$('#myes').onclick=()=>{$('#modal').hidden=true;const p=pend;pend=null;if(p){p.act();begin()}};
+$('#myes').onclick=()=>{$('#modal').hidden=true;const p=pend;pend=null;if(p){p.act();if(!p.noBegin)begin()}};
 const setTopic=c=>{topic=c.dataset.t;document.querySelectorAll('.seg [data-t]').forEach(x=>x.setAttribute('aria-pressed',x===c))};
 const setMode=c=>{mode=c.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===c))};
 const setDiff=c=>{dsel=c.dataset.dd;document.querySelectorAll('[data-dd]').forEach(x=>x.setAttribute('aria-pressed',x===c))};
@@ -670,9 +710,58 @@ function drawMute(){const m=$('#mute');m.setAttribute('aria-pressed',muted);m.te
 $('#mute').onclick=()=>{muted=!muted;try{localStorage.setItem('torts-mute',muted?'1':'0')}catch(e){};drawMute();if(!muted)sfx('select')};
 drawMute();
 
+
+/* trophies: 80% = silver, 100% = gold, per topic and per group */
+const CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v3h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v3H8v-3h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3V2zm0 5H5v1a3 3 0 0 0 1.6 2.6A6 6 0 0 1 6 8V7zm12 0v1a6 6 0 0 1-.6 2.6A3 3 0 0 0 19 8V7h-1z"/></svg>';
+let TRO=(()=>{try{const o=JSON.parse(localStorage.getItem('torts-trophies')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}})();
+const saveTro=()=>{try{localStorage.setItem('torts-trophies',JSON.stringify(TRO))}catch(e){}};
+const GROUP_OF={};CATS.forEach(([g,cs])=>cs.forEach(([c])=>GROUP_OF[c]=g));
+const CAT_TOTAL={},GROUP_TOTAL={};Q.forEach(q=>{const c=catOf(q);CAT_TOTAL[c]=(CAT_TOTAL[c]||0)+1;GROUP_TOTAL[GROUP_OF[c]]=(GROUP_TOTAL[GROUP_OF[c]]||0)+1});
+let NEWT=[];
+function awardTrophies(){
+ NEWT=[];const c={},g={};
+ deck.forEach((n,k)=>{const q=Q[n],ct=catOf(q),gr=GROUP_OF[ct],ok=ans[k]===q.a?1:0;(c[ct]=c[ct]||[0,0]);c[ct][0]+=ok;c[ct][1]++;(g[gr]=g[gr]||[0,0]);g[gr][0]+=ok;g[gr][1]++});
+ const rank={silver:1,gold:2};
+ const tryAward=(key,label,[r,n],need)=>{if(n<need)return;const p=r/n,lv=p===1?'gold':p>=.8?'silver':null;if(!lv)return;const old=TRO[key];if(!old||rank[lv]>rank[old.l]){TRO[key]={l:lv,d:Date.now()};NEWT.push({key,label,l:lv,r,n})}};
+ for(const ct in c)tryAward('c:'+ct,ct,c[ct],Math.min(5,CAT_TOTAL[ct]));
+ for(const gr in g)tryAward('g:'+gr,gr,g[gr],Math.min(10,GROUP_TOTAL[gr]));
+ saveTro();drawTro();
+}
+function drawTro(){
+ const tr=(key,label)=>{const t=TRO[key];return `<span class="tr ${t?t.l:''}" title="${t?(t.l==='gold'?'Gold: 100%':'Silver: 80%+'):'Not earned yet'}">${CUP}<span>${esc(label)}</span></span>`};
+ $('#tcase').innerHTML=CATS.map(([g,cs])=>{const t=TRO['g:'+g];return `<div class="tg"><h4><span class="tr ${t?t.l:''}" style="border:0;padding:0;transform:none">${CUP}</span>${esc(g)}</h4><div class="tlist">${cs.map(([c])=>tr('c:'+c,c)).join('')}</div></div>`}).join('');
+ const vals=Object.values(TRO),gold=vals.filter(t=>t.l==='gold').length,sil=vals.length-gold;
+ $('#tsum').textContent=vals.length?`${gold} gold · ${sil} silver`:'0 trophies';
+}
+
+/* save travels as a link: compressed, base64url, in the hash */
+const SAVE_KEYS=['torts-missed','torts-flags','torts-notes','torts-trophies','torts-cats','torts-showcat','torts-session'];
+const b64u=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Uint8Array.from(s,c=>c.charCodeAt(0))};
+async function pack(o){const bytes=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream==='function'){const cs=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}return 'j'+b64u(bytes)}
+async function unpack(code){const k=code[0],u8=unb64u(code.slice(1));if(k==='z'){const ds=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(ds).text())}return JSON.parse(new TextDecoder().decode(u8))}
+async function saveLink(){saveSess();const d={v:1,at:Date.now()};SAVE_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)d[k]=v}catch(e){}});return location.origin+location.pathname+'#save='+await pack(d)}
+async function loadCode(raw){
+ let code=String(raw||'').trim();const m=code.match(/#save=([A-Za-z0-9_-]+)/);if(m)code=m[1];
+ let d;try{d=await unpack(code)}catch(e){return 'That save code could not be read.'}
+ if(!d||d.v!==1)return 'That save code could not be read.';
+ SAVE_KEYS.forEach(k=>{try{if(d[k]!=null)localStorage.setItem(k,d[k]);else localStorage.removeItem(k)}catch(e){}});
+ location.hash='';location.reload();return '';
+}
+$('#sCopy').onclick=async()=>{const link=await saveLink();try{await navigator.clipboard.writeText(link);$('#smsg').textContent='Save link copied. Paste it somewhere safe, like an email to yourself.'}catch(e){$('#scode').value=link;$('#smsg').textContent='Copy blocked by the browser; the link is in the box below.';$('.sload').open=true}};
+$('#sMail').onclick=async()=>{const to=$('#semail').value.trim();try{localStorage.setItem('torts-email',to)}catch(e){};const link=await saveLink();const body=`Your Torts Review save from ${new Date().toLocaleString()}.\n\nOpen this link on any device to load your progress:\n${link}\n\n(Loading it replaces whatever progress is on that device.)`;const url=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('Torts Review save')}&body=${encodeURIComponent(body)}`;location.href=url;$('#smsg').textContent=link.length>1800?'Your email app should open. If the link arrives cut off, use Copy save link instead.':'Your email app should open with the save link. Send it to yourself.'};
+try{$('#semail').value=localStorage.getItem('torts-email')||''}catch(e){}
+$('#sLoad').onclick=async()=>{const msg=await loadCode($('#scode').value);if(msg)$('#smsg').textContent=msg};
+$('#trobox').addEventListener('toggle',()=>{$('#tcta').textContent=$('#trobox').open?'Close':'Open'});
+async function checkHashSave(){const m=location.hash.match(/^#save=([A-Za-z0-9_-]+)$/);if(!m)return false;let d;try{d=await unpack(m[1])}catch(e){d=null}
+ if(!d||d.v!==1){history.replaceState(null,'',location.pathname);return false}
+ $('#mtxt').textContent=`Load the progress saved on ${new Date(d.at).toLocaleString()}? It replaces the progress on this device.`;$('#myes').textContent='Load save';$('#mno').textContent='Not now';$('#modal').hidden=false;
+ pend={act:()=>{SAVE_KEYS.forEach(k=>{try{if(d[k]!=null)localStorage.setItem(k,d[k]);else localStorage.removeItem(k)}catch(e){}});history.replaceState(null,'',location.pathname);location.reload()},cancel:()=>{history.replaceState(null,'',location.pathname)},noBegin:true};
+ return true}
+
 /* save the round so a refresh or an accidental Back doesn't lose it */
 const SKEY='torts-session';
-function saveSess(){try{if(!deck.length){localStorage.removeItem(SKEY);return}localStorage.setItem(SKEY,JSON.stringify({v:1,ids:deck.map(n=>ID[n]),ans,P,X,H,LS,cur,mode,done,timedOut,used:used(),limitMs,elapsed,topic,dsel,tlim,len:$('#len').value,at:Date.now()}))}catch(e){}}
+function saveSess(){try{if(!deck.length){localStorage.removeItem(SKEY);return}localStorage.setItem(SKEY,JSON.stringify({v:1,ids:deck.map(n=>ID[n]),ans,P,X,H,LS,cur,mode,done,timedOut,used:used(),limitMs,elapsed,topic,dsel,tlim,len:$('#len').value,newt:NEWT,at:Date.now()}))}catch(e){}}
 function restoreSess(){
  let s;try{s=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
  if(!s||s.v!==1||!Array.isArray(s.ids)||!s.ids.length)return false;
@@ -686,7 +775,7 @@ function restoreSess(){
  if(s.tlim){tlim=s.tlim;document.querySelectorAll('[data-tl]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tl===tlim))}
  if(s.len){$('#len').value=s.len;lenPrev=s.len}
  counts();$('#start').textContent='Restart';acc=s.used||0;tick=null;
- if(s.done){done=true;review=false;elapsed=s.elapsed||acc;drawT();show();return true}
+ if(s.done){NEWT=Array.isArray(s.newt)?s.newt:[];done=true;review=false;elapsed=s.elapsed||acc;drawT();show();return true}
  done=false;review=false;paused=true;drawT();show();
  $('#paused').hidden=false;$('#pause').hidden=true;
  setTimeout(()=>$('.qwrap').scrollIntoView({block:'start'}),50);
@@ -696,7 +785,7 @@ function restoreSess(){
 setInterval(()=>{if(tick)saveSess()},5000);
 ['pagehide','beforeunload'].forEach(ev=>addEventListener(ev,saveSess));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSess()});
-save();saveNotes();if(!restoreSess())ready();
+save();saveNotes();drawTro();if(!restoreSess())ready();checkHashSave();
 }
 </script>
 </body>
