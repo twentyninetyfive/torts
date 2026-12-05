@@ -13,5 +13,6 @@ window.AVATARS=[
  ["avatar-11.webp","Avatar 11"],
  ["avatar-12.webp","Avatar 12"],
  ["avatar-13.webp","Avatar 13"],
- ["avatar-14.webp","Avatar 14"]
+ ["avatar-14.webp","Avatar 14"],
+ ["avatar-15.webp","Brain in a jar"]
 ];
