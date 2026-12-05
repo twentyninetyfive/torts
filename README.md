@@ -35,4 +35,4 @@ Add a line to `Q` in `questions.js`:
 
 ## Saving and trophies
 
-Everything (missed, flagged, notes, trophies, topic picks, the round in progress) lives in the browser's localStorage. **Trophies & saving** on the page packs it into a compressed `#save=` link people can email to themselves and open on another device. Trophies: silver for 80%+ and gold for 100% on a topic (needs at least 5 of its questions in a round, or all of them for small topics) or a top-level group (at least 10).
+Everything (missed, flagged, trophies, topic picks, the round in progress) lives in the browser's localStorage. **Trophies & saving** on the page packs it into a compressed `#save=` link people can email to themselves and open on another device. Trophies: silver for 80%+ and gold for 100% on a topic (needs at least 5 of its questions in a round, or all of them for small topics) or a top-level group (at least 10).

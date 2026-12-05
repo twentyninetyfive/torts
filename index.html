@@ -405,11 +405,6 @@ body.dopen .panel .startg{padding-top:10px}
 html body.dopen main.wrap .panel{grid-template-columns:minmax(0,1fr)!important}
 html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
 
-.notes{margin:14px 0 4px}
-.notes label{display:flex;align-items:baseline;gap:10px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:16px;color:#140709;margin-bottom:6px}
-.nsaved{font-family:"Barlow",sans-serif;text-transform:none;letter-spacing:0;font-size:13px;color:#785a61;font-weight:600}
-.notes textarea{display:block;width:100%;min-height:84px;resize:vertical;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:2px solid #140709;border-radius:0;background:#fbeef0;color:#140709}
-.notes textarea:focus-visible{outline:3px solid #f2c14e;outline-offset:2px;background:#fff}
 
 .catg{grid-column:1/-1;border-bottom:1px dashed #5a2a33;padding-bottom:14px}
 .cats summary{background:#b3122e;padding:10px 16px;min-height:56px;gap:14px;flex-wrap:wrap;box-shadow:5px 5px 0 #fff;transform:skewX(-6deg)}
@@ -489,7 +484,7 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
     <p class="tnote">Score 80% or more on a topic in a round to earn <b class="silv">silver</b>, 100% for <b class="gold">gold</b>. A topic counts once a round has at least 5 of its questions (or all of them, for small topics); a group needs at least 10.</p>
     <div id="tcase"></div>
     <div class="savebox">
-     <p class="tnote"><b>Save your progress</b> (missed and flagged questions, notes, trophies, topic picks and any round in progress). There's no login, so the save travels as a link you can email to yourself and open on any device.</p>
+     <p class="tnote"><b>Save your progress</b> (missed and flagged questions, trophies, topic picks and any round in progress). There's no login, so the save travels as a link you can email to yourself and open on any device.</p>
      <div class="row srow"><input id="semail" type="email" placeholder="you@example.com" aria-label="Your email address" autocomplete="email"><button class="btn" id="sMail">Email me a save link</button><button class="btn ghost" id="sCopy">Copy save link</button></div>
      <p class="smsg" id="smsg" aria-live="polite"></p>
      <details class="sload"><summary>Load a save code instead</summary><div class="row srow"><input id="scode" type="text" placeholder="Paste a save link or code" aria-label="Save link or code"><button class="btn ghost" id="sLoad">Load</button></div></details>
@@ -502,7 +497,6 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
     <button data-t="all" aria-pressed="true">All <span class="n" id="n-all"></span></button>
     <button data-t="miss" aria-pressed="false">Missed <span class="n" id="mc">0</span></button>
     <button data-t="flag" aria-pressed="false">Flagged <span class="n" id="fc">0</span></button>
-    <button data-t="note" aria-pressed="false">With notes <span class="n" id="nc">0</span></button>
    </div>
    <div class="mini"><button class="link" id="resetMiss">Reset missed</button><span aria-hidden="true">·</span><button class="link" id="resetFlag">Clear flags</button></div>
   </div>
@@ -1133,8 +1127,6 @@ const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i)
 const ID=Q.map(q=>hash(q.q+'|'+q.o.join('|')));
 const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}};
 let missed=load('torts-missed'),flags=load('torts-flags');
-let NOTES=(()=>{try{const o=JSON.parse(localStorage.getItem('torts-notes')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}})();
-const saveNotes=()=>{try{localStorage.setItem('torts-notes',JSON.stringify(NOTES))}catch(e){};const live=new Set(ID);$('#nc').textContent=Object.keys(NOTES).filter(k=>live.has(k)&&NOTES[k].trim()).length};
 const save=()=>{try{localStorage.setItem('torts-missed',JSON.stringify([...missed]));localStorage.setItem('torts-flags',JSON.stringify([...flags]))}catch(e){};const live=new Set(ID);$('#mc').textContent=[...missed].filter(x=>live.has(x)).length;$('#fc').textContent=[...flags].filter(x=>live.has(x)).length};
 const CAT_OF={};CATS.forEach(([g,cs])=>cs.forEach(([c,ts])=>ts.forEach(t=>CAT_OF[t]=c)));
 const ALLC=CATS.flatMap(([g,cs])=>cs.map(c=>c[0]));
@@ -1165,7 +1157,7 @@ function pause(){if(!tick)return;$('#ptxt').textContent='The timer is stopped an
 function resume(){if(!paused)return;sfx('resume');paused=false;t0=Date.now();tick=setInterval(drawT,250);$('#paused').hidden=true;$('#pause').hidden=false;drawT();armNudge()}
 
 const inExam=q=>true;
-const inPool=(q,n)=>(dsel==='any'||q.d===dsel)&&inExam(q)&&csel.has(catOf(q))&&(topic==='miss'?missed.has(ID[n]):topic==='flag'?flags.has(ID[n]):topic==='note'?!!(NOTES[ID[n]]||'').trim():true);
+const inPool=(q,n)=>(dsel==='any'||q.d===dsel)&&inExam(q)&&csel.has(catOf(q))&&(topic==='miss'?missed.has(ID[n]):topic==='flag'?flags.has(ID[n]):true);
 const revealed=k=>done||(mode==='go'&&ans[k]!=null);
 const nRight=()=>deck.reduce((c,n,k)=>c+(ans[k]===Q[n].a?1:0),0);
 const nAns=()=>ans.filter(x=>x!=null).length;
@@ -1177,7 +1169,7 @@ function limitText(n){return tlim==='per'?` You have ${n} minute${n>1?'s':''}, o
 function ready(){
  disarm();stopT();try{localStorage.removeItem('torts-session')}catch(e){}acc=0;limitMs=0;deck=[];ans=[];done=false;review=false;timedOut=false;$('#timer').textContent='0:00';$('#timer').classList.remove('low');$('#score').innerHTML='';$('#meter').style.width='0';$('#grid').innerHTML='';$('#start').textContent='Start';counts();
  const n=Math.min(Q.filter(inPool).length,+$('#len').value);
- const empty=({miss:'No missed questions yet. Nice.',flag:'No flagged questions yet.',note:'No notes yet. You can add one to any question after you answer it.'}[topic]||'No questions here.')+(dsel!=='any'?` (Difficulty is set to ${DIFF[dsel]}.)`:'')+(csel.size<ALLC.length?' Try selecting more topics.':'');
+ const empty=({miss:'No missed questions yet. Nice.',flag:'No flagged questions yet.'}[topic]||'No questions here.')+(dsel!=='any'?` (Difficulty is set to ${DIFF[dsel]}.)`:'')+(csel.size<ALLC.length?' Try selecting more topics.':'');
  $('#q').innerHTML=n?`<div class="ready"><p>${n} question${n>1?'s':''}, graded ${mode==='go'?'as you go':'all at the end'}.${limitText(n)}</p><button class="btn" id="go">Start</button>${FS_OK?'<button class="link fslink" id="fs">Start in full screen</button>':''}</div>`:`<div class="ready"><p>${empty}</p></div>`;
  $('#go')?.addEventListener('click',begin);
  $('#fs')?.addEventListener('click',e=>{e.stopPropagation();toggleFS();begin()});
@@ -1245,7 +1237,7 @@ function show(){
  else if(last)nextBtn=`<button class="btn" id="fin">${mode==='end'?'Submit all':'Finish'}</button>`;
  else nextBtn=`<button class="btn" id="next">Next</button>`;
  const chibi=!rv&&NUDGED[cur]&&!H[cur]&&!done?`<button class="chibi ${NUDGED[cur]===1?'pop':''}" id="chibi" aria-label="Anita says: ask me! Open a hint"><img src="img/anita-chibi.webp" alt="" onerror="this.onerror=null;this.src='img/anita-happy-closed.webp';this.parentNode.classList.add('face')"></button>`:'';
- box.innerHTML=`<div class="qhead"><span class="qtags">${showCat?`<span class="qtag cat">${esc(catOf(q))}</span>`:''}${rv?`<span class="diff ${q.d}">${DIFF[q.d]}</span>`:''}</span><span class="qtools">${chibi}${FS_OK?`<button class="flag fs" id="fs" aria-pressed="${!!fsEl()}">${fsEl()?'Exit full screen':'Full screen'}</button>`:''}${rv?'':`<button class="flag" id="hint" aria-expanded="${!!H[cur]}">${H[cur]?'Hide hint':'Hint'}</button>`}<button class="flag" id="flag" aria-pressed="${fl}">${FLAG}${fl?'Flagged':'Flag'}</button></span></div><div class="qscroll" id="qs">${scen}<div class="qtext${q.q.length>700?' xlong':q.q.length>420||q.g?' long':''}">${paras(q.q)}</div>${hint}<div class="opts">${pm.map((oi,k)=>{let c='opt';if(rv){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(oi===a)c+=' sel';return `<button class="${c}" data-k="${oi}" ${rv?'disabled':''}><span class="k">${LET[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>${fb}${rv?`<div class="notes"><label for="note">Your notes <span class="nsaved" id="nsaved" aria-live="polite">${(NOTES[ID[n]]||'').trim()?'Saved on this device':''}</span></label><textarea id="note" rows="3" placeholder="Anything to remember about this one? Saved on this device.">${esc(NOTES[ID[n]]||'')}</textarea></div>`:''}<div id="warn"></div></div><div class="qfoot"><div class="nav2"><div class="pn"><button class="btn ghost" id="prev" ${cur?'':'disabled'}>Previous</button>${nextBtn}</div></div>${!done&&!last?`<div class="finrow"><button class="link endlink" id="fin">${mode==='end'?'Submit all and end round':'End round now'}</button></div>`:''}</div>`;
+ box.innerHTML=`<div class="qhead"><span class="qtags">${showCat?`<span class="qtag cat">${esc(catOf(q))}</span>`:''}${rv?`<span class="diff ${q.d}">${DIFF[q.d]}</span>`:''}</span><span class="qtools">${chibi}${FS_OK?`<button class="flag fs" id="fs" aria-pressed="${!!fsEl()}">${fsEl()?'Exit full screen':'Full screen'}</button>`:''}${rv?'':`<button class="flag" id="hint" aria-expanded="${!!H[cur]}">${H[cur]?'Hide hint':'Hint'}</button>`}<button class="flag" id="flag" aria-pressed="${fl}">${FLAG}${fl?'Flagged':'Flag'}</button></span></div><div class="qscroll" id="qs">${scen}<div class="qtext${q.q.length>700?' xlong':q.q.length>420||q.g?' long':''}">${paras(q.q)}</div>${hint}<div class="opts">${pm.map((oi,k)=>{let c='opt';if(rv){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(oi===a)c+=' sel';return `<button class="${c}" data-k="${oi}" ${rv?'disabled':''}><span class="k">${LET[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>${fb}<div id="warn"></div></div><div class="qfoot"><div class="nav2"><div class="pn"><button class="btn ghost" id="prev" ${cur?'':'disabled'}>Previous</button>${nextBtn}</div></div>${!done&&!last?`<div class="finrow"><button class="link endlink" id="fin">${mode==='end'?'Submit all and end round':'End round now'}</button></div>`:''}</div>`;
  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
  $('#chibi')&&($('#chibi').onclick=()=>{H[cur]=1;sfx('hint');show()});
  if(NUDGED[cur]===1)NUDGED[cur]=2;
@@ -1253,7 +1245,7 @@ function show(){
  $('#hint')&&($('#hint').onclick=()=>{H[cur]=H[cur]?0:1;if(H[cur])sfx('hint');show()});
  $('#more')&&($('#more').onclick=()=>{H[cur]=2;sfx('hint');show()});
  $('#flag').onclick=()=>{sfx('flag');flags.has(ID[n])?flags.delete(ID[n]):flags.add(ID[n]);save();show()};
- const nt=$('#note');if(nt){let tm;nt.oninput=()=>{clearTimeout(tm);$('#nsaved').textContent='Saving…';tm=setTimeout(()=>{const v=nt.value;if(v.trim())NOTES[ID[n]]=v;else delete NOTES[ID[n]];saveNotes();$('#nsaved').textContent=v.trim()?'Saved on this device':''},400)};nt.onblur=()=>{const v=nt.value;if(v.trim())NOTES[ID[n]]=v;else delete NOTES[ID[n]];saveNotes()}}
+
  $('#prev').onclick=()=>go(-1);
  $('#next')&&($('#next').onclick=()=>go(1));
  $('#toRes')&&($('#toRes').onclick=()=>{review=false;show()});
@@ -1342,7 +1334,7 @@ function drawTro(){
 }
 
 /* save travels as a link: compressed, base64url, in the hash */
-const SAVE_KEYS=['torts-missed','torts-flags','torts-notes','torts-trophies','torts-cats','torts-showcat','torts-session'];
+const SAVE_KEYS=['torts-missed','torts-flags','torts-trophies','torts-cats','torts-showcat','torts-session'];
 const b64u=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function pack(o){const bytes=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream==='function'){const cs=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}return 'j'+b64u(bytes)}
@@ -1408,7 +1400,7 @@ function restoreSess(){
 setInterval(()=>{if(tick)saveSess()},5000);
 ['pagehide','beforeunload'].forEach(ev=>addEventListener(ev,saveSess));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveSess()});
-save();saveNotes();drawTro();route();if(!restoreSess())ready();checkHashSave();
+save();drawTro();route();if(!restoreSess())ready();checkHashSave();
 }
 </script>
 </body>
