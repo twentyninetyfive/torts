@@ -784,6 +784,12 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-reset{align-self:flex-end;font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:#f2c14e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px 0}
 .sp-reset.sure{color:#ff8095}
 .sp-reset.top{margin-left:auto;padding:6px 0;align-self:center}
+.sp-gate{position:fixed;inset:0;z-index:100;background:rgba(20,7,9,.94);display:grid;place-items:center;padding:20px}
+.sp-gate[hidden]{display:none}
+.gbox{background:#f2c14e;color:#140709;border:3px solid #140709;box-shadow:8px 8px 0 #b3122e;padding:20px;max-width:420px;font-size:18px;line-height:1.45}
+.gbox .gt{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:30px;margin:0 0 8px;line-height:1}
+.gbox p{margin:0 0 16px}
+.gbox .btn{width:100%;box-shadow:5px 5px 0 #140709}
 @media(max-width:860px){.xg{grid-template-columns:minmax(0,1fr)}.xr{position:static;max-height:none}.sp-score .b2{margin-left:0}}
 
 @media(max-width:860px){.sp-right2{position:static;max-height:none;overflow:visible}.sp-tray .tsub{width:100%}.cats2{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
@@ -824,6 +830,7 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 <main class="wrap" id="app"></main>
 
 
+<div class="sp-gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gatet"><div class="gbox"><p class="gt" id="gatet">Heads up</p><p>Laptop/desktop is <b>STRONGLY</b> recommended. This will be hard to do on a phone.</p><button class="btn" id="gatego">Whatever, let me past</button></div></div>
 <script src="spot.js"></script>
 <script>
 {
@@ -840,7 +847,7 @@ const say=(who,name,line,body)=>`<div class="say"><div class="face">${who}<span 
 
 let P=null, picks=[], hints={}, checked=false, cat=null, showAll=false, view='list';
 const sentsOf=p=>p.paras.flat();
-function load(p){const w=ST.work[p.id]||{};picks=Array.isArray(w.picks)?w.picks.map(x=>Array.isArray(x)?x[0]:x).filter(id=>LAB[id]):[];hints=w.hints&&typeof w.hints==='object'?w.hints:{};checked=!!w.checked;cat=null;showAll=false}
+function load(p){const w=ST.work[p.id]||{};picks=Array.isArray(w.picks)?[...new Set(w.picks.map(x=>Array.isArray(x)?x[0]:x).map(id=>id==='zod'||id==='bystander'?'nied':id))].filter(id=>LAB[id]):[];hints=w.hints&&typeof w.hints==='object'?w.hints:{};checked=!!w.checked;cat=null;showAll=false}
 function saveWork(){if(!P)return;ST.work[P.id]={picks,hints,checked};persist()}
 const has=id=>picks.includes(id);
 
@@ -870,7 +877,7 @@ const GICON={'Intentional torts':'⚔️','Defenses to intentional torts':'🛡�
 const SHORT={'Negligence: duty and standard of care':'Duty & standard of care','Defenses to intentional torts':'Defenses (intentional)','Defenses to negligence':'Defenses (negligence)'};
 const ICON={battery:'👊',assault:'😨',fi:'🔒',tland:'🚧',tchat:'🎒',conv:'💼',iied:'💔',transint:'🎯',consent:'✅',selfdef:'🥊',defoth:'🤝',defprop:'🏚️',shopkeep:'🛒',necess:'⛵',
  negl:'📋',duty:'👀',soc:'🧍',child:'🧒',disab:'🦯',suddenem:'🚨',gross:'😈',hand:'🧮',custom:'📘',negper:'📜',np_specific:'📏',np_class:'👪',np_harm:'💥',np_excuse:'🙏',np_effect:'🧾',
- resipsa:'🛢️',ri_neg:'❗',ri_ctrl:'🕹️',ri_contrib:'🙋',ri_evid:'🔍',norescue:'🚫',specrel:'🚌',undertake:'🤲',goodsam:'😇',rescue:'🦸',firefight:'🚒',ctrl3:'🧠',zod:'⚠️',bystander:'👁️',primaor:'⚾',
+ resipsa:'🛢️',ri_neg:'❗',ri_ctrl:'🕹️',ri_contrib:'🙋',ri_evid:'🔍',norescue:'🚫',specrel:'🚌',undertake:'🤲',goodsam:'😇',rescue:'🦸',firefight:'🚒',ctrl3:'🧠',nied:'😱',primaor:'⚾',
  trespasser:'🚷',licensee:'🍽️',invitee:'🛍️',statushift:'🔄',openobv:'🕳️',attract:'🎠',crime3:'🦹',malprac:'🩺',informed:'📝',
  butfor:'⏪',multsuff:'🔥',altliab:'🏹',mktshare:'💊',prox:'🧭',interv:'✂️',eggshell:'🥚',contrib:'🙅',compfault:'📊',expaor:'✍️',impaor:'🎢',mitig:'🩹',
  compdam:'💵',punitive:'🗡️',wrongdeath:'⚰️',survival:'🕯️',propdam:'🚗',respondeat:'👔',indcon:'🧰',concert:'📣',js:'🧩',enable:'🚪',abnorm:'💣',wild:'🐅',domestic:'🐕'};
@@ -880,7 +887,7 @@ const ALIAS={battery:'touching contact hit strike',assault:'apprehension threat 
  hand:'hand formula bpl b<pl burden probability carroll towing blyth risk utility balance',custom:'industry practice manual rules',negper:'per se statute violation regulation code',np_specific:'specific guidance standard precise',np_class:'class protected persons',np_harm:'type harm purpose',np_excuse:'excuse excused',np_effect:'presumption conclusive rebuttable effect',
  resipsa:'res ipsa loquitur',ri_neg:'res ipsa ordinarily negligence byrne',ri_ctrl:'res ipsa exclusive control',ri_contrib:'res ipsa contribution plaintiff',ri_evid:'res ipsa evidence peculiar',
  norescue:'rescue no duty act omission',specrel:'special relationship common carrier passenger innkeeper business',undertake:'voluntary undertaking abandon rescue worse off',goodsam:'good samaritan statute',rescue:'rescue doctrine rescuer danger invites',firefight:'firefighter police',ctrl3:'tarasoff warn third party control',
- zod:'nied zone danger emotional distress fright',bystander:'nied bystander dillon thing amaya emotional distress witness',primaor:'primary assumption risk inherent',
+ nied:'nied zone danger bystander dillon thing amaya emotional distress fright witness shock',primaor:'primary assumption risk inherent',
  trespasser:'trespasser',licensee:'licensee social guest',invitee:'invitee business visitor public',statushift:'status change scope invitation exceed',openobv:'open obvious',attract:'attractive nuisance child trespasser',crime3:'crime criminal third party',
  malprac:'malpractice professional',informed:'informed consent',butfor:'actual cause in fact but for causation',multsuff:'substantial factor multiple sufficient',altliab:'alternative liability summers tice burden shift',mktshare:'market share',
  prox:'proximate legal cause foreseeability direct scope risk',interv:'intervening superseding',eggshell:'eggshell thin skull',contrib:'contributory negligence',compfault:'comparative fault negligence',expaor:'express assumption risk waiver release',impaor:'implied assumption risk',mitig:'mitigate avoidable',
@@ -1015,7 +1022,7 @@ function renderApply(){
 }
 
 function renderResult(){
- const p=P;const d=ST.done[p.id];picks=d.picks||[];hints=d.hints||{};const g=grade(p);
+ const p=P;const d=ST.done[p.id];picks=[...new Set((d.picks||[]).map(id=>id==='zod'||id==='bystander'?'nied':id))].filter(id=>LAB[id]);hints=d.hints||{};const g=grade(p);
  const Q=(window.APPLY||{})[p.id]||[];const app=d.app||{};const aRight=Q.filter((q,i)=>app[i]===q.a).length;
  const S={};sentsOf(p).forEach(([k,t,why])=>S[k]={t,why});
  const main=g.rows.filter(x=>!x.r.bonus);const found=main.filter(x=>x.hit).length,clean=main.filter(x=>x.hit&&!x.lv).length;
@@ -1060,6 +1067,8 @@ function renderResult(){
   e.onclick=f;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}});
 }
 route();
+try{if(matchMedia('(max-width:860px)').matches&&sessionStorage.getItem('torts-spot-gate')!=='1'){$('#gate').hidden=false;document.body.style.overflow='hidden'}}catch(e){}
+$('#gatego').onclick=()=>{$('#gate').hidden=true;document.body.style.overflow='';try{sessionStorage.setItem('torts-spot-gate','1')}catch(e){}};
 }
 </script>
 </body>
