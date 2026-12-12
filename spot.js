@@ -279,3 +279,89 @@ window.SPOT = [
       impaor:"The call says to disregard defenses.", primaor:"The call says to disregard defenses."}
 }
 ];
+
+// ---- Part 2: applying the rules (a = index of the correct option; x = why each option is right or wrong) ----
+window.APPLY = {
+semi:[
+ {q:"Can Song bring a wrongful death claim for Pyong's death?",
+  o:["Yes, because she watched it happen and was Pyong's closest companion for 49 years.","No, because only the survivors the statute names (or the estate) can bring it, and a friend is neither.","Yes, because Pyong's relatives all live abroad, so the claim passes to whoever was closest to her in the US.","No, because wrongful death only recovers the decedent's own pain and suffering before death."],
+  a:1, x:["Closeness doesn't matter. The statute decides who may sue.","Right. Wrongful death is a new claim for the survivors' own loss, brought by the people the statute names. Song is a long-time friend, not a survivor or the estate.","The claim doesn't pass to a companion. The relatives in South Korea are still the statutory survivors.","That describes a survival claim. Wrongful death compensates the survivors' own losses."]},
+ {q:"Is David negligent per se for driving on the bald tire?",
+  o:["No, because the Vehicle Code is a penal statute and can't set a civil standard.","Yes, because breaking any statute while driving is automatically negligence, whatever its purpose.","Yes, because a traffic-safety rule protects people on the road from crashes like this one.","No, because David may not have known the tread had worn below the legal minimum, which excuses the violation."],
+  a:2, x:["Negligence per se exists precisely to borrow standards from penal laws.","Not any statute: P must be in the protected class and suffer the type of harm it targets.","Right. Song and Pyong are road users (class of persons), and a blowout crash is the harm a tread rule prevents (type of harm).","An excuse needs that he neither knew nor should have known. A driver of a semi should know the state of his tires."]},
+ {q:"David argues the blowout was a sudden emergency. Should the court give that instruction?",
+  o:["Yes, because a blowout at highway speed is sudden and leaves the driver no time to reflect.","No, because the emergency was of David's own making: he drove on a bald tire.","Yes, because sudden emergency is a complete defense to negligence per se.","No, because sudden emergency can only be raised by plaintiffs, never by defendants."],
+  a:1, x:["Sudden and no time to reflect are two of the three elements. It fails the third.","Right. Your Outline: the instruction is given only if the emergency was not of the defendant's own making. The bald tire is his own doing.","Even where it applies, it's an excuse or instruction, not a blanket defense, and it fails here anyway.","It's raised by the defendant, to excuse his own conduct."]},
+ {q:"Is Harry's Hauling liable for David's negligence?",
+  o:["No, because Harry's didn't breach any duty itself.","Yes, because an employer answers for everything its employees do.","No, because long-haul truck drivers are usually independent contractors, not employees.","Yes, if David was an employee driving within the course and scope of his job."],
+  a:3, x:["Vicarious liability needs no fault by the employer. That's the point of it.","Too broad. It's limited to acts within the course and scope of employment.","Nothing in the facts says so. The question calls Harry's his employer.","Right. Respondeat superior: an employee, acting in the course and scope of employment, as hauling a load would be."]},
+ {q:"Can Song recover as a bystander for the shock of seeing Pyong crushed?",
+  o:["Yes, because she perceived it as it happened and the two were very close.","Not as a bystander, because a friend isn't related by blood or marriage.","No, because her own physical injuries bar any emotional distress claim.","Yes, because any witness to a fatal crash can recover for the shock under Texas NIED law."],
+  a:1, x:["Contemporaneous perception is met, but closeness isn't the test. Relationship is.","Right. The bystander test needs a close relative (blood or marriage), and even a fiancée is excluded under your Outline. Her distress can still ride on her own injury claim; she was in the zone of danger herself.","Physical injury helps her. Under the zone of danger rule it supports recovery.","No. The bystander test limits who can recover, and Texas has no free-standing NIED claim."]},
+ {q:"Does the strange path of the accident (the tractor rolling down the embankment onto Pyong's car) cut off David's liability?",
+  o:["No, because the type of harm, a crash hurting nearby motorists, was foreseeable.","Yes, because nobody could foresee a tractor separating and rolling downhill.","Yes, because the guardrail was an intervening cause that broke the chain from the blowout.","No, because every state now uses the direct cause test, so foreseeability doesn't matter at all."],
+  a:0, x:["Right. The foreseeability test asks about the type of harm, not the exact sequence or extent.","The exact sequence doesn't need to be foreseeable, only the type of harm.","The guardrail is just part of the chain David set in motion, not an independent act by someone else.","Direct cause is a tiny minority view. Foreseeability is the majority test."]}
+],
+tram:[
+ {q:"Did the City owe Pablo a duty while he rode the tram?",
+  o:["No, because the hotel concierge, not the City, sent him there and chose his route.","Yes, as a common carrier owing its passenger the highest degree of care.","No, because a city owes no special duty to visiting tourists who choose public transit.","Yes, and that duty followed him all the way to the ballpark."],
+  a:1, x:["Who recommended the tram doesn't matter. He was the City's passenger.","Right. The City owned and operated the tram, so it is a common carrier, with a special relationship to its passengers.","As operator of the tram, the City owes its passengers the carrier's duty.","Your Outline: the carrier's duty ends once the passenger is delivered to a reasonably safe place."]},
+ {q:"Is the confusing map on the tram wall likely a breach?",
+  o:["No, because Pablo could simply have asked another passenger or the driver for help.","Yes, because any confusion among passengers proves the carrier was careless in designing the map.","Arguably yes: a clear map costs little against the risk of riders getting lost.","No, because transit maps are a matter of industry custom, which the City followed, not care."],
+  a:2, x:["That's his own fault, a defense, not a reason there was no breach.","Breach needs unreasonable conduct, not just a confused rider.","Right. That's the Hand formula the rubric points to: the burden (an understandable map) is less than the probability times gravity of harm.","Custom is evidence, not a shield, for an ordinary business."]},
+ {q:"Is the gang's attack a superseding cause that cuts off the City's liability?",
+  o:["No, because any crime that follows a defendant's negligence is foreseeable as a matter of law.","Likely yes, unless the City had reason to foresee attacks at that stop.","No, because but for the confusing map, Pablo would never have been near that gang at all.","Yes, because crime by third parties can never be foreseeable."],
+  a:1, x:["Too broad. Only foreseeable crime keeps the chain intact.","Right. Your Outline: foreseeable crime doesn't break the chain; an unforeseeable intentional crime is superseding. The facts hint at a bad area but not that the City knew.","That's but-for cause, a different step. Proximate cause is the question here.","Too absolute. Foreseeable crime (as in the casino case) doesn't break the chain."]},
+ {q:"Pablo can't say who broke his arm and ribs. Can he still hold the other gang members liable?",
+  o:["Yes: all are before the court, so each must prove he didn't do it.","No, because a plaintiff must always prove which defendant caused the harm.","Yes, but only Dingo, because he led the gang.","No, because battery requires identifying who struck the blow."],
+  a:0, x:["Right. Alternative liability (Summers v. Tice): every tortious defendant is identified and in court, so the burden shifts to them. Concert of action also fits a gang acting together.","Alternative liability is the exception to that rule.","Leadership alone doesn't make Dingo liable for the others' blows; and the others are liable too.","The burden-shift handles the identification problem."]},
+ {q:"Is Dingo liable for assault as well as battery?",
+  o:["No, because once contact happens the assault merges into the battery.","No, because taunting words alone can never be an assault.","Yes, but only if Pablo suffered some separate injury caused by the fear itself, before the blow.","Yes: surrounding and taunting him, 2x4 in hand, caused reasonable apprehension."],
+  a:3, x:["They're separate torts. Both can be committed in one attack.","The taunts came with physical acts: surrounding, pushing, a raised weapon.","Assault needs apprehension, not injury from it.","Right. Imminent apprehension of harmful contact, reasonable to a reasonable person, before the blow landed."]},
+ {q:"Pablo got off the tram because of a highway sign. Does that bar his claim against the City?",
+  o:["Yes, because any negligence by the plaintiff bars recovery.","No: it's comparative fault, reducing recovery unless he's over 50% at fault.","Yes, because he assumed the risk by walking alone into a dangerous, unfamiliar area.","No, because a plaintiff's own conduct is irrelevant once the defendant is shown to be negligent."],
+  a:1, x:["That's contributory negligence, which only a handful of states keep. Texas doesn't.","Right. Texas is modified comparative fault: barred only if more than 50% at fault.","He didn't know the area was dangerous, and implied assumption of risk folds into comparative fault in Texas anyway.","His conduct matters: it's apportioned as comparative fault."]}
+],
+crane:[
+ {q:"Is a log falling from a crane the kind of event that ordinarily doesn't happen without negligence?",
+  o:["No, because heavy logs slip from cranes all the time.","No, because the jolt came from outside, so nobody was negligent.","Yes, because falling objects are the classic res ipsa case.","Yes, because P was injured and someone must pay."],
+  a:2, x:["A controlled mechanical lift isn't prone to random drops.","The rogue cars point to someone's negligence, just not clearly the carrier's.","Right. Byrne v. Boadle's falling flour barrel started the doctrine. Element 1 is met.","Injury alone proves nothing. The question is whether the event implies negligence."]},
+ {q:"Did the carrier have exclusive control of the harmful instrumentality?",
+  o:["Yes, because the carrier's crane was holding the log.","No, because the depot ran the switches and other carriers' cars caused the jolt.","Yes, because the depot settled and left the carrier as the only defendant in control at trial.","No, because P parked the truck under the crane himself."],
+  a:1, x:["Too narrow. The instrumentality is the whole system: log, crane, track and rogue cars.","Right. The depot controlled the switches, 20 other carriers were moving cars, and the rogue cars weren't the carrier's. It fails even the modern “probably responsible” version.","Settlement doesn't transfer control to the remaining defendant.","That goes to P's contribution, a different element."]},
+ {q:"P went back to the cab for his cigarettes after being told to stand back. What does that do to res ipsa?",
+  o:["Nothing, because P's conduct is irrelevant to res ipsa.","Under the modern view it bars res ipsa completely, since he chose to go back.","It defeats the claim entirely in every jurisdiction, because he ignored a direct warning.","It fails the traditional third element; modern courts reduce recovery instead."],
+  a:3, x:["The traditional test has an element just for this.","Modern comparative-fault courts let res ipsa proceed and cut damages.","Not entirely: modern courts allow it with a reduction (a modified state bars him only over 50%).","Right. Traditional: P must not have contributed. Modern: comparative fault reduces his recovery."]},
+ {q:"Should the judge give the res ipsa instruction?",
+  o:["Yes, because element 1 is met and that's enough for the jury.","No, because the carrier's control and P's own role both fail.","Yes, because P remembers nothing and needs the inference to reach the jury.","No, because res ipsa is never available against a common carrier like this one."],
+  a:1, x:["All the elements must be met, not just the first.","Right. Control fails under both versions, and P's contribution fails the traditional test.","Needing the inference doesn't satisfy the elements.","No such rule. It just doesn't fit these facts."]}
+],
+rescue:[
+ {q:"Did M have a duty to stop and help P in the first place?",
+  o:["Yes, because he witnessed the accident.","No, because he was a stranger who didn't cause the peril.","Yes, because any motorist who sees a crash must stop and help the injured.","No, because P was already being helped by D."],
+  a:1, x:["Witnessing an accident creates no duty.","Right. No general duty to rescue. The exceptions (causing the peril, a special relationship) don't apply to M.","There's no such general rule at common law.","D drove off without noticing. Nobody was helping."]},
+ {q:"Once M helped P out of the car, did he breach a duty by leaving her on the shoulder?",
+  o:["No, because he was free to stop helping at any time, for any reason.","No, because he lowered her gently and apologised.","Yes, because he left her worse off, closer to traffic.","Yes, because anyone who starts a rescue must finish it."],
+  a:2, x:["He could stop, but not leave her worse off.","Gentleness doesn't change where he left her.","Right. Under either view (not worse off, or reasonable care), leaving an incoherent person on the shoulder is a breach.","He needn't finish, but he can't leave her worse off."]},
+ {q:"Does M's 911 call cure the breach?",
+  o:["Yes, because summoning professional help is all a rescuer is ever required to do.","No, because he still left an incoherent person beside traffic.","Yes, because P's crawl into traffic was her own fault.","No, because a rescuer may never stop once he begins, whatever his reasons."],
+  a:1, x:["Calling help doesn't undo leaving her in a worse position.","Right. The call helps, but the danger he created by where he left her remains.","Her disorientation is exactly why leaving her there was foreseeable harm.","He could stop; he couldn't leave her worse off."]},
+ {q:"Should the judge rule D's overweight truck negligence per se?",
+  o:["Yes: a specific standard aimed at loss-of-control crashes, and P is a road user.","No, because the regulation mainly protects roads and bridges.","No, because no court has applied it before.","Yes, because D also caused the accident by drifting over the center line into P's lane."],
+  a:0, x:["Right. Specific standard, type of harm (loss-of-control accidents), class of persons (highway drivers). All three factors are met.","It has two purposes, and highway accidents are one of them.","No precedent just means the judge applies the factors fresh.","Causation is a separate element. Per se sets duty and breach."]}
+],
+zoo:[
+ {q:"What was P's status when the hawk attacked him in the cage?",
+  o:["Invitee, because he paid admission and was still inside the zoo.","Licensee, because he had permission to be at the zoo.","Trespasser: he entered a cage he had no permission to enter.","Invitee, because the door was left unlocked."],
+  a:2, x:["He was an invitee on the paths, not in the cage.","A paying visitor is an invitee, and neither status covers the cage.","Right. Jumping the fence and entering an “Employees Only” cage exceeded the invitation.","An unlocked door isn't an invitation."]},
+ {q:"Did the zoo breach a duty by leaving the padlock open?",
+  o:["Yes, because its own rules required locking it.","No, because toward a trespasser the duty is only no wilful or wanton injury.","Yes, because keeping wild animals always creates strict liability for any harm they cause.","No, because P is barred by comparative fault."],
+  a:1, x:["The rule is evidence of care, but it doesn't raise the duty owed to a trespasser.","Right. Nothing wilful, and no knowledge of trespassers here.","The facts tell you to assume no strict liability.","The call says to disregard defenses."]},
+ {q:"Does attractive nuisance help P?",
+  o:["No: he's 21 and read and understood the warnings.","Yes, because the hawks were an artificial attraction the zoo put there to draw people in.","Yes, because the open padlock made the cage easy to enter.","No, because hawks are a natural condition."],
+  a:0, x:["Right. The doctrine protects children who can't appreciate the danger.","The doctrine is for children, not adults.","Ease of entry doesn't matter if he's not a child.","The age and understanding point decides it before you get there."]},
+ {q:"Did the zoo breach a duty when P ran into the bench?",
+  o:["Yes, because P was an invitee again and the bench hurt him.","Yes, because the bench was placed too close to the path for a panicking, distracted visitor.","No, because benches are always safe as a matter of law.","No: a large visible bench is open and obvious, and the collision wasn't foreseeable."],
+  a:3, x:["Invitee status brings a duty of reasonable care, not liability for every injury.","Nothing suggests the bench was hidden or badly placed.","No such rule. It's about reasonable care.","Right. No duty to warn of open and obvious dangers, and running headlong into it wasn't foreseeable."]}
+]
+};

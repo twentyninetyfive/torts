@@ -672,7 +672,7 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-tray .tsub{display:flex;gap:14px;flex-wrap:wrap}
 .sp-tray .tsub .btn.ghost{color:#fff;border:2px solid #fff;background:transparent;box-shadow:none}
 .sp-tray .prog{font-weight:700;color:#f2c14e}
-.tc{grid-template-columns:auto minmax(0,1fr) auto!important;cursor:default!important}
+.tc{grid-template-columns:auto auto minmax(0,1fr) auto!important;cursor:default!important}
 .tc.hit{border-color:#d9a62e;background:#4a2a10}
 .tc.bonus{border-color:#d9a62e}
 .tc.off{opacity:.6}
@@ -715,6 +715,72 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .oth{margin:10px 0 0;font-size:13px;color:#ff9aa8;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .tpanel .link2{color:#f2c14e;margin-top:10px;font-size:14px}
 .allg{display:grid;gap:4px;margin-top:8px}
+/* v4: compact tray, part 2, explorable results */
+.tc{max-width:300px}
+.tc .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.tc .nm small{display:none}
+.tc .sg{font-size:12px;font-weight:700;width:16px;text-align:center}
+.tc.hit .sg{color:#f2c14e}.tc.bonus .sg{color:#f2c14e}.tc.ok .sg{color:#f6d9de}.tc.off .sg{color:#ff9aa8}
+.tc .em{font-size:17px}
+.tsets{gap:8px}.tset{padding:4px 6px 6px}.tsh{margin-bottom:4px}
+.tlegend{font-size:12.5px;color:#f6d9de;margin:6px 0 0}
+.apanel{background:#fff;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;padding:14px}
+.apanel .ah{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.apanel h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin:0}
+.apanel #aprog{font-weight:700;color:#b3122e;font-size:14px}
+.asub{font-size:14.5px;margin:4px 0 12px;color:#3e1b22}
+.aq{border-top:2px solid #ead9dd;padding:12px 0}
+.aqq{margin:0 0 8px;font-weight:600;font-size:16px;line-height:1.4}
+.aopts{display:grid;gap:6px}
+.aopt{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:8px;align-items:start;font:inherit;font-size:15px;text-align:left;background:#fbeef0;color:#140709;border:2px solid #140709;padding:7px 10px;cursor:pointer;line-height:1.35}
+.aopt:hover:not(:disabled){background:#f2c14e}
+.aopt .k{font-family:"Anton",Impact,sans-serif;font-size:15px;background:#140709;color:#fff;display:grid;place-items:center;height:1.6em}
+.aopt.right{background:#f2c14e;border-color:#140709}
+.aopt.wrong{background:#140709;color:#fff}.aopt.wrong .k{background:#b3122e}
+.aopt.dim{opacity:.5}
+.aopt:disabled{cursor:default}
+.ax{margin:2px 0 4px;font-size:14px;padding:6px 10px;line-height:1.4}
+.ax.r{background:#fdf6e6;border-left:4px solid #d9a62e}
+.ax.w{background:#fbeef0;border-left:4px solid #b3122e}
+#tores{margin-top:12px;width:100%}
+.sp-score .b2{margin-left:18px}
+.say .small{font-size:14px;color:#5a2a33}
+.xg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.xt .rs{cursor:pointer;border-radius:2px;transition:background .1s}
+.xt .rs:hover{background:#fbe3e8}
+.xt .rs.lit{background:#f2c14e;box-shadow:0 0 0 2px #f2c14e}
+.xt .rs.sel{outline:2px solid #140709;outline-offset:2px}
+.xr{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:grid;gap:10px;align-content:start}
+.why2{background:#2c0c13;color:#fff;border:3px solid #f2c14e;padding:10px 12px;font-size:15px;line-height:1.45;min-height:64px}
+.why2 b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#f2c14e;letter-spacing:.03em;margin-bottom:2px}
+.why2 em{display:block;color:#ff9aa8;font-size:13.5px;margin-top:4px}
+.rlist{display:grid;gap:6px}
+.ptl{color:#f2c14e;font-weight:700;margin:6px 0 0;font-size:14.5px}
+.ri{background:#fff;color:#140709;border:2px solid #140709;border-left-width:8px;padding:6px 10px;cursor:pointer;transition:transform .1s}
+.ri.hit{border-left-color:#d9a62e}.ri.miss{border-left-color:#b3122e}.ri.part{border-left-color:#ff8095}
+.ri.lit{box-shadow:0 0 0 3px #f2c14e;transform:translateX(-3px)}
+.ri:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.rih{display:flex;align-items:center;gap:8px}
+.rih b{flex:1;font-size:15.5px}
+.rih .st{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;transform:skewX(-10deg);white-space:nowrap}
+.ri.hit .st{background:#f2c14e}.ri.miss .st{background:#b3122e;color:#fff}.ri.part .st{background:#ff8095}
+.rih .pt{font-size:12.5px;font-weight:700;color:#5a2a33}
+.rib{display:none;padding-top:4px}
+.ri.open .rib{display:block}
+.rib p{margin:4px 0;font-size:14.5px;line-height:1.4}
+.rib .lab{font-weight:700;color:#5e0b1c}
+.rib .tx{background:#fbeef0;border-left:4px solid #5e0b1c;padding:5px 8px}
+.rib .facts{font-size:13.5px;color:#3e1b22}
+.xx{background:#2c0c13;color:#fff;border:2px solid #5a2a33;padding:8px 12px;font-size:14px}
+.xx>b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#ff9aa8;letter-spacing:.03em}
+.xx p{margin:4px 0}.xx p.no{opacity:.85}
+.arev{background:#fff;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;padding:4px 14px}
+.arev .aq:first-child{border-top:0}
+.sp-warn{background:#f2c14e;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;padding:12px 16px;margin:4px 0 20px;font-size:16.5px;line-height:1.45;max-width:80ch}
+.sp-warn b{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:.03em;margin-right:6px}
+.sp-warn a{color:#140709;font-weight:700}
+@media(max-width:860px){.xg{grid-template-columns:minmax(0,1fr)}.xr{position:static;max-height:none}.sp-score .b2{margin-left:0}}
+
 @media(max-width:860px){.sp-right2{position:static;max-height:none;overflow:visible}.sp-tray .tsub{width:100%}.cats2{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
 .sp-bar button{flex:1}
 
@@ -774,17 +840,17 @@ function saveWork(){if(!P)return;ST.work[P.id]={picks,hints,checked};persist()}
 const has=id=>picks.includes(id);
 
 function route(){
- const m=location.hash.match(/^#q=([\w-]+)(\/result)?$/);
+ const m=location.hash.match(/^#q=([\w-]+)(\/(result|apply))?$/);
  const p=m&&SPOT.find(x=>x.id===m[1]);
- if(p){P=p;load(p);view=m[2]&&ST.done[p.id]?'result':'work'}else{P=null;view='list'}
+ if(p){P=p;load(p);view=m[3]&&ST.done[p.id]?m[3]:'work'}else{P=null;view='list'}
  render();window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-function render(){document.body.classList.toggle('sp-has-bar',view==='work');document.body.classList.toggle('sp-wide',view==='work');if(view==='list')renderList();else if(view==='work')renderWork();else renderResult()}
+function render(){document.body.classList.toggle('sp-has-bar',view==='work');document.body.classList.toggle('sp-wide',view!=='list');if(view==='list')renderList();else if(view==='work')renderWork();else if(view==='apply')renderApply();else renderResult()}
 
 function cupFor(pct){return pct>=100?`<span class="sp-cup gold">${CUP}Gold</span>`:pct>=80?`<span class="sp-cup silver">${CUP}Silver</span>`:''}
 function renderList(){
- $('#app').innerHTML=`<h2 style="margin-top:6px">Issue spotting</h2>
+ $('#app').innerHTML=`<div class="sp-warn" role="note"><b>WARNING!</b> Do not rely on this page as your only Essay Question study resource. Quimbee has some excellent essay questions with model answers and AI grading <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">here</a>.</div><h2 style="margin-top:6px">Issue spotting</h2>
  <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. Reach into the <b>toolbox</b>, pick a category, and type the issues you see. When you think you have them all, <b>check your list</b>: Anita tells you how many you're missing and gives hints, a step at a time, until you've found them all. Issues you find without hints score highest. Silver trophy at 80%, gold at 100%.</p>
  <div class="sp-list">${SPOT.map(p=>{const b=ST.best[p.id];const w=ST.work[p.id];const inprog=w&&w.picks&&w.picks.length&&!ST.done[p.id];
   return `<button class="sp-card" data-q="${p.id}"><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
@@ -857,8 +923,8 @@ function drawTray(){
  const groups=[];picks.slice().sort((a,b)=>ORD[a]-ORD[b]).forEach(id=>{const g=GRP[id];let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(id)});
  const found=mainRows(P).filter(([r])=>rowFound(r)).length,tot=mainRows(P).length;
  $('#tray').innerHTML=`<div class="th"><h3>Your issues${picks.length?` <span>${picks.length}</span>`:''}</h3>${checked?`<span class="prog">${found} of ${tot} found</span>`:''}
-   <div class="tsub"><button class="btn ghost" id="check" ${picks.length?'':'disabled'}>${checked?'Checking as you go':'Check my list'}</button><button class="btn" id="fin" ${picks.length?'':'disabled'}>Show the answer</button></div></div>
-  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(gname(G.g))}</span><div class="tchips">${G.items.map(id=>{const st=status(id);return `<div class="tc ${st}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span><span class="nm">${esc(LAB[id])}${st==='hit'?'<small>✓ On the rubric</small>':st==='bonus'?'<small>✓ Bonus</small>':st==='ok'?'<small>Fine to raise</small>':st==='off'?'<small>Not raised here</small>':''}</span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></div>`}).join('')}</div></div>`).join('')}</div>`
+   <div class="tsub"><button class="btn ghost" id="check" ${picks.length?'':'disabled'}>${checked?'Checking as you go':'Check my list'}</button><button class="btn" id="fin" ${picks.length?'':'disabled'}>${(window.APPLY||{})[P.id]?'Next: part 2 →':'Show the answer'}</button></div></div>
+  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(gname(G.g))}</span><div class="tchips">${G.items.map(id=>{const st=status(id);return `<div class="tc ${st}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span>${st?`<span class="sg" aria-hidden="true">${{hit:'✓',bonus:'★',ok:'~',off:'✕'}[st]}</span>`:''}<span class="nm" title="${esc(LAB[id])}${st?' · '+{hit:'On the rubric',bonus:'Bonus',ok:'Fine to raise',off:'Not raised here'}[st]:''}">${esc(LAB[id])}</span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></div>`}).join('')}</div></div>`).join('')}</div>${checked?'<p class="tlegend">✓ on the rubric · ★ bonus · ~ fine to raise · ✕ not raised by these facts</p>':''}`
   :'<p class="tempty">Nothing yet. Pick a category in the toolbox and type the first issue you spot.</p>'}`;
  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>remove(b.dataset.rm));
  $('#check').onclick=()=>{doCheck();$('#coach').scrollIntoView({behavior:'smooth',block:'nearest'})};$('#check').disabled=!picks.length||checked;
@@ -874,7 +940,7 @@ function drawCoach(){
   return `<li class="hc"><div class="hcx"><b>Missing issue ${n+1}</b>${lv>=1?`<span class="h1">It's in ${GICON[c]||''} <b>${esc(gname(c))}</b>.</span>`:''}${lv>=2?`<span class="h2">${r.sents.length?'Reread the highlighted sentences in the prompt.':'Think about what the rubric would expect here.'}</span>`:''}${lv>=3?`<span class="h3">It's <b>${esc(LAB[r.any[0]])}</b>. <button class="link2" data-addh="${r.any[0]}">Add it</button></span>`:''}</div>
    ${lv<3?`<button class="hbtn" data-h="${i}">${['Hint','Another hint','Tell me'][lv]}</button>`:''}</li>`};
  el.innerHTML=say(pic(miss.length?'anita-happy':'anita-happy','#b3122e'),'Anita Abogada, Esq.',line,
-  `<p>You've found ${found} of ${rows.length} issues on the ${P.rubric==='prof'?"professor's ":''}rubric.${miss.length?' Keep going: use the toolbox, or take a hint. Hints cost a little score but teach you where to look.':' Show the answer to see the rubric and why every sentence is there.'}</p>
+  `<p>You've found ${found} of ${rows.length} issues on the ${P.rubric==='prof'?"professor's ":''}rubric.${miss.length?' Keep going: use the toolbox, or take a hint. Hints cost a little score but teach you where to look.':' Move on to part 2 to apply the rules.'}</p>
   ${miss.length?`<ol class="hlist">${miss.map(hintCard).join('')}</ol>`:''}
   ${bonusRows.length&&!bonusRows.some(([r])=>rowFound(r))?`<p class="bon">Bonus (optional): ${bonusRows.map(([r])=>esc(r.ana||r.rule)).join(' ')} Look for a defense the facts invite.</p>`:''}
   ${extras.length?`<p class="offn"><b>Not raised by these facts:</b> ${extras.map(id=>`${esc(LAB[id])}${P.bad&&P.bad[id]?` (${esc(P.bad[id])})`:''}`).join('; ')}. No penalty, but on the exam it costs you time.</p>`:''}`);
@@ -912,45 +978,77 @@ function grade(p){
  return {rows,extras,score,max,pct:max?Math.round(100*score/max):0};
 }
 function finish(){
- const g=grade(P);ST.done[P.id]={picks:picks.slice(),hints:{...hints},pct:g.pct,at:Date.now()};
+ const g=grade(P);ST.done[P.id]={picks:picks.slice(),hints:{...hints},pct:g.pct,at:Date.now(),app:{}};
  const prev=ST.best[P.id];ST.best[P.id]=prev==null?g.pct:Math.max(prev,g.pct);persist();
- location.hash='#q='+P.id+'/result';
+ location.hash='#q='+P.id+((window.APPLY||{})[P.id]?'/apply':'/result');
+}
+
+function plainText(p){return p.paras.map(par=>`<p>${par.map(([k,t])=>`<span class="rs" data-k="${k}">${esc(t)}</span>`).join(' ')}</p>`).join('')+(p.call.length?`<div class="sp-call">${p.call.map(c=>`<p>${esc(c)}</p>`).join('')}</div>`:'')}
+
+function renderApply(){
+ const p=P,d=ST.done[p.id];d.app=d.app||{};const Q=APPLY[p.id];const L='ABCD';
+ const draw=()=>{const n=Object.keys(d.app).length,right=Q.filter((q,i)=>d.app[i]===q.a).length;
+  $('#qs2').innerHTML=Q.map((q,i)=>{const ch=d.app[i];const done=ch!=null;
+   return `<div class="aq${done?(ch===q.a?' ok':' no'):''}"><p class="aqq"><b>${i+1}.</b> ${esc(q.q)}</p><div class="aopts">${q.o.map((o,j)=>{let c='aopt';if(done){if(j===q.a)c+=' right';else if(j===ch)c+=' wrong';else c+=' dim'}
+     return `<button class="${c}" data-q="${i}" data-o="${j}" ${done?'disabled':''}><span class="k">${L[j]}</span><span>${esc(o)}</span></button>${done&&(j===ch||j===q.a)?`<p class="ax ${j===q.a?'r':'w'}">${esc(q.x[j])}</p>`:''}`}).join('')}</div></div>`}).join('');
+  $('#aprog').textContent=`${n} of ${Q.length} answered${n?` · ${right} right`:''}`;
+  $('#tores').textContent=n<Q.length?'Skip to results':'See results';
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{d.app[+b.dataset.q]=+b.dataset.o;persist();draw()});
+ };
+ $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}: part 2</h2></div>
+ <div class="sp-ws">
+  <div><div class="sp-text">${plainText(p)}</div></div>
+  <div class="sp-right2"><div class="apanel"><div class="ah"><h3>Apply the rules</h3><span id="aprog"></span></div><p class="asub">You've spotted the issues. Now decide how they come out. Pick the answer with the right reason: you'll see why straight away.</p><div id="qs2"></div><button class="btn" id="tores">See results</button></div></div>
+ </div>`;
+ $('#back').onclick=()=>{location.hash=''};
+ $('#tores').onclick=()=>{const b=ST.bestApp||(ST.bestApp={});const r=Q.filter((q,i)=>d.app[i]===q.a).length;b[p.id]=Math.max(b[p.id]||0,r);persist();location.hash='#q='+p.id+'/result'};
+ draw();
 }
 
 function renderResult(){
  const p=P;const d=ST.done[p.id];picks=d.picks||[];hints=d.hints||{};const g=grade(p);
- const S={};sentsOf(p).forEach(([k,t])=>S[k]=t);
- const q=k=>`<q>${esc(S[k].length>110?S[k].slice(0,107).replace(/\s+\S*$/,'')+'…':S[k])}</q>`;
+ const Q=(window.APPLY||{})[p.id]||[];const app=d.app||{};const aRight=Q.filter((q,i)=>app[i]===q.a).length;
+ const S={};sentsOf(p).forEach(([k,t,why])=>S[k]={t,why});
  const main=g.rows.filter(x=>!x.r.bonus);const found=main.filter(x=>x.hit).length,clean=main.filter(x=>x.hit&&!x.lv).length;
  const line=g.pct>=100?'A flawless issue list, counsel!':g.pct>=80?'Well spotted, counsel.':g.pct>=60?'A respectable list.':'The facts had more to say.';
- const body=`<p>You found ${found} of ${main.length} issues, ${clean} of them without hints.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}</p><p>${p.rubric==='prof'?"Graded against your professor's rubric.":"No professor's rubric for this one, so Claude built it from the model answer."} Each issue is worth 3 points, minus 1 for each hint you took.</p>`;
- const ST2=x=>!x.hit?['miss','Missed']:x.lv>=3?['part','Revealed']:x.lv?['part',`Found with ${x.lv} hint${x.lv>1?'s':''}`]:['hit','Spotted'];
- const rowHTML=x=>{const r=x.r;
-  if(r.bonus)return `<div class="sp-row ${x.hit?'hit':'part'}"><div class="hd"><b>${esc(r.lab)}</b><span class="st">${x.hit?'Bonus':'Optional'}</span></div><p><span class="lab">Rubric:</span> ${esc(r.rule)}</p>${r.ana?`<p><span class="lab">Analysis:</span> ${esc(r.ana)}</p>`:''}${x.hit?`<p class="facts">You raised: ${x.hitIds.map(i=>esc(LAB[i])).join(', ')}</p>`:''}</div>`;
-  const [cls,st]=ST2(x);
-  return `<div class="sp-row ${cls}"><div class="hd"><b>${esc(r.lab)}</b><span class="st">${st}</span><span class="pt">${x.got}/3${r.pts?` · prof's rubric: /${r.pts}`:''}</span></div>
-  <p class="facts">${x.hit?`You raised it as: ${x.hitIds.map(i=>`${ICON[i]||''} ${esc(LAB[i])}`).join(', ')}`:`In the toolbox as: ${r.any.map(i=>`${ICON[i]||''} ${esc(LAB[i])}`).join(' or ')}`}</p>
-  <p><span class="lab">Rule:</span> ${esc(r.rule)}</p>${r.ana?`<p><span class="lab">Analysis:</span> ${esc(r.ana)}</p>`:''}
-  ${r.sents.length?`<p class="facts"><span class="lab">Key facts:</span> ${r.sents.slice(0,3).map(q).join(' · ')}${r.sents.length>3?` · and ${r.sents.length-3} more (see below)`:''}</p>`:''}
-  ${r.tx?`<p class="tx"><span class="lab">Under your Outline:</span> ${esc(r.tx)}</p>`:''}</div>`};
+ const body=`<p>Part 1: you found ${found} of ${main.length} issues, ${clean} without hints.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}${Q.length?` Part 2: ${aRight} of ${Q.length} applications right.`:''}</p><p class="small">${p.rubric==='prof'?"Graded against your professor's rubric.":"No professor's rubric for this one, so Claude built it from the model answer."} Each issue is worth 3 points, minus 1 per hint.</p>`;
+ const ST2=x=>x.r.bonus?(x.hit?['hit','Bonus']:['part','Optional']):!x.hit?['miss','Missed']:x.lv>=3?['part','Revealed']:x.lv?['part',`${x.lv} hint${x.lv>1?'s':''}`]:['hit','Spotted'];
+ const card=(x,n)=>{const r=x.r;const [cls,st]=ST2(x);
+  return `<div class="ri ${cls}" data-i="${n}" tabindex="0" role="button" aria-expanded="false"><div class="rih"><span class="st">${st}</span><b>${esc(r.lab)}</b>${r.bonus?'':`<span class="pt">${x.got}/3</span>`}</div>
+   <div class="rib"><p class="facts">${x.hit?`You raised: ${x.hitIds.map(i=>`${ICON[i]||''} ${esc(LAB[i])}`).join(', ')}`:`In the toolbox as: ${r.any.map(i=>`${ICON[i]||''} ${esc(LAB[i])}`).join(' or ')}`}${r.pts?` · prof's rubric /${r.pts}`:''}</p>
+   <p><span class="lab">Rule:</span> ${esc(r.rule)}</p>${r.ana?`<p><span class="lab">Analysis:</span> ${esc(r.ana)}</p>`:''}${r.tx?`<p class="tx"><span class="lab">Under your Outline:</span> ${esc(r.tx)}</p>`:''}</div></div>`};
  const parts=[...new Set(p.rows.map(r=>r.part||0))];
- const rowsHTML=parts.length>1?parts.map(pt=>`<h4 class="sp-h" style="font-size:19px;margin-top:14px">${esc(p.call[pt-1]||'')}</h4><div class="sp-rows">${g.rows.filter(x=>(x.r.part||0)===pt).map(rowHTML).join('')}</div>`).join(''):`<div class="sp-rows">${g.rows.map(rowHTML).join('')}</div>`;
- const usedBy=k=>p.rows.filter(r=>r.sents.includes(k)).map(r=>r.lab);
- const ann=sentsOf(p).map(([k,t,why])=>{const u=usedBy(k);return `<li><span class="t">${esc(t)}</span><span class="why">${esc(why)}</span>${u.length?`<span class="rl">${u.map(l=>`<span>${esc(l)}</span>`).join('')}</span>`:''}</li>`}).join('');
- $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}: the answer</h2></div>
+ const cards=parts.length>1?parts.map(pt=>`<p class="ptl">${esc(p.call[pt-1]||'')}</p>`+g.rows.map((x,n)=>[x,n]).filter(([x])=>(x.r.part||0)===pt).map(([x,n])=>card(x,n)).join('')).join(''):g.rows.map(card).join('');
+ const L='ABCD';
+ $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}: results</h2></div>
  <div class="sp-res">
-  <div class="sp-score"><span class="big">${g.pct}%</span><span class="sm">${g.score} of ${g.max} points · best ${ST.best[p.id]}%</span></div>
+  <div class="sp-score"><span class="big">${g.pct}%</span><span class="sm">issue spotting · best ${ST.best[p.id]}%</span>${Q.length?`<span class="big b2">${aRight}/${Q.length}</span><span class="sm">applying the rules</span>`:''}</div>
   ${say(g.pct>=80?pic('cardozer-happy','#5e0b1c'):pic('cardozer-stern','#b3122e'),'Justice Benjamin Cardozer',line,body)}
-  <h3 class="sp-h">The rubric</h3>
-  ${rowsHTML}
-  ${g.extras.length?`<h3 class="sp-h">Other issues you raised</h3><div class="sp-rows">${g.extras.map(x=>`<div class="sp-x ${x.ok?'ok':'no'}"><b>${ICON[x.id]||''} ${esc(LAB[x.id])}</b>${x.ok?'(fine to raise)':'(not raised here)'} ${esc(x.note)}</div>`).join('')}</div>`:''}
-  <h3 class="sp-h">Sentence by sentence</h3>
-  <p class="sp-legend">Chekhov's rifle: what each sentence is there to do, and the rubric issues it feeds.</p>
-  <div class="sp-ann"><ol>${ann}</ol>${p.call.length?`<div class="sp-call" style="margin-top:14px">${p.call.map(c=>`<p>${esc(c)}</p>`).join('')}</div>`:''}</div>
+  <h3 class="sp-h">Explore the answer</h3>
+  <p class="sp-legend">Hover or tap a sentence to see why it's there and which issues it raises. Hover or tap an issue to light up its facts and open the rule.</p>
+  <div class="xg">
+   <div class="sp-text xt" id="xt">${plainText(p)}</div>
+   <div class="xr"><div class="why2" id="why2"><b>Why it's here</b><span>Tap a sentence in the prompt.</span></div><div class="rlist" id="rlist">${cards}</div>
+   ${g.extras.length?`<div class="xx"><b>Other issues you raised</b>${g.extras.map(x=>`<p class="${x.ok?'ok':'no'}">${ICON[x.id]||''} <b>${esc(LAB[x.id])}</b> ${x.ok?'(fine to raise)':'(not raised here)'}: ${esc(x.note)}</p>`).join('')}</div>`:''}</div>
+  </div>
+  ${Q.length?`<h3 class="sp-h">Part 2 review</h3><div class="arev">${Q.map((q,i)=>{const ch=app[i];return `<div class="aq ${ch===q.a?'ok':'no'}"><p class="aqq"><b>${i+1}.</b> ${esc(q.q)}</p>${ch!=null&&ch!==q.a?`<p class="ax w"><b>You said ${L[ch]}:</b> ${esc(q.o[ch])} ${esc(q.x[ch])}</p>`:ch==null?'<p class="ax w"><b>Skipped.</b></p>':''}<p class="ax r"><b>Answer ${L[q.a]}:</b> ${esc(q.o[q.a])} ${esc(q.x[q.a])}</p></div>`}).join('')}</div>`:''}
   <div class="sp-act"><button class="btn" id="again">Try again</button><button class="btn ghost" id="list">All prompts</button></div>
  </div>`;
  $('#back').onclick=$('#list').onclick=()=>{location.hash=''};
  $('#again').onclick=()=>{delete ST.done[p.id];ST.work[p.id]={picks:[],hints:{},checked:false};persist();location.hash='#q='+p.id};
+ // linking
+ let selS=null,selR=null;
+ const rowsOf=k=>g.rows.map((x,n)=>[x,n]).filter(([x])=>x.r.sents.includes(k)).map(([,n])=>n);
+ const light=(ks,ns)=>{document.querySelectorAll('#xt .rs').forEach(e=>e.classList.toggle('lit',ks.includes(e.dataset.k)));document.querySelectorAll('.ri').forEach(e=>e.classList.toggle('lit',ns.includes(+e.dataset.i)))};
+ const rest=()=>{if(selS)light([selS],rowsOf(selS));else if(selR!=null)light(g.rows[selR].r.sents,[selR]);else light([],[])};
+ const showWhy=k=>{$('#why2').innerHTML=`<b>Why it's here</b><span>${esc(S[k].why)}</span>${rowsOf(k).length?'':'<em>Background: no rubric issue turns on it.</em>'}`};
+ document.querySelectorAll('#xt .rs').forEach(e=>{const k=e.dataset.k;
+  e.onmouseenter=()=>{light([k],rowsOf(k));showWhy(k)};e.onmouseleave=()=>{rest();if(selS)showWhy(selS)};
+  e.onclick=()=>{selS=selS===k?null:k;selR=null;document.querySelectorAll('#xt .rs').forEach(x=>x.classList.toggle('sel',x.dataset.k===selS));rest();if(selS){showWhy(selS);const f=$('.ri.lit');if(f&&matchMedia('(max-width:860px)').matches)f.scrollIntoView({behavior:'smooth',block:'nearest'})}}});
+ document.querySelectorAll('.ri').forEach(e=>{const n=+e.dataset.i;
+  e.onmouseenter=()=>light(g.rows[n].r.sents,[n]);e.onmouseleave=rest;
+  const f=()=>{const open=e.classList.toggle('open');e.setAttribute('aria-expanded',open);selR=open?n:null;selS=null;document.querySelectorAll('#xt .rs').forEach(x=>x.classList.remove('sel'));rest()};
+  e.onclick=f;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}});
 }
 route();
 }
