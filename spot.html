@@ -664,6 +664,60 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-blist .none{color:#f6d9de}
 
 @media(max-width:1180px){.sp-ws{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+/* v3: toolbox + coach */
+.sp-text .sn{cursor:auto}.sp-text .sn:hover{background:none}.sp-text .sn.hl:hover{background:#f2c14e}
+.sp-ws{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important}
+.sp-right2{position:sticky;top:calc(var(--trayh,100px) + 12px);max-height:calc(100vh - var(--trayh,100px) - 24px);overflow:auto;display:grid;gap:14px;align-content:start}
+.sp-text .sn.hl{background:#f2c14e;box-shadow:0 0 0 2px #f2c14e;border-radius:2px}
+.sp-tray .tsub{display:flex;gap:14px;flex-wrap:wrap}
+.sp-tray .tsub .btn.ghost{color:#fff;border:2px solid #fff;background:transparent;box-shadow:none}
+.sp-tray .prog{font-weight:700;color:#f2c14e}
+.tc{grid-template-columns:auto minmax(0,1fr) auto!important;cursor:default!important}
+.tc.hit{border-color:#d9a62e;background:#4a2a10}
+.tc.bonus{border-color:#d9a62e}
+.tc.off{opacity:.6}
+.tc .nm small{color:#f6d9de}
+.tc.hit .nm small{color:#f2c14e;font-weight:700}
+#coach .say{background:#fff;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;margin:0}
+#coach .say .line{font-size:20px}
+.hlist{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.hc{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fbeef0;border-left:5px solid #b3122e;padding:6px 8px;font-size:14.5px}
+.hcx{display:flex;flex-direction:column;gap:2px}
+.hcx span{line-height:1.3}
+.hbtn{font:inherit;font-weight:700;font-size:13.5px;background:#140709;color:#fff;border:0;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:#b3122e}
+.link2{font:inherit;font-weight:700;background:none;border:0;color:#b3122e;text-decoration:underline;cursor:pointer;padding:0}
+.bon,.offn{font-size:14px;margin:6px 0 0!important;color:#3e1b22}
+.sp-tools{background:#140709;color:#fff;border:3px solid #f2c14e;box-shadow:6px 6px 0 #5e0b1c;padding:12px}
+.tth{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.tth h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;margin:0;color:#f2c14e;letter-spacing:.03em}
+.tth p{margin:0;font-size:14px;color:#f6d9de}
+.cats2{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.cat2{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;background:#2c0c13;color:#fff;border:2px solid #5a2a33;padding:10px 6px 8px;cursor:pointer;text-align:center;box-shadow:inset 0 0 0 2px #140709}
+.cat2:hover{border-color:#ff9aa8;background:#3e1b22}
+.cat2:focus-visible{outline:3px solid #f2c14e;outline-offset:1px}
+.cat2.on{border-color:#f2c14e;background:#4a2a10;box-shadow:0 0 0 2px #f2c14e}
+.cat2 .gi{font-size:28px;line-height:1}
+.cat2 .gn{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:13.5px;letter-spacing:.03em;line-height:1.1}
+.cat2 .n{position:absolute;top:4px;right:5px;background:#f2c14e;color:#140709;font-weight:700;font-size:12px;min-width:18px;height:18px;display:grid;place-items:center}
+.tpanel{margin-top:12px;background:#2c0c13;border:2px solid #f2c14e;padding:10px}
+.tlab{display:block;font-size:15px;margin:0 0 6px}
+.tlab b{color:#f2c14e}
+#tq{width:100%;box-sizing:border-box;font:inherit;font-size:17px;min-height:46px;padding:0 12px;border:2px solid #140709;background:#fff;color:#140709}
+#tq:focus-visible{outline:3px solid #f2c14e;outline-offset:1px}
+.sugg{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.sugg button,.allg button{width:100%;display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;background:#140709;color:#fff;border:2px solid #5a2a33;padding:6px 8px;cursor:pointer;text-align:left}
+.sugg button:hover,.allg button:hover,.sugg button.first{border-color:#f2c14e}
+.sugg button:disabled,.allg button:disabled{opacity:.5;cursor:default}
+.sugg small,.allg small{color:#ff9aa8;font-weight:500;margin-left:auto}
+.sugg .em,.allg .em{font-size:18px}
+.sugg .none{font-size:14px;color:#f6d9de;padding:4px 2px}
+.oth{margin:10px 0 0;font-size:13px;color:#ff9aa8;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.tpanel .link2{color:#f2c14e;margin-top:10px;font-size:14px}
+.allg{display:grid;gap:4px;margin-top:8px}
+@media(max-width:860px){.sp-right2{position:static;max-height:none;overflow:visible}.sp-tray .tsub{width:100%}.cats2{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+.sp-bar button{flex:1}
+
 @media(max-width:860px){
  .sp-ws{grid-template-columns:minmax(0,1fr)}
  .sp-right{position:static;display:block}
@@ -692,18 +746,12 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
    <a href="index.html#outline">Outline</a>
    <a href="index.html#profile">Your profile</a>
   </nav>
-  <p class="lede">Essay prompts, issue-spotting only. Find every issue the facts raise, and tie each one to the sentences that raise it.</p>
+  <p class="lede">Essay prompts, issue-spotting only. Find every issue the facts raise, with hints when you need them.</p>
   <div><p class="badge"><span>AI generated based off course material, use at own risk</span></p></div>
  </div>
 </header>
 <main class="wrap" id="app"></main>
 
-<div class="sp-bank" id="bank" hidden role="dialog" aria-modal="true" aria-label="Issue bank">
- <div class="sp-bbox">
-  <div class="sp-bhead"><input id="bq" type="search" placeholder="Search every issue in the course" aria-label="Search issues" autocomplete="off"><button id="bclose">Close</button></div>
-  <div class="sp-blist" id="blist"></div>
- </div>
-</div>
 
 <script src="spot.js"></script>
 <script>
@@ -719,11 +767,11 @@ const CUP='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 const pic=(n,bg)=>`<div class="pic" style="background:${bg}"><img class="cl" src="img/${n}-closed.webp" alt=""><img class="op" src="img/${n}-open.webp" alt=""></div>`;
 const say=(who,name,line,body)=>`<div class="say"><div class="face">${who}<span class="nm">${name}</span></div><div class="bubble"><p class="line">${line}</p>${body}</div></div>`;
 
-let P=null, picks=[], active=null, view='list';   // picks: [[id,[keys]]]
+let P=null, picks=[], hints={}, checked=false, cat=null, showAll=false, view='list';
 const sentsOf=p=>p.paras.flat();
-function load(p){const w=ST.work[p.id];picks=w&&Array.isArray(w.picks)?w.picks.filter(x=>LAB[x[0]]).map(([i,k])=>[i,k.slice()]):[];active=w&&w.active&&picks.some(x=>x[0]===w.active)?w.active:(picks[0]||[])[0]||null}
-function saveWork(){if(!P)return;ST.work[P.id]={picks,active};persist()}
-const pickOf=id=>picks.find(x=>x[0]===id);
+function load(p){const w=ST.work[p.id]||{};picks=Array.isArray(w.picks)?w.picks.map(x=>Array.isArray(x)?x[0]:x).filter(id=>LAB[id]):[];hints=w.hints&&typeof w.hints==='object'?w.hints:{};checked=!!w.checked;cat=null;showAll=false}
+function saveWork(){if(!P)return;ST.work[P.id]={picks,hints,checked};persist()}
+const has=id=>picks.includes(id);
 
 function route(){
  const m=location.hash.match(/^#q=([\w-]+)(\/result)?$/);
@@ -732,13 +780,12 @@ function route(){
  render();window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-
 function render(){document.body.classList.toggle('sp-has-bar',view==='work');document.body.classList.toggle('sp-wide',view==='work');if(view==='list')renderList();else if(view==='work')renderWork();else renderResult()}
 
 function cupFor(pct){return pct>=100?`<span class="sp-cup gold">${CUP}Gold</span>`:pct>=80?`<span class="sp-cup silver">${CUP}Silver</span>`:''}
 function renderList(){
  $('#app').innerHTML=`<h2 style="margin-top:6px">Issue spotting</h2>
- <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. <b>Add each issue</b> you spot from the full course list, then <b>tap the sentences</b> that raise it. You're scored on issues found (2 points each) and on tying each to the right facts (1 point each). Issues the facts don't raise cost a point. Silver trophy at 80%, gold at 100%.</p>
+ <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. Reach into the <b>toolbox</b>, pick a category, and type the issues you see. When you think you have them all, <b>check your list</b>: Anita tells you how many you're missing and gives hints, a step at a time, until you've found them all. Issues you find without hints score highest. Silver trophy at 80%, gold at 100%.</p>
  <div class="sp-list">${SPOT.map(p=>{const b=ST.best[p.id];const w=ST.work[p.id];const inprog=w&&w.picks&&w.picks.length&&!ST.done[p.id];
   return `<button class="sp-card" data-q="${p.id}"><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
    <span class="meta"><span class="sp-tag ${p.rubric==='prof'?'prof':'mine'}">${p.rubric==='prof'?"Prof's rubric":"Claude's rubric"}</span>${b!=null?`<span class="sp-best">Best ${b}%</span>${cupFor(b)}`:''}${inprog?'<span class="sp-cont">In progress</span>':''}</span></button>`}).join('')}</div>`;
@@ -746,147 +793,164 @@ function renderList(){
 }
 
 const GICON={'Intentional torts':'⚔️','Defenses to intentional torts':'🛡️','Negligence: duty and standard of care':'⚖️','Breach':'🔨','Special duties':'🛟','Premises liability':'🏠','Professionals':'🩺','Causation':'🔗','Defenses to negligence':'🧱','Damages':'💰','Multiple defendants':'👥','Strict liability':'⚡'};
+const SHORT={'Negligence: duty and standard of care':'Duty & standard of care','Defenses to intentional torts':'Defenses (intentional)','Defenses to negligence':'Defenses (negligence)'};
 const ICON={battery:'👊',assault:'😨',fi:'🔒',tland:'🚧',tchat:'🎒',conv:'💼',iied:'💔',transint:'🎯',consent:'✅',selfdef:'🥊',defoth:'🤝',defprop:'🏚️',shopkeep:'🛒',necess:'⛵',
  negl:'📋',duty:'👀',soc:'🧍',child:'🧒',disab:'🦯',suddenem:'🚨',gross:'😈',hand:'🧮',custom:'📘',negper:'📜',np_specific:'📏',np_class:'👪',np_harm:'💥',np_excuse:'🙏',np_effect:'🧾',
  resipsa:'🛢️',ri_neg:'❗',ri_ctrl:'🕹️',ri_contrib:'🙋',ri_evid:'🔍',norescue:'🚫',specrel:'🚌',undertake:'🤲',goodsam:'😇',rescue:'🦸',firefight:'🚒',ctrl3:'🧠',zod:'⚠️',bystander:'👁️',primaor:'⚾',
  trespasser:'🚷',licensee:'🍽️',invitee:'🛍️',statushift:'🔄',openobv:'🕳️',attract:'🎠',crime3:'🦹',malprac:'🩺',informed:'📝',
  butfor:'⏪',multsuff:'🔥',altliab:'🏹',mktshare:'💊',prox:'🧭',interv:'✂️',eggshell:'🥚',contrib:'🙅',compfault:'📊',expaor:'✍️',impaor:'🎢',mitig:'🩹',
  compdam:'💵',punitive:'🗡️',wrongdeath:'⚰️',survival:'🕯️',propdam:'🚗',respondeat:'👔',indcon:'🧰',concert:'📣',js:'🧩',enable:'🚪',abnorm:'💣',wild:'🐅',domestic:'🐕'};
+const ALIAS={battery:'touching contact hit strike',assault:'apprehension threat fear',fi:'confinement imprisonment detain',tland:'trespass land',tchat:'chattel property interference',iied:'emotional distress outrageous severe',transint:'transfer',
+ consent:'permission',selfdef:'self defence',defprop:'property force spring gun',shopkeep:'merchant detention theft',necess:'necessity emergency',
+ negl:'elements prima facie overarching',duty:'palsgraf foreseeable plaintiff',soc:'rpp reasonable person standard care prudent',child:'minor kid',disab:'blind disability skill expert',suddenem:'emergency',gross:'reckless gross wanton willful',
+ hand:'hand formula bpl b<pl burden probability carroll towing blyth risk utility balance',custom:'industry practice manual rules',negper:'per se statute violation regulation code',np_specific:'specific guidance standard precise',np_class:'class protected persons',np_harm:'type harm purpose',np_excuse:'excuse excused',np_effect:'presumption conclusive rebuttable effect',
+ resipsa:'res ipsa loquitur',ri_neg:'res ipsa ordinarily negligence byrne',ri_ctrl:'res ipsa exclusive control',ri_contrib:'res ipsa contribution plaintiff',ri_evid:'res ipsa evidence peculiar',
+ norescue:'rescue no duty act omission',specrel:'special relationship common carrier passenger innkeeper business',undertake:'voluntary undertaking abandon rescue worse off',goodsam:'good samaritan statute',rescue:'rescue doctrine rescuer danger invites',firefight:'firefighter police',ctrl3:'tarasoff warn third party control',
+ zod:'nied zone danger emotional distress fright',bystander:'nied bystander dillon thing amaya emotional distress witness',primaor:'primary assumption risk inherent',
+ trespasser:'trespasser',licensee:'licensee social guest',invitee:'invitee business visitor public',statushift:'status change scope invitation exceed',openobv:'open obvious',attract:'attractive nuisance child trespasser',crime3:'crime criminal third party',
+ malprac:'malpractice professional',informed:'informed consent',butfor:'actual cause in fact but for causation',multsuff:'substantial factor multiple sufficient',altliab:'alternative liability summers tice burden shift',mktshare:'market share',
+ prox:'proximate legal cause foreseeability direct scope risk',interv:'intervening superseding',eggshell:'eggshell thin skull',contrib:'contributory negligence',compfault:'comparative fault negligence',expaor:'express assumption risk waiver release',impaor:'implied assumption risk',mitig:'mitigate avoidable',
+ compdam:'compensatory damages general special pain suffering medical',punitive:'punitive exemplary',wrongdeath:'wrongful death',survival:'survival estate',propdam:'property damage',
+ respondeat:'vicarious respondeat superior employer employee scope employment',indcon:'independent contractor',concert:'concert action aiding abetting conspiracy',js:'joint several apportionment settle settlement contribution',enable:'negligent enabling',
+ abnorm:'abnormally dangerous ultrahazardous rylands',wild:'wild animal',domestic:'domestic animal dog scienter'};
 const GRP={},ORD={};ISSUES.forEach((g,gi)=>g.items.forEach(([id],ii)=>{GRP[id]=g.g;ORD[id]=gi*100+ii}));
-const sorted=()=>picks.slice().sort((a,b)=>ORD[a[0]]-ORD[b[0]]);
-const numMap=()=>{const m={};sorted().forEach(([id],n)=>m[id]=n+1);return m};
-let OPEN=new Set();
+const gname=g=>SHORT[g]||g;
+function relGroups(p){const ids=new Set([...p.rows.flatMap(r=>r.any),...Object.keys(p.ok||{}),...Object.keys(p.bad||{})]);return ISSUES.filter(g=>g.items.some(([id])=>ids.has(id)))}
+const words=s=>s.toLowerCase().replace(/[^a-z0-9<]+/g,' ').trim().split(' ').filter(Boolean);
+function matches(q,ids){const qt=words(q);if(!qt.length)return [];
+ return ids.map(id=>{const w=words(LAB[id]+' '+(ALIAS[id]||''));let s=0;for(const t of qt){const i=w.findIndex(x=>x.startsWith(t));if(i<0)return null;s+=i}return [id,s]}).filter(Boolean).sort((a,b)=>a[1]-b[1]||ORD[a[0]]-ORD[b[0]]).map(x=>x[0])}
 
-function textHTML(p,locked){
- const num=numMap();
- const tagsFor=k=>sorted().filter(([id,ks])=>ks.includes(k)).map(([id])=>id);
- const paras=p.paras.map(par=>`<p>${par.map(([k,t])=>{const tg=tagsFor(k);const on=!locked&&active&&tg.includes(active);
-   return `<span class="sn${on?' on':''}${tg.length?' tagged':''}" data-k="${k}" ${locked?'':'tabindex="0" role="button"'} aria-pressed="${on}">${esc(t)}${tg.length?`<span class="bd" aria-hidden="true">${tg.map(id=>`<i class="${id===active?'cur':''}">${num[id]}</i>`).join('')}</span>`:''}</span>`}).join(' ')}</p>`).join('');
- const call=p.call.length?`<div class="sp-call">${p.call.map(c=>`<p>${esc(c)}</p>`).join('')}</div>`:'';
- return paras+call;
+// ---- coaching state ----
+const mainRows=p=>p.rows.map((r,i)=>[r,i]).filter(([r])=>!r.bonus);
+const rowFound=r=>r.any.some(has);
+const rowCat=r=>GRP[r.any[0]];
+function status(id){if(!checked)return '';if(P.rows.some(r=>!r.bonus&&r.any.includes(id)))return 'hit';if(P.rows.some(r=>r.bonus&&r.any.includes(id)))return 'bonus';if(P.ok&&P.ok[id])return 'ok';return 'off'}
+function hlKeys(){const s=new Set();mainRows(P).forEach(([r,i])=>{if(!rowFound(r)&&(hints[i]||0)>=2)r.sents.forEach(k=>s.add(k))});return s}
+
+function textHTML(p){
+ const hl=hlKeys();
+ return p.paras.map(par=>`<p>${par.map(([k,t])=>`<span class="sn${hl.has(k)?' hl':''}" data-k="${k}">${esc(t)}</span>`).join(' ')}</p>`).join('')+(p.call.length?`<div class="sp-call">${p.call.map(c=>`<p>${esc(c)}</p>`).join('')}</div>`:'');
 }
 
 function renderWork(){
  const p=P;
- if(!OPEN.size){const g=relGroups(p);if(g[0])OPEN.add(g[0].g)}
  $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}</h2></div>
- <section class="sp-tray" id="tray" aria-label="Equipped issues"></section>
+ <section class="sp-tray" id="tray" aria-label="Your issues"></section>
  <div class="sp-ws">
-  <div><div class="sp-text" id="txt"><p class="sp-howto"><b>How to play:</b> equip an issue from the inventory, then tap every sentence that raises it. Tap an equipped issue to switch to it. Tap a sentence again to untag it.</p>${textHTML(p)}</div></div>
-  <section class="sp-inv" id="inv" aria-label="Issue inventory"><div class="ih"><h3>Inventory</h3><input id="ibq" type="search" placeholder="Search issues" autocomplete="off" aria-label="Search issues"></div><div class="sp-blist" id="iblist"></div></section>
+  <div><div class="sp-text" id="txt"></div></div>
+  <div class="sp-right2"><div id="coach"></div><section class="sp-tools" id="tools" aria-label="Toolbox"></section></div>
  </div>
- <div class="sp-bar" id="bar"></div>`;
+ <div class="sp-bar" id="bar"><button id="btools">🧰 Toolbox</button><button id="bcheck">Check my list</button></div>`;
  $('#back').onclick=()=>{location.hash=''};
- bindText();drawSide();$('#ibq').oninput=drawBank;drawBank();
+ $('#btools').onclick=()=>$('#tools').scrollIntoView({behavior:'smooth',block:'start'});
+ $('#bcheck').onclick=()=>{doCheck();$('#coach').scrollIntoView({behavior:'smooth',block:'start'})};
+ drawAll();
  const tr=$('#tray');if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--trayh',tr.offsetHeight+'px')).observe(tr);
 }
-function bindText(){
- document.querySelectorAll('#txt .sn').forEach(el=>{
-  const go=()=>tap(el.dataset.k);
-  el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
- });
-}
-function redrawText(){const keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
- const how=$('#txt .sp-howto').outerHTML;$('#txt').innerHTML=how+textHTML(P);bindText();if(keep){const el=$(`#txt .sn[data-k="${keep}"]`);if(el)el.focus({preventScroll:true})}}
-function tap(k){
- if(!active){flash('Equip an issue first, then tap the sentences that raise it.');if(matchMedia('(max-width:860px)').matches)openBank();return}
- const pk=pickOf(active);const i=pk[1].indexOf(k);if(i>=0)pk[1].splice(i,1);else pk[1].push(k);
- saveWork();redrawText();drawSide();
-}
-function flash(m){const el=$('#msg');if(el)el.textContent=m}
-function drawSide(){
- const need=picks.filter(x=>!x[1].length);const num=numMap();
- const groups=[];sorted().forEach(pk=>{const g=GRP[pk[0]];let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(pk)});
- $('#tray').innerHTML=`<div class="th"><h3>Equipped${picks.length?` <span>${picks.length}</span>`:''}</h3>
-   <div class="tsub"><button class="btn sp-sub" id="sub" ${picks.length&&!need.length?'':'disabled'}>Submit</button></div></div>
-  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(G.g)}</span><div class="tchips">${G.items.map(([id,ks])=>`<div class="tc${id===active?' act':''}${ks.length?'':' need'}" data-id="${id}" tabindex="0" role="button" aria-pressed="${id===active}"><span class="no">${num[id]}</span><span class="em" aria-hidden="true">${ICON[id]||'•'}</span><span class="nm">${esc(LAB[id])}<small>${ks.length?`${ks.length} sentence${ks.length>1?'s':''}`:'Tag its sentences'}</small></span><button class="x" data-rm="${id}" aria-label="Unequip ${esc(LAB[id])}">✕</button></div>`).join('')}</div></div>`).join('')}</div>`
-  :'<p class="tempty">Nothing equipped yet. Open a category in the inventory and pick the first issue you spot.</p>'}
-  <p class="sp-msg" id="msg" aria-live="polite">${picks.length&&need.length?`Tag at least one sentence for: ${need.map(x=>esc(LAB[x[0]])).join(', ')}.`:''}</p>`;
- document.querySelectorAll('.tc').forEach(li=>{const f=e=>{if(e.target.closest('.x'))return;active=li.dataset.id;saveWork();drawSide();redrawText();drawBank()};li.onclick=f;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e)}}});
- document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.rm;picks=picks.filter(x=>x[0]!==id);if(active===id)active=(sorted().slice(-1)[0]||[])[0]||null;saveWork();drawSide();redrawText();drawBank()});
- $('#sub').onclick=submit;
- const a=pickOf(active);
- $('#bar').innerHTML=`<span class="lb">${a?`Tagging <b>${ICON[active]||''} ${esc(LAB[active])}</b>${a[1].length} sentence${a[1].length===1?'':'s'}`:'<b>Nothing equipped</b>Open the inventory to start'}</span><button id="badd">🎒 Inventory</button><button id="bside">${picks.length} equipped</button>`;
- $('#badd').onclick=openBank;$('#bside').onclick=()=>$('#tray').scrollIntoView({behavior:'smooth',block:'start'});
+function drawAll(){drawTray();drawText();drawCoach();drawTools()}
+function drawText(){$('#txt').innerHTML=`<p class="sp-howto"><b>How to play:</b> read the facts, then reach into the toolbox: pick a category and type the issue. Every sentence is there for a reason.</p>`+textHTML(P)}
+function add(id){if(!has(id))picks.push(id);saveWork();drawAll();const inp=$('#tq');if(inp){inp.value='';inp.focus()}}
+function remove(id){picks=picks.filter(x=>x!==id);saveWork();drawAll()}
+function doCheck(){checked=true;saveWork();drawAll()}
+
+function drawTray(){
+ const groups=[];picks.slice().sort((a,b)=>ORD[a]-ORD[b]).forEach(id=>{const g=GRP[id];let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(id)});
+ const found=mainRows(P).filter(([r])=>rowFound(r)).length,tot=mainRows(P).length;
+ $('#tray').innerHTML=`<div class="th"><h3>Your issues${picks.length?` <span>${picks.length}</span>`:''}</h3>${checked?`<span class="prog">${found} of ${tot} found</span>`:''}
+   <div class="tsub"><button class="btn ghost" id="check" ${picks.length?'':'disabled'}>${checked?'Checking as you go':'Check my list'}</button><button class="btn" id="fin" ${picks.length?'':'disabled'}>Show the answer</button></div></div>
+  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(gname(G.g))}</span><div class="tchips">${G.items.map(id=>{const st=status(id);return `<div class="tc ${st}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span><span class="nm">${esc(LAB[id])}${st==='hit'?'<small>✓ On the rubric</small>':st==='bonus'?'<small>✓ Bonus</small>':st==='ok'?'<small>Fine to raise</small>':st==='off'?'<small>Not raised here</small>':''}</span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></div>`}).join('')}</div></div>`).join('')}</div>`
+  :'<p class="tempty">Nothing yet. Pick a category in the toolbox and type the first issue you spot.</p>'}`;
+ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>remove(b.dataset.rm));
+ $('#check').onclick=()=>{doCheck();$('#coach').scrollIntoView({behavior:'smooth',block:'nearest'})};$('#check').disabled=!picks.length||checked;
+ $('#fin').onclick=finish;
 }
 
-function openBank(){$('#bank').hidden=false;$('#bq').value='';drawBank();setTimeout(()=>$('#bq').focus(),30)}
-function closeBank(){$('#bank').hidden=true}
-function relGroups(p){const ids=new Set([...p.rows.flatMap(r=>r.any),...Object.keys(p.ok||{}),...Object.keys(p.bad||{})]);return ISSUES.filter(g=>g.items.some(([id])=>ids.has(id)))}
-function drawBank(){bankInto($('#blist'),$('#bq').value,true);const ib=$('#iblist');if(ib)bankInto(ib,$('#ibq').value,false)}
-function bankInto(el,qv,modal){
- const q=qv.trim().toLowerCase();const sc=el.scrollTop;
- const html=relGroups(P).map(g=>{const its=g.items.filter(([id,l])=>!q||l.toLowerCase().includes(q)||g.g.toLowerCase().includes(q));if(!its.length)return '';
-  const open=q||OPEN.has(g.g);const eq=g.items.filter(([id])=>pickOf(id)).length;
-  return `<div class="ic${open?' open':''}"><button class="ich" data-g="${esc(g.g)}" aria-expanded="${!!open}"><span class="gi" aria-hidden="true">${GICON[g.g]||''}</span><span class="gn">${esc(g.g)}</span>${eq?`<span class="eq">${eq} equipped</span>`:''}<span class="car" aria-hidden="true">▾</span></button>
-   ${open?`<div class="slots">${its.map(([id,l])=>{const on=!!pickOf(id);return `<button class="slot${on?' on':''}${id===active?' act':''}" data-b="${id}" aria-pressed="${on}" title="${esc(l)}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span><span class="lb">${esc(l)}</span>${on?'<span class="ck" aria-hidden="true">✓</span>':''}</button>`}).join('')}</div>`:''}</div>`}).join('');
- el.innerHTML=html||'<p class="none">No issue matches that. Try another word.</p>';el.scrollTop=sc;
- el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;OPEN.has(g)?OPEN.delete(g):OPEN.add(g);drawBank()});
- el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const id=b.dataset.b;if(!pickOf(id))picks.push([id,[]]);active=id;saveWork();if(modal)closeBank();drawSide();redrawText();drawBank();
-  if(modal&&matchMedia('(max-width:860px)').matches)$('#txt').scrollIntoView({behavior:'smooth',block:'start'})});
+function drawCoach(){
+ const el=$('#coach');if(!checked){el.innerHTML='';return}
+ const rows=mainRows(P);const miss=rows.filter(([r])=>!rowFound(r));const found=rows.length-miss.length;
+ const extras=picks.filter(id=>status(id)==='off');const bonusRows=P.rows.map((r,i)=>[r,i]).filter(([r])=>r.bonus);
+ const line=!miss.length?'You found them all!':miss.length===1?'One more to find.':`${miss.length} still to find.`;
+ const hintCard=([r,i],n)=>{const lv=hints[i]||0;const c=rowCat(r);
+  return `<li class="hc"><div class="hcx"><b>Missing issue ${n+1}</b>${lv>=1?`<span class="h1">It's in ${GICON[c]||''} <b>${esc(gname(c))}</b>.</span>`:''}${lv>=2?`<span class="h2">${r.sents.length?'Reread the highlighted sentences in the prompt.':'Think about what the rubric would expect here.'}</span>`:''}${lv>=3?`<span class="h3">It's <b>${esc(LAB[r.any[0]])}</b>. <button class="link2" data-addh="${r.any[0]}">Add it</button></span>`:''}</div>
+   ${lv<3?`<button class="hbtn" data-h="${i}">${['Hint','Another hint','Tell me'][lv]}</button>`:''}</li>`};
+ el.innerHTML=say(pic(miss.length?'anita-happy':'anita-happy','#b3122e'),'Anita Abogada, Esq.',line,
+  `<p>You've found ${found} of ${rows.length} issues on the ${P.rubric==='prof'?"professor's ":''}rubric.${miss.length?' Keep going: use the toolbox, or take a hint. Hints cost a little score but teach you where to look.':' Show the answer to see the rubric and why every sentence is there.'}</p>
+  ${miss.length?`<ol class="hlist">${miss.map(hintCard).join('')}</ol>`:''}
+  ${bonusRows.length&&!bonusRows.some(([r])=>rowFound(r))?`<p class="bon">Bonus (optional): ${bonusRows.map(([r])=>esc(r.ana||r.rule)).join(' ')} Look for a defense the facts invite.</p>`:''}
+  ${extras.length?`<p class="offn"><b>Not raised by these facts:</b> ${extras.map(id=>`${esc(LAB[id])}${P.bad&&P.bad[id]?` (${esc(P.bad[id])})`:''}`).join('; ')}. No penalty, but on the exam it costs you time.</p>`:''}`);
+ el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;hints[i]=(hints[i]||0)+1;saveWork();drawAll();if(hints[i]===2){const h=$('#txt .hl');if(h)h.scrollIntoView({behavior:'smooth',block:'center'})}});
+ el.querySelectorAll('[data-addh]').forEach(b=>b.onclick=()=>add(b.dataset.addh));
 }
-$('#bq').oninput=drawBank;$('#bclose').onclick=closeBank;
-$('#bank').onclick=e=>{if(e.target.id==='bank')closeBank()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bank').hidden)closeBank()});
 
-function grade(p,pk){
- const pickedIds=pk.map(x=>x[0]);const tapped=id=>(pk.find(x=>x[0]===id)||[0,[]])[1];
- let score=0,max=0,bonus=0;const rows=p.rows.map(r=>{
-  const hitIds=r.any.filter(id=>pickedIds.includes(id));
-  if(r.bonus){const got=hitIds.length?2:0;bonus+=got;return {r,hit:!!hitIds.length,anchor:true,got,hitIds,mine:[]}}
-  max+=3;const mine=[...new Set(hitIds.flatMap(tapped))];const anchor=mine.some(k=>r.sents.includes(k));
-  const got=(hitIds.length?2:0)+(hitIds.length&&anchor?1:0);score+=got;return {r,hit:!!hitIds.length,anchor,got,hitIds,mine};
- });
+function drawTools(){
+ const gs=relGroups(P);const qv=$('#tq')?$('#tq').value:'';
+ const G=cat&&gs.find(g=>g.g===cat);
+ let panel='';
+ if(G){const ids=G.items.map(x=>x[0]);const m=matches(qv,ids);const other=qv.trim()?matches(qv,gs.flatMap(g=>g.items.map(x=>x[0])).filter(id=>!ids.includes(id))).slice(0,4):[];
+  panel=`<div class="tpanel"><label class="tlab" for="tq">${GICON[G.g]||''} Reach into <b>${esc(gname(G.g))}</b>: type an issue</label>
+   <input id="tq" type="text" autocomplete="off" placeholder="Start typing, e.g. ${esc(words(LAB[ids[0]])[0])}…" value="${esc(qv)}">
+   <ul class="sugg" role="listbox">${m.slice(0,6).map((id,n)=>`<li><button data-add="${id}" class="${n===0?'first':''}" ${has(id)?'disabled':''}><span class="em">${ICON[id]||'•'}</span>${esc(LAB[id])}${has(id)?' <small>added</small>':''}</button></li>`).join('')}
+    ${qv.trim()&&!m.length?'<li class="none">Nothing in this category matches.</li>':''}</ul>
+   ${other.length?`<p class="oth">In other categories:</p><ul class="sugg">${other.map(id=>`<li><button data-add="${id}" ${has(id)?'disabled':''}><span class="em">${ICON[id]||'•'}</span>${esc(LAB[id])} <small>${esc(gname(GRP[id]))}${has(id)?', added':''}</small></button></li>`).join('')}</ul>`:''}
+   <button class="link2" id="all">${showAll?'Hide the list':`Stuck? Show everything in ${esc(gname(G.g))}`}</button>
+   ${showAll?`<div class="allg">${ids.map(id=>`<button data-add="${id}" ${has(id)?'disabled':''}><span class="em">${ICON[id]||'•'}</span>${esc(LAB[id])}</button>`).join('')}</div>`:''}</div>`}
+ $('#tools').innerHTML=`<div class="tth"><h3>🧰 Toolbox</h3><p>Pick a category, then type.</p></div>
+  <div class="cats2">${gs.map(g=>{const n=g.items.filter(([id])=>has(id)).length;return `<button class="cat2${g.g===cat?' on':''}" data-cat="${esc(g.g)}" aria-pressed="${g.g===cat}"><span class="gi">${GICON[g.g]||''}</span><span class="gn">${esc(gname(g.g))}</span>${n?`<span class="n">${n}</span>`:''}</button>`}).join('')}</div>${panel}`;
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=cat===b.dataset.cat?null:b.dataset.cat;showAll=false;drawTools();const i=$('#tq');if(i){i.value='';drawTools();$('#tq').focus()}});
+ document.querySelectorAll('#tools [data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
+ const inp=$('#tq');if(inp){inp.oninput=()=>{const pos=inp.selectionStart;drawTools();const n=$('#tq');n.focus();n.setSelectionRange(pos,pos)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const f=$('#tools .sugg button:not([disabled])');if(f)add(f.dataset.add)}}}
+ const al=$('#all');if(al)al.onclick=()=>{showAll=!showAll;drawTools()};
+}
+
+function grade(p){
+ let score=0,max=0;const rows=p.rows.map((r,i)=>{const hitIds=r.any.filter(has);
+  if(r.bonus)return {r,i,hit:!!hitIds.length,hitIds,lv:0,got:0};
+  max+=3;const lv=hints[i]||0;const got=hitIds.length?Math.max(0,3-lv):0;score+=got;return {r,i,hit:!!hitIds.length,hitIds,lv,got}});
  const inRows=new Set(p.rows.flatMap(r=>r.any));
- const extras=pickedIds.filter(id=>!inRows.has(id)).map(id=>({id,ok:!!(p.ok&&p.ok[id]),note:(p.ok&&p.ok[id])||(p.bad&&p.bad[id])||'These facts don\'t raise it, and the rubric gives it no points. On the exam it costs you time.'}));
- const pen=extras.filter(x=>!x.ok).length;score=score-pen+bonus;
- const pct=max?Math.max(0,Math.min(100,Math.round(100*score/max))):0;
- return {rows,extras,score,max,pct,pen,bonus};
+ const extras=picks.filter(id=>!inRows.has(id)).map(id=>({id,ok:!!(p.ok&&p.ok[id]),note:(p.ok&&p.ok[id])||(p.bad&&p.bad[id])||"These facts don't raise it."}));
+ return {rows,extras,score,max,pct:max?Math.round(100*score/max):0};
 }
-function submit(){
- const need=picks.filter(x=>!x[1].length);if(!picks.length||need.length)return;
- const g=grade(P,picks);ST.done[P.id]={picks:JSON.parse(JSON.stringify(picks)),pct:g.pct,at:Date.now()};
- const prev=ST.best[P.id];ST.best[P.id]=prev==null?g.pct:Math.max(prev,g.pct);ST.lastNew=prev==null||g.pct>prev?P.id:null;persist();
+function finish(){
+ const g=grade(P);ST.done[P.id]={picks:picks.slice(),hints:{...hints},pct:g.pct,at:Date.now()};
+ const prev=ST.best[P.id];ST.best[P.id]=prev==null?g.pct:Math.max(prev,g.pct);persist();
  location.hash='#q='+P.id+'/result';
 }
 
 function renderResult(){
- const p=P;const d=ST.done[p.id];const pk=d.picks;const g=grade(p,pk);
- const S={};sentsOf(p).forEach(([k,t,why])=>S[k]={t,why});
- const q=k=>`<q>${esc(S[k].t.length>110?S[k].t.slice(0,107).replace(/\s+\S*$/,'')+'…':S[k].t)}</q>`;
- const found=g.rows.filter(x=>!x.r.bonus&&x.hit).length,total=g.rows.filter(x=>!x.r.bonus).length;
- const mood=g.pct>=80;
+ const p=P;const d=ST.done[p.id];picks=d.picks||[];hints=d.hints||{};const g=grade(p);
+ const S={};sentsOf(p).forEach(([k,t])=>S[k]=t);
+ const q=k=>`<q>${esc(S[k].length>110?S[k].slice(0,107).replace(/\s+\S*$/,'')+'…':S[k])}</q>`;
+ const main=g.rows.filter(x=>!x.r.bonus);const found=main.filter(x=>x.hit).length,clean=main.filter(x=>x.hit&&!x.lv).length;
  const line=g.pct>=100?'A flawless issue list, counsel!':g.pct>=80?'Well spotted, counsel.':g.pct>=60?'A respectable list.':'The facts had more to say.';
- const body=`<p>You found ${found} of ${total} issues${g.bonus?`, earned ${g.bonus} bonus point${g.bonus>1?'s':''} for defenses`:''}${g.pen?`, and lost ${g.pen} point${g.pen>1?'s':''} for issues the facts don't raise`:''}.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}</p>${p.rubric==='prof'?"<p>Graded against your professor's rubric.</p>":"<p>No professor's rubric for this one, so Claude built it from the model answer.</p>"}`;
+ const body=`<p>You found ${found} of ${main.length} issues, ${clean} of them without hints.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}</p><p>${p.rubric==='prof'?"Graded against your professor's rubric.":"No professor's rubric for this one, so Claude built it from the model answer."} Each issue is worth 3 points, minus 1 for each hint you took.</p>`;
+ const ST2=x=>!x.hit?['miss','Missed']:x.lv>=3?['part','Revealed']:x.lv?['part',`Found with ${x.lv} hint${x.lv>1?'s':''}`]:['hit','Spotted'];
  const rowHTML=x=>{const r=x.r;
-  if(r.bonus)return `<div class="sp-row ${x.hit?'hit':'part'}"><div class="hd"><b>${esc(r.lab)}</b><span class="st">${x.hit?'Bonus +2':'Optional'}</span></div><p><span class="lab">Rubric:</span> ${esc(r.rule)}</p>${r.ana?`<p><span class="lab">Analysis:</span> ${esc(r.ana)}</p>`:''}${x.hit?`<p class="facts">You raised: ${x.hitIds.map(i=>esc(LAB[i])).join(', ')}</p>`:''}</div>`;
-  const cls=!x.hit?'miss':x.anchor?'hit':'part';const st=!x.hit?'Missed':x.anchor?'Spotted':'Spotted, wrong facts';
+  if(r.bonus)return `<div class="sp-row ${x.hit?'hit':'part'}"><div class="hd"><b>${esc(r.lab)}</b><span class="st">${x.hit?'Bonus':'Optional'}</span></div><p><span class="lab">Rubric:</span> ${esc(r.rule)}</p>${r.ana?`<p><span class="lab">Analysis:</span> ${esc(r.ana)}</p>`:''}${x.hit?`<p class="facts">You raised: ${x.hitIds.map(i=>esc(LAB[i])).join(', ')}</p>`:''}</div>`;
+  const [cls,st]=ST2(x);
   return `<div class="sp-row ${cls}"><div class="hd"><b>${esc(r.lab)}</b><span class="st">${st}</span><span class="pt">${x.got}/3${r.pts?` · prof's rubric: /${r.pts}`:''}</span></div>
-  ${x.hit?`<p class="facts">You raised it as: ${x.hitIds.map(i=>esc(LAB[i])).join(', ')}</p>`:`<p class="facts">Counts if you add: ${r.any.map(i=>esc(LAB[i])).join(' or ')}</p>`}
+  <p class="facts">${x.hit?`You raised it as: ${x.hitIds.map(i=>`${ICON[i]||''} ${esc(LAB[i])}`).join(', ')}`:`In the toolbox as: ${r.any.map(i=>`${ICON[i]||''} ${esc(LAB[i])}`).join(' or ')}`}</p>
   <p><span class="lab">Rule:</span> ${esc(r.rule)}</p>${r.ana?`<p><span class="lab">Analysis:</span> ${esc(r.ana)}</p>`:''}
   ${r.sents.length?`<p class="facts"><span class="lab">Key facts:</span> ${r.sents.slice(0,3).map(q).join(' · ')}${r.sents.length>3?` · and ${r.sents.length-3} more (see below)`:''}</p>`:''}
-  ${x.hit&&!x.anchor?`<p class="facts"><span class="lab">You tagged:</span> ${x.mine.slice(0,3).map(q).join(' · ')}</p>`:''}
   ${r.tx?`<p class="tx"><span class="lab">Under your Outline:</span> ${esc(r.tx)}</p>`:''}</div>`};
  const parts=[...new Set(p.rows.map(r=>r.part||0))];
  const rowsHTML=parts.length>1?parts.map(pt=>`<h4 class="sp-h" style="font-size:19px;margin-top:14px">${esc(p.call[pt-1]||'')}</h4><div class="sp-rows">${g.rows.filter(x=>(x.r.part||0)===pt).map(rowHTML).join('')}</div>`).join(''):`<div class="sp-rows">${g.rows.map(rowHTML).join('')}</div>`;
  const usedBy=k=>p.rows.filter(r=>r.sents.includes(k)).map(r=>r.lab);
- const mineK=new Set(pk.flatMap(x=>x[1]));
- const ann=sentsOf(p).map(([k,t,why])=>{const u=usedBy(k);const yt=mineK.has(k);return `<li><span class="t${yt?' used':''}">${esc(t)}</span>${yt?`<span class="yt">You tagged this for: ${pk.filter(x=>x[1].includes(k)).map(x=>esc(LAB[x[0]])).join(', ')}</span>`:u.length?'<span class="miss">You didn\'t tag this one</span>':''}<span class="why">${esc(why)}</span>${u.length?`<span class="rl">${u.map(l=>`<span>${esc(l)}</span>`).join('')}</span>`:''}</li>`}).join('');
- $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}: results</h2></div>
+ const ann=sentsOf(p).map(([k,t,why])=>{const u=usedBy(k);return `<li><span class="t">${esc(t)}</span><span class="why">${esc(why)}</span>${u.length?`<span class="rl">${u.map(l=>`<span>${esc(l)}</span>`).join('')}</span>`:''}</li>`}).join('');
+ $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}: the answer</h2></div>
  <div class="sp-res">
-  <div class="sp-score"><span class="big">${g.pct}%</span><span class="sm">${Math.max(0,g.score)} of ${g.max} points · best ${ST.best[p.id]}%</span></div>
-  ${say(mood?pic('cardozer-happy','#5e0b1c'):pic('cardozer-stern','#b3122e'),'Justice Benjamin Cardozer',line,body)}
+  <div class="sp-score"><span class="big">${g.pct}%</span><span class="sm">${g.score} of ${g.max} points · best ${ST.best[p.id]}%</span></div>
+  ${say(g.pct>=80?pic('cardozer-happy','#5e0b1c'):pic('cardozer-stern','#b3122e'),'Justice Benjamin Cardozer',line,body)}
   <h3 class="sp-h">The rubric</h3>
   ${rowsHTML}
-  ${g.extras.length?`<h3 class="sp-h">Other issues you raised</h3><div class="sp-rows">${g.extras.map(x=>`<div class="sp-x ${x.ok?'ok':'no'}"><b>${esc(LAB[x.id])}</b>${x.ok?'(fine to raise, no penalty)':'(−1)'} ${esc(x.note)}</div>`).join('')}</div>`:''}
+  ${g.extras.length?`<h3 class="sp-h">Other issues you raised</h3><div class="sp-rows">${g.extras.map(x=>`<div class="sp-x ${x.ok?'ok':'no'}"><b>${ICON[x.id]||''} ${esc(LAB[x.id])}</b>${x.ok?'(fine to raise)':'(not raised here)'} ${esc(x.note)}</div>`).join('')}</div>`:''}
   <h3 class="sp-h">Sentence by sentence</h3>
-  <p class="sp-legend">Chekhov's rifle: what each sentence is there to do. Gold sentences are ones you tagged.</p>
+  <p class="sp-legend">Chekhov's rifle: what each sentence is there to do, and the rubric issues it feeds.</p>
   <div class="sp-ann"><ol>${ann}</ol>${p.call.length?`<div class="sp-call" style="margin-top:14px">${p.call.map(c=>`<p>${esc(c)}</p>`).join('')}</div>`:''}</div>
-  <div class="sp-act"><button class="btn" id="again">Try again</button><button class="btn ghost" id="edit">Edit my answer</button><button class="btn ghost" id="list">All prompts</button></div>
+  <div class="sp-act"><button class="btn" id="again">Try again</button><button class="btn ghost" id="list">All prompts</button></div>
  </div>`;
  $('#back').onclick=$('#list').onclick=()=>{location.hash=''};
- $('#again').onclick=()=>{delete ST.done[p.id];ST.work[p.id]={picks:[],active:null};persist();location.hash='#q='+p.id;route()};
- $('#edit').onclick=()=>{ST.work[p.id]={picks:JSON.parse(JSON.stringify(pk)),active:(pk[0]||[])[0]||null};delete ST.done[p.id];persist();location.hash='#q='+p.id;route()};
+ $('#again').onclick=()=>{delete ST.done[p.id];ST.work[p.id]={picks:[],hints:{},checked:false};persist();location.hash='#q='+p.id};
 }
 route();
 }
