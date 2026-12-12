@@ -485,7 +485,7 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
 
 /* ---- issue spotting ---- */
 .sp-intro{color:#fff;max-width:75ch;font-size:17px;margin:0 0 18px}
-.sp-intro p{margin:0 0 8px}.sp-intro ol{margin:0 0 8px;padding-left:22px;display:grid;gap:6px}.sp-intro li::marker{color:#f2c14e;font-weight:700}
+.sp-intro p{margin:0 0 8px}.sp-intro ol{margin:0 0 8px;padding-left:22px;display:grid;gap:6px}.sp-intro li::marker{color:#f2c14e;font-weight:700}.sp-intro a{color:#f2c14e}
 .sp-intro b{color:#f2c14e}
 .sp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:0 0 40px}
 .sp-card{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;background:#fff;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;padding:16px 16px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s;min-height:150px}
@@ -881,6 +881,7 @@ function renderList(){
   <li><b>Answer the call of the question.</b> Some issues are in the facts but ruled out by the question. Don't raise them: each costs a point here, and wasted time on the exam.</li>
   <li><b>Check your list.</b> Anita tells you how many you're missing and gives hints, one step at a time. Issues you find without hints score highest; arguable ones that don't help are free.</li>
   <li><b>Apply the rules.</b> Part 2 asks how the issues come out: yes because, or no because.</li>
+  <li><b>WARNING:</b> Here, there are fewer issues in most questions than would appear in a real exam prompt. This is because we're training to recognize a broad array of issues, and to ignore those that don't count. Do the <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">Quimbee exam questions</a> and you'll see what I mean.</li>
  </ol><p>Silver trophy at 80%, gold at 100%.</p></div>
  <div class="sp-list">${SPOT.map(p=>{const b=ST.best[p.id];const w=ST.work[p.id];const inprog=w&&w.picks&&w.picks.length&&!ST.done[p.id];
   const any=inprog||ST.done[p.id]||(w&&w.picks&&w.picks.length);
