@@ -791,6 +791,9 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .gbox .gt{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:30px;margin:0 0 8px;line-height:1}
 .gbox p{margin:0 0 16px}
 .gbox .btn{width:100%;box-shadow:5px 5px 0 #140709}
+.sp-note{color:#fff;max-width:80ch;font-size:16px;margin:0 0 12px;background:#2c0c13;border-left:6px solid #f2c14e;padding:10px 14px}
+.sp-note a{color:#f2c14e;word-break:break-all}
+.sp-card .qn{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#b3122e}
 @media(max-width:860px){.xg{grid-template-columns:minmax(0,1fr)}.xr{position:static;max-height:none}.sp-score .b2{margin-left:0}}
 
 @media(max-width:860px){.sp-right2{position:static;max-height:none;overflow:visible}.sp-tray .tsub{width:100%}.cats2{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
@@ -865,11 +868,12 @@ function resetP(id){delete ST.done[id];delete ST.work[id];persist()}
 function cupFor(pct){return pct>=100?`<span class="sp-cup gold">${CUP}Gold</span>`:pct>=80?`<span class="sp-cup silver">${CUP}Silver</span>`:''}
 function renderList(){
  $('#app').innerHTML=`<div class="sp-warn" role="note"><b>WARNING!</b> Do not rely on this page as your only Essay Question study resource. Quimbee has some excellent essay questions with model answers and AI grading <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">here</a>.</div><h2 style="margin-top:6px">Issue spotting</h2>
+ <p class="sp-note">Questions 1 and 2 are based off real Monterey College of Law questions with real rubrics. The others are based off Claude's machine learning. It is HIGHLY recommended that you do Quimbee prompts before Thursday's test as they are real essays and not just issue spotting! See <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">https://www.quimbee.com/essay-practice-exams/torts</a> and log in with your Barbri account.</p>
  <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. Reach into the <b>toolbox</b>, pick a category, and type the issues you see. When you think you have them all, <b>check your list</b>: Anita tells you how many you're missing and gives hints, a step at a time, until you've found them all. Issues you find without hints score highest. Issues you shouldn't bring up cost a point; ones that are arguable but don't help are free. Silver trophy at 80%, gold at 100%.</p>
  <div class="sp-list">${SPOT.map(p=>{const b=ST.best[p.id];const w=ST.work[p.id];const inprog=w&&w.picks&&w.picks.length&&!ST.done[p.id];
   const any=inprog||ST.done[p.id]||(w&&w.picks&&w.picks.length);
-  return `<div class="sp-cw"><button class="sp-card" data-q="${p.id}"><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
-   <span class="meta"><span class="sp-tag ${p.rubric==='prof'?'prof':'mine'}">${p.rubric==='prof'?"Prof's rubric":"Claude's rubric"}</span>${b!=null?`<span class="sp-best">Best ${b}%</span>${cupFor(b)}`:''}${inprog?'<span class="sp-cont">In progress</span>':ST.done[p.id]?'<span class="sp-cont">Done</span>':''}</span></button>${any?`<button class="sp-reset" data-reset="${p.id}">↺ Reset</button>`:''}</div>`}).join('')}</div>`;
+  return `<div class="sp-cw"><button class="sp-card" data-q="${p.id}"><span class="qn">Question ${SPOT.indexOf(p)+1}</span><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
+   <span class="meta">${b!=null?`<span class="sp-best">Best ${b}%</span>${cupFor(b)}`:''}${inprog?'<span class="sp-cont">In progress</span>':ST.done[p.id]?'<span class="sp-cont">Done</span>':''}</span></button>${any?`<button class="sp-reset" data-reset="${p.id}">↺ Reset</button>`:''}</div>`}).join('')}</div>`;
  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{location.hash='#q='+b.dataset.q});
  document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){resetP(b.dataset.reset);renderList()}else{b.dataset.sure=1;b.textContent='Tap again to reset';b.classList.add('sure');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='↺ Reset';b.classList.remove('sure')}},3000)}});
 }
@@ -878,7 +882,7 @@ const GICON={'Intentional torts':'⚔️','Defenses to intentional torts':'🛡�
 const SHORT={'Negligence: duty and standard of care':'Duty & standard of care','Defenses to intentional torts':'Defenses (intentional)','Defenses to negligence':'Defenses (negligence)'};
 const ICON={battery:'👊',assault:'😨',fi:'🔒',tland:'🚧',tchat:'🎒',conv:'💼',iied:'💔',transint:'🎯',consent:'✅',selfdef:'🥊',defoth:'🤝',defprop:'🏚️',shopkeep:'🛒',necess:'⛵',
  negl:'📋',duty:'👀',soc:'🧍',child:'🧒',disab:'🦯',suddenem:'🚨',gross:'😈',hand:'🧮',custom:'📘',negper:'📜',np_specific:'📏',np_class:'👪',np_harm:'💥',np_excuse:'🙏',np_effect:'🧾',
- resipsa:'🛢️',ri_neg:'❗',ri_ctrl:'🕹️',ri_contrib:'🙋',ri_evid:'🔍',norescue:'🚫',specrel:'🚌',undertake:'🤲',goodsam:'😇',rescue:'🦸',firefight:'🚒',ctrl3:'🧠',nied:'😱',primaor:'⚾',
+ resipsa:'🛢️',ri_neg:'❗',ri_ctrl:'🕹️',ri_contrib:'🙋',ri_evid:'🔍',ri_effect:'🤔',norescue:'🚫',specrel:'🚌',undertake:'🤲',goodsam:'😇',rescue:'🦸',firefight:'🚒',ctrl3:'🧠',nied:'😱',primaor:'⚾',
  trespasser:'🚷',licensee:'🍽️',invitee:'🛍️',statushift:'🔄',openobv:'🕳️',attract:'🎠',crime3:'🦹',malprac:'🩺',informed:'📝',
  butfor:'⏪',multsuff:'🔥',altliab:'🏹',mktshare:'💊',prox:'🧭',interv:'✂️',eggshell:'🥚',contrib:'🙅',compfault:'📊',expaor:'✍️',impaor:'🎢',mitig:'🩹',
  compdam:'💵',punitive:'🗡️',wrongdeath:'⚰️',survival:'🕯️',propdam:'🚗',respondeat:'👔',indcon:'🧰',concert:'📣',js:'🧩',enable:'🚪',abnorm:'💣',wild:'🐅',domestic:'🐕'};
@@ -886,7 +890,7 @@ const ALIAS={battery:'touching contact hit strike',assault:'apprehension threat 
  consent:'permission',selfdef:'self defence',defprop:'property force spring gun',shopkeep:'merchant detention theft',necess:'necessity emergency',
  negl:'elements prima facie overarching',duty:'palsgraf foreseeable plaintiff',soc:'rpp reasonable person standard care prudent',child:'minor kid',disab:'blind disability skill expert',suddenem:'emergency',gross:'reckless gross wanton willful',
  hand:'hand formula bpl b<pl burden probability carroll towing blyth risk utility balance',custom:'industry practice manual rules',negper:'per se statute violation regulation code',np_specific:'specific guidance standard precise',np_class:'class protected persons',np_harm:'type harm purpose',np_excuse:'excuse excused',np_effect:'presumption conclusive rebuttable effect',
- resipsa:'res ipsa loquitur',ri_neg:'res ipsa ordinarily negligence byrne',ri_ctrl:'res ipsa exclusive control',ri_contrib:'res ipsa contribution plaintiff',ri_evid:'res ipsa evidence peculiar',
+ resipsa:'res ipsa loquitur',ri_neg:'res ipsa ordinarily negligence byrne',ri_ctrl:'res ipsa exclusive control',ri_contrib:'res ipsa contribution plaintiff',ri_evid:'res ipsa evidence peculiar',ri_effect:'res ipsa effect permissive inference presumption instruction',
  norescue:'rescue no duty act omission',specrel:'special relationship common carrier passenger innkeeper business',undertake:'voluntary undertaking abandon rescue worse off',goodsam:'good samaritan statute',rescue:'rescue doctrine rescuer danger invites',firefight:'firefighter police',ctrl3:'tarasoff warn third party control',
  nied:'nied zone danger bystander dillon thing amaya emotional distress fright witness shock',primaor:'primary assumption risk inherent',
  trespasser:'trespasser',licensee:'licensee social guest',invitee:'invitee business visitor public',statushift:'status change scope invitation exceed',openobv:'open obvious',attract:'attractive nuisance child trespasser',crime3:'crime criminal third party',
@@ -957,7 +961,7 @@ function drawCoach(){
   return `<li class="hc"><div class="hcx"><b>Missing issue ${n+1}</b>${lv>=1?`<span class="h1">It's in ${GICON[c]||''} <b>${esc(gname(c))}</b>.</span>`:''}${lv>=2?`<span class="h2">${r.sents.length?'Reread the highlighted sentences in the prompt.':'Think about what the rubric would expect here.'}</span>`:''}${lv>=3?`<span class="h3">It's <b>${esc(LAB[r.any[0]])}</b>. <button class="link2" data-addh="${r.any[0]}">Add it</button></span>`:''}</div>
    ${lv<3?`<button class="hbtn" data-h="${i}">${['Hint','Another hint','Tell me'][lv]}</button>`:''}</li>`};
  el.innerHTML=say(pic(miss.length?'anita-happy':'anita-happy','#b3122e'),'Anita Abogada, Esq.',line,
-  `<p>You've found ${found} of ${rows.length} issues on the ${P.rubric==='prof'?"professor's ":''}rubric.${miss.length?' Keep going: use the toolbox, or take a hint. Hints cost a little score but teach you where to look.':' Move on to part 2 to apply the rules.'}</p>
+  `<p>You've found ${found} of ${rows.length} issues on the rubric.${miss.length?' Keep going: use the toolbox, or take a hint. Hints cost a little score but teach you where to look.':' Move on to part 2 to apply the rules.'}</p>
   ${miss.length?`<ol class="hlist">${miss.map(hintCard).join('')}</ol>`:''}
   ${bonusRows.length&&!bonusRows.some(([r])=>rowFound(r))?`<p class="bon">Bonus (optional): ${bonusRows.map(([r])=>esc(r.ana||r.rule)).join(' ')} Look for a defense the facts invite.</p>`:''}
   ${extras.length?`<p class="offn"><b>✕ Shouldn't bring up (−1 each):</b> ${extras.map(id=>`${esc(LAB[id])}${P.bad&&P.bad[id]?` (${esc(P.bad[id])})`:''}`).join('; ')}. Remove them before you move on.</p>`:''}
@@ -1030,7 +1034,7 @@ function renderResult(){
  const S={};sentsOf(p).forEach(([k,t,why])=>S[k]={t,why});
  const main=g.rows.filter(x=>!x.r.bonus);const found=main.filter(x=>x.hit).length,clean=main.filter(x=>x.hit&&!x.lv).length;
  const line=g.pct>=100?'A flawless issue list, counsel!':g.pct>=80?'Well spotted, counsel.':g.pct>=60?'A respectable list.':'The facts had more to say.';
- const body=`<p>Part 1: you found ${found} of ${main.length} issues, ${clean} without hints.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}${Q.length?` Part 2: ${aRight} of ${Q.length} applications right.`:''}</p><p class="small">${p.rubric==='prof'?"Graded against your professor's rubric.":"No professor's rubric for this one, so Claude built it from the model answer."} Each issue is worth 3 points, minus 1 per hint. Each issue you shouldn't have brought up costs 1.${g.pen?` You lost ${g.pen} that way.`:''}</p>`;
+ const body=`<p>Part 1: you found ${found} of ${main.length} issues, ${clean} without hints.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}${Q.length?` Part 2: ${aRight} of ${Q.length} applications right.`:''}</p><p class="small">${p.rubric==='prof'?"Graded against a real Monterey College of Law rubric.":"Claude wrote this question and its rubric."} Each issue is worth 3 points, minus 1 per hint. Each issue you shouldn't have brought up costs 1.${g.pen?` You lost ${g.pen} that way.`:''}</p>`;
  const ST2=x=>x.r.bonus?(x.hit?['hit','Bonus']:['part','Optional']):!x.hit?['miss','Missed']:x.lv>=3?['part','Revealed']:x.lv?['part',`${x.lv} hint${x.lv>1?'s':''}`]:['hit','Spotted'];
  const card=(x,n)=>{const r=x.r;const [cls,st]=ST2(x);
   return `<div class="ri ${cls}" data-i="${n}" tabindex="0" role="button" aria-expanded="false"><div class="rih"><span class="st">${st}</span><b>${esc(r.lab)}</b>${r.bonus?'':`<span class="pt">${x.got}/3</span>`}</div>
