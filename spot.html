@@ -505,7 +505,7 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
 .sp-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
 .sp-top h2{margin:0}
 .sp-back{font:inherit;font-weight:700;color:#f2c14e;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.sp-ws{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr);gap:20px;align-items:start;margin-bottom:40px}
+.sp-ws{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:40px}
 body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-right{position:sticky;top:12px;display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.25fr);gap:16px;align-items:start}
 .sp-right>*{max-height:calc(100vh - 24px);overflow:auto}
@@ -516,7 +516,7 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-ibank input{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border:2px solid #140709;background:#fff;color:#140709;width:100%;box-sizing:border-box}
 .sp-ibank input:focus-visible{outline:3px solid #f2c14e;outline-offset:1px}
 .sp-ibank .sp-blist{overflow:auto;padding:2px 14px 14px}
-@media(max-width:1180px){.sp-ws{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sp-right{grid-template-columns:minmax(0,1fr)}.sp-right{max-height:calc(100vh - 24px);overflow:auto}.sp-right>*{max-height:none;overflow:visible}.sp-ibank .sp-blist{overflow:visible}}
+
 .sp-text{background:#fff;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;padding:clamp(14px,2.4vw,26px)}
 .sp-text p{margin:0 0 14px;line-height:1.75;font-size:17.5px}
 .sp-text p:last-child{margin-bottom:0}
@@ -561,9 +561,9 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-blist{overflow:auto;padding:6px 14px 14px}
 .sp-blist h4{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:14px;letter-spacing:.03em;color:#b3122e;margin:12px 0 5px}
 .sp-blist .grid2{display:flex;flex-wrap:wrap;gap:6px}
-.sp-blist button{font:inherit;font-size:14px;font-weight:600;line-height:1.25;background:#fbeef0;color:#140709;border:1.5px solid #140709;padding:4px 8px;cursor:pointer;text-align:left}
-.sp-blist button:hover{background:#f2c14e}
-.sp-blist button[aria-pressed=true]{background:#140709;color:#fff}
+.sp-blist .grid2 button{font:inherit;font-size:14px;font-weight:600;line-height:1.25;background:#fbeef0;color:#140709;border:1.5px solid #140709;padding:4px 8px;cursor:pointer;text-align:left}
+.sp-blist .grid2 button:hover{background:#f2c14e}
+.sp-blist .grid2 button[aria-pressed=true]{background:#140709;color:#fff}
 .sp-blist .none{color:#5a2a33;font-size:15px;margin:10px 0}
 
 /* results */
@@ -608,11 +608,69 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-act{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0 0}
 .sp-legend{color:#f6d9de;font-size:14.5px;margin:-4px 0 12px}
 
+/* tray + inventory */
+.sp-tray{position:sticky;top:0;z-index:30;background:#2c0c13;color:#fff;border:3px solid #140709;box-shadow:0 6px 0 #5e0b1c;padding:10px 14px 8px;margin:0 0 18px}
+.sp-tray .th{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sp-tray h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:20px;margin:0;letter-spacing:.02em;flex:1}
+.sp-tray h3 span{display:inline-grid;place-items:center;background:#f2c14e;color:#140709;font-size:15px;min-width:24px;height:24px;padding:0 4px;margin-left:4px;transform:skewX(-10deg)}
+.sp-tray .tsub .btn{width:auto;min-width:160px;box-shadow:5px 5px 0 #140709;font-size:17px;padding:6px 22px;min-height:40px}
+.tsets{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tset{background:#140709;border:2px solid #5a2a33;padding:6px 8px 8px}
+.tsh{display:block;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em;color:#ff9aa8;margin:0 0 6px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tc{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px;align-items:center;background:#3e1b22;border:2px solid #5a2a33;padding:3px 4px 3px 6px;cursor:pointer;max-width:280px}
+.tc:hover{border-color:#ff9aa8}
+.tc:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.tc.act{border-color:#f2c14e;background:#5e0b1c;box-shadow:0 0 0 2px #f2c14e}
+.tc .no{font-weight:700;background:#b3122e;color:#fff;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px}
+.tc.act .no{background:#f2c14e;color:#140709}
+.tc .em{font-size:20px;line-height:1}
+.tc .nm{font-weight:600;font-size:14px;line-height:1.15}
+.tc .nm small{display:block;font-size:11.5px;font-weight:500;color:#f6d9de}
+.tc.need .nm small{color:#ffb3bd;font-weight:700}
+.tc .x{font:inherit;background:none;border:0;color:#f6d9de;font-size:15px;cursor:pointer;padding:2px 4px;line-height:1}
+.tc .x:hover{color:#fff}
+.tempty{margin:6px 0 0;color:#f6d9de;font-size:14.5px}
+.sp-tray .sp-msg{margin:6px 0 0;min-height:0}
+.sp-tray .sp-msg:empty{display:none}
+.sp-inv{position:sticky;top:calc(var(--trayh,120px) + 12px);max-height:calc(100vh - var(--trayh,120px) - 24px);background:#140709;color:#fff;border:3px solid #f2c14e;box-shadow:6px 6px 0 #5e0b1c;display:flex;flex-direction:column}
+.sp-inv .ih{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:3px solid #5a2a33;background:#2c0c13}
+.sp-inv h3{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:20px;margin:0;letter-spacing:.03em;color:#f2c14e}
+.sp-inv input{flex:1;min-width:0;font:inherit;font-size:15px;min-height:38px;padding:0 10px;border:2px solid #5a2a33;background:#fff;color:#140709}
+.sp-inv input:focus-visible{outline:3px solid #f2c14e;outline-offset:1px}
+.sp-inv .sp-blist{overflow:auto;padding:8px 10px 12px}
+.ic{margin:0 0 6px;border:2px solid #3e1b22;background:#1c0a0e}
+.ic.open{border-color:#5a2a33}
+.ich{width:100%;display:flex;align-items:center;gap:10px;font:inherit;background:none;border:0;color:#fff;padding:8px 10px;cursor:pointer;text-align:left}
+.ich:hover{background:#2c0c13}
+.ich:focus-visible{outline:3px solid #f2c14e;outline-offset:-3px}
+.ich .gi{font-size:22px;line-height:1;width:28px;text-align:center}
+.ich .gn{flex:1;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:15.5px}
+.ich .eq{font-size:12px;font-weight:700;background:#f2c14e;color:#140709;padding:1px 7px;transform:skewX(-10deg)}
+.ich .car{transition:transform .15s;color:#ff9aa8}
+.ic.open .car{transform:rotate(180deg)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;padding:4px 8px 10px}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;font:inherit;background:#2c0c13;color:#fff;border:2px solid #5a2a33;padding:9px 6px 8px;min-height:92px;cursor:pointer;text-align:center;box-shadow:inset 0 0 0 2px #140709}
+.slot:hover{border-color:#ff9aa8;background:#3e1b22}
+.slot:focus-visible{outline:3px solid #f2c14e;outline-offset:1px}
+.slot .em{font-size:28px;line-height:1}
+.slot .lb{font-size:12.5px;font-weight:600;line-height:1.2}
+.slot.on{border-color:#f2c14e;background:#4a2a10}
+.slot.act{box-shadow:0 0 0 2px #f2c14e,inset 0 0 0 2px #140709}
+.slot .ck{position:absolute;top:3px;right:4px;font-size:12px;font-weight:700;color:#140709;background:#f2c14e;width:16px;height:16px;display:grid;place-items:center}
+.sp-bank .sp-blist{background:#140709}
+.sp-bank .sp-bbox{background:#140709;border-color:#f2c14e}
+.sp-bank .sp-bhead{border-bottom-color:#5a2a33;background:#2c0c13}
+.sp-blist .none{color:#f6d9de}
+
+@media(max-width:1180px){.sp-ws{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 @media(max-width:860px){
  .sp-ws{grid-template-columns:minmax(0,1fr)}
  .sp-right{position:static;display:block}
  .sp-right>*{max-height:none}
- .sp-ibank{display:none!important}
+ .sp-inv{display:none!important}
+ .sp-tray{position:static}
+ .slots{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
  .sp-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#140709;border-top:3px solid #f2c14e;color:#fff;display:flex;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
  .sp-bar .lb{flex:1;min-width:0;font-size:14.5px;line-height:1.3}
  .sp-bar .lb b{color:#f2c14e;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15.5px}
@@ -620,7 +678,7 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
  body.sp-has-bar{padding-bottom:84px}
  .sp-text p{font-size:17px}
 }
-@media(min-width:861px){.sp-bar{display:none}#add{display:none}}
+@media(min-width:861px){.sp-bar{display:none}}
 
 </style>
 </head>
@@ -687,9 +745,21 @@ function renderList(){
  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{location.hash='#q='+b.dataset.q});
 }
 
+const GICON={'Intentional torts':'⚔️','Defenses to intentional torts':'🛡️','Negligence: duty and standard of care':'⚖️','Breach':'🔨','Special duties':'🛟','Premises liability':'🏠','Professionals':'🩺','Causation':'🔗','Defenses to negligence':'🧱','Damages':'💰','Multiple defendants':'👥','Strict liability':'⚡'};
+const ICON={battery:'👊',assault:'😨',fi:'🔒',tland:'🚧',tchat:'🎒',conv:'💼',iied:'💔',transint:'🎯',consent:'✅',selfdef:'🥊',defoth:'🤝',defprop:'🏚️',shopkeep:'🛒',necess:'⛵',
+ negl:'📋',duty:'👀',soc:'🧍',child:'🧒',disab:'🦯',suddenem:'🚨',gross:'😈',hand:'🧮',custom:'📘',negper:'📜',np_specific:'📏',np_class:'👪',np_harm:'💥',np_excuse:'🙏',np_effect:'🧾',
+ resipsa:'🛢️',ri_neg:'❗',ri_ctrl:'🕹️',ri_contrib:'🙋',ri_evid:'🔍',norescue:'🚫',specrel:'🚌',undertake:'🤲',goodsam:'😇',rescue:'🦸',firefight:'🚒',ctrl3:'🧠',zod:'⚠️',bystander:'👁️',primaor:'⚾',
+ trespasser:'🚷',licensee:'🍽️',invitee:'🛍️',statushift:'🔄',openobv:'🕳️',attract:'🎠',crime3:'🦹',malprac:'🩺',informed:'📝',
+ butfor:'⏪',multsuff:'🔥',altliab:'🏹',mktshare:'💊',prox:'🧭',interv:'✂️',eggshell:'🥚',contrib:'🙅',compfault:'📊',expaor:'✍️',impaor:'🎢',mitig:'🩹',
+ compdam:'💵',punitive:'🗡️',wrongdeath:'⚰️',survival:'🕯️',propdam:'🚗',respondeat:'👔',indcon:'🧰',concert:'📣',js:'🧩',enable:'🚪',abnorm:'💣',wild:'🐅',domestic:'🐕'};
+const GRP={},ORD={};ISSUES.forEach((g,gi)=>g.items.forEach(([id],ii)=>{GRP[id]=g.g;ORD[id]=gi*100+ii}));
+const sorted=()=>picks.slice().sort((a,b)=>ORD[a[0]]-ORD[b[0]]);
+const numMap=()=>{const m={};sorted().forEach(([id],n)=>m[id]=n+1);return m};
+let OPEN=new Set();
+
 function textHTML(p,locked){
- const num={};picks.forEach(([id],n)=>num[id]=n+1);
- const tagsFor=k=>picks.filter(([id,ks])=>ks.includes(k)).map(([id])=>id);
+ const num=numMap();
+ const tagsFor=k=>sorted().filter(([id,ks])=>ks.includes(k)).map(([id])=>id);
  const paras=p.paras.map(par=>`<p>${par.map(([k,t])=>{const tg=tagsFor(k);const on=!locked&&active&&tg.includes(active);
    return `<span class="sn${on?' on':''}${tg.length?' tagged':''}" data-k="${k}" ${locked?'':'tabindex="0" role="button"'} aria-pressed="${on}">${esc(t)}${tg.length?`<span class="bd" aria-hidden="true">${tg.map(id=>`<i class="${id===active?'cur':''}">${num[id]}</i>`).join('')}</span>`:''}</span>`}).join(' ')}</p>`).join('');
  const call=p.call.length?`<div class="sp-call">${p.call.map(c=>`<p>${esc(c)}</p>`).join('')}</div>`:'';
@@ -698,14 +768,17 @@ function textHTML(p,locked){
 
 function renderWork(){
  const p=P;
+ if(!OPEN.size){const g=relGroups(p);if(g[0])OPEN.add(g[0].g)}
  $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}</h2></div>
+ <section class="sp-tray" id="tray" aria-label="Equipped issues"></section>
  <div class="sp-ws">
-  <div><div class="sp-text" id="txt"><p class="sp-howto"><b>How to play:</b> add an issue, then tap every sentence that raises it. Tap an issue in your list to switch to it. Tap a sentence again to untag it.</p>${textHTML(p)}</div></div>
-  <div class="sp-right"><aside class="sp-side" id="side" aria-label="Your issues"></aside><section class="sp-ibank" aria-label="Issue bank"><div class="ih"><h3>Issue bank</h3><p>Tap an issue to add it, then tag its sentences in the prompt.</p><input id="ibq" type="search" placeholder="Search issues" autocomplete="off" aria-label="Search issues"></div><div class="sp-blist" id="iblist"></div></section></div>
+  <div><div class="sp-text" id="txt"><p class="sp-howto"><b>How to play:</b> equip an issue from the inventory, then tap every sentence that raises it. Tap an equipped issue to switch to it. Tap a sentence again to untag it.</p>${textHTML(p)}</div></div>
+  <section class="sp-inv" id="inv" aria-label="Issue inventory"><div class="ih"><h3>Inventory</h3><input id="ibq" type="search" placeholder="Search issues" autocomplete="off" aria-label="Search issues"></div><div class="sp-blist" id="iblist"></div></section>
  </div>
  <div class="sp-bar" id="bar"></div>`;
  $('#back').onclick=()=>{location.hash=''};
  bindText();drawSide();$('#ibq').oninput=drawBank;drawBank();
+ const tr=$('#tray');if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--trayh',tr.offsetHeight+'px')).observe(tr);
 }
 function bindText(){
  document.querySelectorAll('#txt .sn').forEach(el=>{
@@ -716,26 +789,25 @@ function bindText(){
 function redrawText(){const keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
  const how=$('#txt .sp-howto').outerHTML;$('#txt').innerHTML=how+textHTML(P);bindText();if(keep){const el=$(`#txt .sn[data-k="${keep}"]`);if(el)el.focus({preventScroll:true})}}
 function tap(k){
- if(!active){flash('Add an issue first, then tap the sentences that raise it.');openBank();return}
+ if(!active){flash('Equip an issue first, then tap the sentences that raise it.');if(matchMedia('(max-width:860px)').matches)openBank();return}
  const pk=pickOf(active);const i=pk[1].indexOf(k);if(i>=0)pk[1].splice(i,1);else pk[1].push(k);
  saveWork();redrawText();drawSide();
 }
 function flash(m){const el=$('#msg');if(el)el.textContent=m}
 function drawSide(){
- const need=picks.filter(x=>!x[1].length);
- $('#side').innerHTML=`<h3>Your issues${picks.length?` (${picks.length})`:''}</h3>
-  <p class="hint2">${picks.length?'The highlighted issue is the one you\'re tagging. Gold sentences belong to it.':'Nothing yet. Read the prompt, then add the first issue you see.'}</p>
-  <ol class="sp-picks">${picks.map(([id,ks],n)=>`<li class="sp-pick${id===active?' act':''}" data-id="${id}" tabindex="0" role="button" aria-pressed="${id===active}"><span class="no">${n+1}</span><span class="nm">${esc(LAB[id])}<span class="ct${ks.length?'':' need'}">${ks.length?`${ks.length} sentence${ks.length>1?'s':''} tagged`:'Tap the sentences that raise it'}</span></span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></li>`).join('')}</ol>
-  <button class="btn ghost sp-add" id="add">+ Add an issue</button>
-  <button class="btn sp-sub" id="sub" ${picks.length&&!need.length?'':'disabled'}>Submit</button>
+ const need=picks.filter(x=>!x[1].length);const num=numMap();
+ const groups=[];sorted().forEach(pk=>{const g=GRP[pk[0]];let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(pk)});
+ $('#tray').innerHTML=`<div class="th"><h3>Equipped${picks.length?` <span>${picks.length}</span>`:''}</h3>
+   <div class="tsub"><button class="btn sp-sub" id="sub" ${picks.length&&!need.length?'':'disabled'}>Submit</button></div></div>
+  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(G.g)}</span><div class="tchips">${G.items.map(([id,ks])=>`<div class="tc${id===active?' act':''}${ks.length?'':' need'}" data-id="${id}" tabindex="0" role="button" aria-pressed="${id===active}"><span class="no">${num[id]}</span><span class="em" aria-hidden="true">${ICON[id]||'•'}</span><span class="nm">${esc(LAB[id])}<small>${ks.length?`${ks.length} sentence${ks.length>1?'s':''}`:'Tag its sentences'}</small></span><button class="x" data-rm="${id}" aria-label="Unequip ${esc(LAB[id])}">✕</button></div>`).join('')}</div></div>`).join('')}</div>`
+  :'<p class="tempty">Nothing equipped yet. Open a category in the inventory and pick the first issue you spot.</p>'}
   <p class="sp-msg" id="msg" aria-live="polite">${picks.length&&need.length?`Tag at least one sentence for: ${need.map(x=>esc(LAB[x[0]])).join(', ')}.`:''}</p>`;
- document.querySelectorAll('.sp-pick').forEach(li=>{const f=e=>{if(e.target.closest('.x'))return;active=li.dataset.id;saveWork();drawSide();redrawText()};li.onclick=f;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e)}}});
- document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.rm;picks=picks.filter(x=>x[0]!==id);if(active===id)active=(picks[picks.length-1]||[])[0]||null;saveWork();drawSide();redrawText();drawBank()});
- $('#add').onclick=openBank;
+ document.querySelectorAll('.tc').forEach(li=>{const f=e=>{if(e.target.closest('.x'))return;active=li.dataset.id;saveWork();drawSide();redrawText();drawBank()};li.onclick=f;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e)}}});
+ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.rm;picks=picks.filter(x=>x[0]!==id);if(active===id)active=(sorted().slice(-1)[0]||[])[0]||null;saveWork();drawSide();redrawText();drawBank()});
  $('#sub').onclick=submit;
  const a=pickOf(active);
- $('#bar').innerHTML=`<span class="lb">${a?`Tagging <b>${esc(LAB[active])}</b>${a[1].length} sentence${a[1].length===1?'':'s'}`:'<b>No issue selected</b>Add one to start tagging'}</span><button id="badd">+ Issue</button><button id="bside">${picks.length} issue${picks.length===1?'':'s'}</button>`;
- $('#badd').onclick=openBank;$('#bside').onclick=()=>$('#side').scrollIntoView({behavior:'smooth',block:'start'});
+ $('#bar').innerHTML=`<span class="lb">${a?`Tagging <b>${ICON[active]||''} ${esc(LAB[active])}</b>${a[1].length} sentence${a[1].length===1?'':'s'}`:'<b>Nothing equipped</b>Open the inventory to start'}</span><button id="badd">🎒 Inventory</button><button id="bside">${picks.length} equipped</button>`;
+ $('#badd').onclick=openBank;$('#bside').onclick=()=>$('#tray').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function openBank(){$('#bank').hidden=false;$('#bq').value='';drawBank();setTimeout(()=>$('#bq').focus(),30)}
@@ -743,10 +815,13 @@ function closeBank(){$('#bank').hidden=true}
 function relGroups(p){const ids=new Set([...p.rows.flatMap(r=>r.any),...Object.keys(p.ok||{}),...Object.keys(p.bad||{})]);return ISSUES.filter(g=>g.items.some(([id])=>ids.has(id)))}
 function drawBank(){bankInto($('#blist'),$('#bq').value,true);const ib=$('#iblist');if(ib)bankInto(ib,$('#ibq').value,false)}
 function bankInto(el,qv,modal){
- const q=qv.trim().toLowerCase();
+ const q=qv.trim().toLowerCase();const sc=el.scrollTop;
  const html=relGroups(P).map(g=>{const its=g.items.filter(([id,l])=>!q||l.toLowerCase().includes(q)||g.g.toLowerCase().includes(q));if(!its.length)return '';
-  return `<h4>${esc(g.g)}</h4><div class="grid2">${its.map(([id,l])=>`<button data-b="${id}" aria-pressed="${!!pickOf(id)}">${pickOf(id)?'✓ ':''}${esc(l)}</button>`).join('')}</div>`}).join('');
- el.innerHTML=html||'<p class="none">No issue matches that. Try another word.</p>';
+  const open=q||OPEN.has(g.g);const eq=g.items.filter(([id])=>pickOf(id)).length;
+  return `<div class="ic${open?' open':''}"><button class="ich" data-g="${esc(g.g)}" aria-expanded="${!!open}"><span class="gi" aria-hidden="true">${GICON[g.g]||''}</span><span class="gn">${esc(g.g)}</span>${eq?`<span class="eq">${eq} equipped</span>`:''}<span class="car" aria-hidden="true">▾</span></button>
+   ${open?`<div class="slots">${its.map(([id,l])=>{const on=!!pickOf(id);return `<button class="slot${on?' on':''}${id===active?' act':''}" data-b="${id}" aria-pressed="${on}" title="${esc(l)}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span><span class="lb">${esc(l)}</span>${on?'<span class="ck" aria-hidden="true">✓</span>':''}</button>`}).join('')}</div>`:''}</div>`}).join('');
+ el.innerHTML=html||'<p class="none">No issue matches that. Try another word.</p>';el.scrollTop=sc;
+ el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;OPEN.has(g)?OPEN.delete(g):OPEN.add(g);drawBank()});
  el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const id=b.dataset.b;if(!pickOf(id))picks.push([id,[]]);active=id;saveWork();if(modal)closeBank();drawSide();redrawText();drawBank();
   if(modal&&matchMedia('(max-width:860px)').matches)$('#txt').scrollIntoView({behavior:'smooth',block:'start'})});
 }
