@@ -794,6 +794,12 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-note{color:#fff;max-width:80ch;font-size:16px;margin:0 0 12px;background:#2c0c13;border-left:6px solid #f2c14e;padding:10px 14px}
 .sp-note a{color:#f2c14e;word-break:break-all}
 .sp-card .qn{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#b3122e}
+.offn ul,.okn ul{margin:4px 0 0;padding-left:18px}
+.offn li,.okn li{margin:3px 0;font-size:13.5px;line-height:1.35}
+.offn{border-left:4px solid #b3122e;padding:6px 10px;background:#fbeef0;margin-top:8px}
+.okn{border-left:4px solid #d9a62e;padding:6px 10px;background:#fdf6e6;margin-top:8px}
+.why3{font-size:13.5px;margin:2px 0 0!important;color:#3e1b22}
+.xx .small2{font-size:13px;color:#f6d9de;margin:4px 0 6px}
 @media(max-width:860px){.xg{grid-template-columns:minmax(0,1fr)}.xr{position:static;max-height:none}.sp-score .b2{margin-left:0}}
 
 @media(max-width:860px){.sp-right2{position:static;max-height:none;overflow:visible}.sp-tray .tsub{width:100%}.cats2{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
@@ -945,7 +951,7 @@ function drawTray(){
  const found=mainRows(P).filter(([r])=>rowFound(r)).length,tot=mainRows(P).length;
  $('#tray').innerHTML=`<div class="th"><h3>Your issues${picks.length?` <span>${picks.length}</span>`:''}</h3>${checked?`<span class="prog">${found} of ${tot} found</span>`:''}
    <div class="tsub"><button class="btn ghost" id="check" ${picks.length?'':'disabled'}>${checked?'Checking as you go':'Check my list'}</button><button class="btn" id="fin" ${picks.length?'':'disabled'}>${(window.APPLY||{})[P.id]?'Next: part 2 →':'Show the answer'}</button></div></div>
-  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(gname(G.g))}</span><div class="tchips">${G.items.map(id=>{const st=status(id);return `<div class="tc ${st}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span>${st?`<span class="sg" aria-hidden="true">${{hit:'✓',bonus:'★',ok:'~',off:'✕'}[st]}</span>`:''}<span class="nm" title="${esc(LAB[id])}${st?' · '+{hit:'On the rubric',bonus:'Bonus',ok:'Could bring up, no points',off:"Shouldn't bring up, −1"}[st]:''}">${esc(LAB[id])}</span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></div>`}).join('')}</div></div>`).join('')}</div>${checked?'<p class="tlegend">✓ on the rubric · ★ bonus · ~ could bring up, no points · ✕ shouldn\'t bring up, −1</p>':''}`
+  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(gname(G.g))}</span><div class="tchips">${G.items.map(id=>{const st=status(id);return `<div class="tc ${st}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span>${st?`<span class="sg" aria-hidden="true">${{hit:'✓',bonus:'★',ok:'~',off:'✕'}[st]}</span>`:''}<span class="nm" title="${esc(LAB[id])}${st?' · '+{hit:'On the rubric',bonus:'Bonus',ok:'Could bring up, no points: '+((P.ok&&P.ok[id])||P.okWhy||''),off:"Shouldn't bring up, −1: "+(P.bad&&P.bad[id]||'')}[st]:''}">${esc(LAB[id])}</span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></div>`}).join('')}</div></div>`).join('')}</div>${checked?'<p class="tlegend">✓ on the rubric · ★ bonus · ~ could bring up, no points · ✕ shouldn\'t bring up, −1</p>':''}`
   :'<p class="tempty">Nothing yet. Pick a category in the toolbox and type the first issue you spot.</p>'}`;
  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>remove(b.dataset.rm));
  $('#check').onclick=()=>{doCheck();$('#coach').scrollIntoView({behavior:'smooth',block:'nearest'})};$('#check').disabled=!picks.length||checked;
@@ -964,8 +970,8 @@ function drawCoach(){
   `<p>You've found ${found} of ${rows.length} issues on the rubric.${miss.length?' Keep going: use the toolbox, or take a hint. Hints cost a little score but teach you where to look.':' Move on to part 2 to apply the rules.'}</p>
   ${miss.length?`<ol class="hlist">${miss.map(hintCard).join('')}</ol>`:''}
   ${bonusRows.length&&!bonusRows.some(([r])=>rowFound(r))?`<p class="bon">Bonus (optional): ${bonusRows.map(([r])=>esc(r.ana||r.rule)).join(' ')} Look for a defense the facts invite.</p>`:''}
-  ${extras.length?`<p class="offn"><b>✕ Shouldn't bring up (−1 each):</b> ${extras.map(id=>`${esc(LAB[id])}${P.bad&&P.bad[id]?` (${esc(P.bad[id])})`:''}`).join('; ')}. Remove them before you move on.</p>`:''}
-  ${okx.length?`<p class="okn"><b>~ Could bring up, but won't earn points:</b> ${okx.map(id=>esc(LAB[id])).join('; ')}.</p>`:''}`);
+  ${extras.length?`<div class="offn"><b>✕ Shouldn't bring up (−1 each)</b><p class="why3">The facts or the question rule these out. On the exam, writing about them wastes time you need for the issues that score, and tells the grader you misread the facts or the call.</p><ul>${extras.map(id=>`<li><b>${ICON[id]||''} ${esc(LAB[id])}:</b> ${esc(P.bad[id])}</li>`).join('')}</ul></div>`:''}
+  ${okx.length?`<div class="okn"><b>~ Could bring up, but won't earn points</b><p class="why3">Not wrong, but not what this question is testing. Keep each to a sentence at most, or skip it.</p><ul>${okx.map(id=>`<li><b>${ICON[id]||''} ${esc(LAB[id])}:</b> ${esc((P.ok&&P.ok[id])||P.okWhy||'')}</li>`).join('')}</ul></div>`:''}`);
  el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;hints[i]=(hints[i]||0)+1;saveWork();drawAll();if(hints[i]===2){const h=$('#txt .hl');if(h)h.scrollIntoView({behavior:'smooth',block:'center'})}});
  el.querySelectorAll('[data-addh]').forEach(b=>b.onclick=()=>add(b.dataset.addh));
 }
@@ -996,7 +1002,7 @@ function grade(p){
   if(r.bonus)return {r,i,hit:!!hitIds.length,hitIds,lv:0,got:0};
   max+=3;const lv=hints[i]||0;const got=hitIds.length?Math.max(0,3-lv):0;score+=got;return {r,i,hit:!!hitIds.length,hitIds,lv,got}});
  const inRows=new Set(p.rows.flatMap(r=>r.any));
- const extras=picks.filter(id=>!inRows.has(id)).map(id=>({id,ok:!(p.bad&&p.bad[id]),note:(p.bad&&p.bad[id])||(p.ok&&p.ok[id])||"Arguable, but it won't earn points here."}));
+ const extras=picks.filter(id=>!inRows.has(id)).map(id=>({id,ok:!(p.bad&&p.bad[id]),note:(p.bad&&p.bad[id])||(p.ok&&p.ok[id])||p.okWhy||"Arguable, but it won't earn points here."}));
  const pen=extras.filter(x=>!x.ok).length;score-=pen;
  return {rows,extras,score,max,pen,pct:max?Math.max(0,Math.round(100*score/max)):0};
 }
@@ -1052,7 +1058,7 @@ function renderResult(){
   <div class="xg">
    <div class="sp-text xt" id="xt">${plainText(p)}</div>
    <div class="xr"><div class="why2" id="why2"><b>Why it's here</b><span>Tap a sentence in the prompt.</span></div><div class="rlist" id="rlist">${cards}</div>
-   ${g.extras.length?`<div class="xx"><b>Other issues you raised</b>${g.extras.map(x=>`<p class="${x.ok?'ok':'no'}">${ICON[x.id]||''} <b>${esc(LAB[x.id])}</b> ${x.ok?'(could bring up, no points)':"(shouldn't bring up, −1)"}: ${esc(x.note)}</p>`).join('')}</div>`:''}</div>
+   ${g.extras.length?`<div class="xx"><b>Other issues you raised</b><p class="small2">✕ issues cost a point because the facts or the call rule them out: on the exam they waste time and suggest you misread the question. ~ issues are arguable but earn nothing, so keep them to a sentence.</p>${g.extras.map(x=>`<p class="${x.ok?'ok':'no'}">${ICON[x.id]||''} <b>${esc(LAB[x.id])}</b> ${x.ok?'(~ could bring up, no points)':"(✕ shouldn't bring up, −1)"}: ${esc(x.note)}</p>`).join('')}</div>`:''}</div>
   </div>
   ${Q.length?`<h3 class="sp-h">Part 2 review</h3><div class="arev">${Q.map((q,i)=>{const ch=app[i];return `<div class="aq ${ch===q.a?'ok':'no'}"><p class="aqq"><b>${i+1}.</b> ${esc(q.q)}</p>${ch!=null&&ch!==q.a?`<p class="ax w"><b>You said ${L[ch]}:</b> ${esc(q.o[ch])} ${esc(q.x[ch])}</p>`:ch==null?'<p class="ax w"><b>Skipped.</b></p>':''}<p class="ax r"><b>Answer ${L[q.a]}:</b> ${esc(q.o[q.a])} ${esc(q.x[q.a])}</p></div>`}).join('')}</div>`:''}
   <div class="sp-act"><button class="btn" id="again">Try again</button><button class="btn ghost" id="list">All prompts</button></div>
