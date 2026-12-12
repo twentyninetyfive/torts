@@ -906,7 +906,7 @@ function matches(q,ids){const qt=words(q);if(!qt.length)return [];
 const mainRows=p=>p.rows.map((r,i)=>[r,i]).filter(([r])=>!r.bonus);
 const rowFound=r=>r.any.some(has);
 const rowCat=r=>GRP[r.any[0]];
-function status(id){if(!checked)return '';if(P.rows.some(r=>!r.bonus&&r.any.includes(id)))return 'hit';if(P.rows.some(r=>r.bonus&&r.any.includes(id)))return 'bonus';if(P.ok&&P.ok[id])return 'ok';return 'off'}
+function status(id){if(!checked)return '';if(P.rows.some(r=>!r.bonus&&r.any.includes(id)))return 'hit';if(P.rows.some(r=>r.bonus&&r.any.includes(id)))return 'bonus';if(P.bad&&P.bad[id])return 'off';return 'ok'}
 function hlKeys(){const s=new Set();mainRows(P).forEach(([r,i])=>{if(!rowFound(r)&&(hints[i]||0)>=2)r.sents.forEach(k=>s.add(k))});return s}
 
 function textHTML(p){
@@ -992,7 +992,7 @@ function grade(p){
   if(r.bonus)return {r,i,hit:!!hitIds.length,hitIds,lv:0,got:0};
   max+=3;const lv=hints[i]||0;const got=hitIds.length?Math.max(0,3-lv):0;score+=got;return {r,i,hit:!!hitIds.length,hitIds,lv,got}});
  const inRows=new Set(p.rows.flatMap(r=>r.any));
- const extras=picks.filter(id=>!inRows.has(id)).map(id=>({id,ok:!!(p.ok&&p.ok[id]),note:(p.ok&&p.ok[id])||(p.bad&&p.bad[id])||"Neither the facts nor the call raise it."}));
+ const extras=picks.filter(id=>!inRows.has(id)).map(id=>({id,ok:!(p.bad&&p.bad[id]),note:(p.bad&&p.bad[id])||(p.ok&&p.ok[id])||"Arguable, but it won't earn points here."}));
  const pen=extras.filter(x=>!x.ok).length;score-=pen;
  return {rows,extras,score,max,pen,pct:max?Math.max(0,Math.round(100*score/max)):0};
 }

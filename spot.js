@@ -77,12 +77,12 @@ window.SPOT = [
    tx:"Zone of danger counts too: Song was in the crushed car and physically hurt. Your Outline: Texas has no independent NIED claim (only CA, HI and a few others allow it); mental anguish is still recoverable through breach of another duty. The rubric's cases are California's."},
   {lab:'Defenses', any:['compfault','contrib','impaor','expaor','mitig','np_excuse','suddenem'], sents:[], rule:'2–5 extra points for addressing defenses the facts invite.', ana:'', bonus:true}
  ],
- ok:{compdam:"Fine to raise: her own injuries and distress are what she'd recover for.",
+ ok:{custom:"Arguable but unhelpful: there's no industry practice in the facts.",compdam:"Fine to raise: her own injuries and distress are what she'd recover for.",
      survival:"Fine: Pyong's own claim survives, but it belongs to her estate, not to Song.",
      js:"Fine to mention David and Harry's Hauling as co-defendants.",
      np_excuse:"Debatable, so fine to raise: a sudden blowout might be argued as an emergency, but a bald tire is the defendant's own making.",
      suddenem:"Debatable, so fine: the blowout was sudden, but it arguably wasn't an emergency not of David's own making."},
- bad:{}
+ bad:{resipsa:"The cause is known, so there's nothing for res ipsa to infer.",ri_neg:"The cause is known, so there's nothing for res ipsa to infer.",ri_ctrl:"The cause is known, so there's nothing for res ipsa to infer.",ri_contrib:"The cause is known, so there's nothing for res ipsa to infer.",ri_evid:"The cause is known, so there's nothing for res ipsa to infer.",child:"David is an adult.",disab:"No disability or special skill in these facts.",norescue:"Nobody failed to rescue anyone here.",undertake:"No one started and abandoned a rescue.",goodsam:"No one gave emergency care.",rescue:"No rescuer was hurt.",firefight:"No professional rescuer is involved.",ctrl3:"No duty to control or warn about a third party arises.",primaor:"Driving on a highway is not a sport with inherent risks.",altliab:"Only one possible tortfeasor caused the crash.",mktshare:"No fungible product or unidentifiable maker.",multsuff:"There is one cause, not two independent sufficient ones.",enable:"No intentional tort for anyone to have enabled."}
 },
 {
  id:'tram', title:'Lost on the tram', topic:'Negligence + intentional torts', rubric:'prof', total:77,
@@ -128,7 +128,7 @@ window.SPOT = [
      specrel:"Fine: the tram is a common carrier.", js:"Fine: several gang defendants for one set of injuries.",
      transint:"Debatable, so fine to raise.", fi:"Being surrounded by six men is close to confinement, but the facts don't develop it and the prof's rubric doesn't raise it. Harmless.", punitive:"Fine: an intentional gang beating invites punitive damages.",
      interv:"Fine: the gang is the intervening act."},
- bad:{selfdef:"Nothing suggests Pablo used force."}
+ bad:{tland:"Pablo was on public land; no trespass.",tchat:"Nothing of his was taken or damaged.",conv:"Nothing of his was taken.",consent:"Nobody consented to a beating.",defoth:"No one defended anyone.",defprop:"No property was being defended.",shopkeep:"No shop and no detention for theft.",necess:"No necessity in these facts.",resipsa:"We know who did what; nothing to infer.",ri_neg:"We know who did what; nothing to infer.",ri_ctrl:"We know who did what; nothing to infer.",ri_contrib:"We know who did what; nothing to infer.",ri_evid:"We know who did what; nothing to infer.",negper:"There's no statute or regulation in these facts.",np_specific:"There's no statute or regulation in these facts.",np_class:"There's no statute or regulation in these facts.",np_harm:"There's no statute or regulation in these facts.",np_excuse:"There's no statute or regulation in these facts.",np_effect:"There's no statute or regulation in these facts.",child:"Pablo and the gang are adults.",mktshare:"No fungible product.",expaor:"Nobody signed a waiver.",wrongdeath:"Pablo survived.",survival:"Pablo survived.",firefight:"No professional rescuer is involved.",rescue:"No rescuer was hurt.",attract:"No child trespasser.",trespasser:"Pablo wasn't trespassing anywhere.",selfdef:"Nothing suggests Pablo used force."}
 },
 {
  id:'crane', title:'The falling log', topic:'Res ipsa loquitur', rubric:'claude', total:0,
@@ -178,7 +178,7 @@ window.SPOT = [
  ok:{ri_evid:"Your Outline lists a fourth element (P lacks the evidence that is peculiar to D). Fair to raise: here neither side has it, since the operator was knocked out.",
      js:"Fine: the depot's settlement explains why only the carrier remains.", impaor:"Debatable, so fine: he ignored a warning, though the call is only about the instruction.",
      respondeat:"Fine: the carrier answers for its crane operator.", negl:"Fine as framing: res ipsa is a way to prove breach."},
- bad:{negper:"No statute in these facts.", hand:"The call is about the res ipsa instruction, not a free-standing breach analysis."}
+ bad:{np_specific:"There's no statute or regulation in these facts.",np_class:"There's no statute or regulation in these facts.",np_harm:"There's no statute or regulation in these facts.",np_excuse:"There's no statute or regulation in these facts.",np_effect:"There's no statute or regulation in these facts.",child:"Everyone involved is an adult.",disab:"No disability or special skill in issue.",expaor:"Nobody signed a waiver.",concert:"No one acted in concert.",enable:"No intentional tort.",negper:"No statute in these facts.", hand:"The call is about the res ipsa instruction, not a free-standing breach analysis."}
 },
 {
  id:'rescue', title:'The abandoned rescue and the overweight truck', topic:'Duty to act + negligence per se', rubric:'claude', total:0,
@@ -226,7 +226,7 @@ window.SPOT = [
      duty:"Fine as framing.", negl:"Fine as framing.", prox:"Beyond the call, but harmless.",
      butfor:"Relevant to P's overall case, and per se leaves causation still to be proved, but neither call asks about it (call 1 is breach, call 2 is the per se ruling). Harmless, no points.",
      hand:"Fine: D's ordinary breach is the backdrop to the per se motion.", soc:"Fine as framing.", compfault:"P crawling into traffic could matter later, but the calls don't ask about defenses. Harmless."},
- bad:{rescue:"The rescue doctrine lets an injured rescuer sue the person who caused the peril; M wasn't injured.", multsuff:"Nothing here involves two independent causes each sufficient on its own.", custom:"No custom in these facts."}
+ bad:{resipsa:"We know how the accident happened.",ri_neg:"We know how the accident happened.",ri_ctrl:"We know how the accident happened.",ri_contrib:"We know how the accident happened.",ri_evid:"We know how the accident happened.",child:"Everyone involved is an adult.",firefight:"M is a volunteer, not a professional rescuer.",ctrl3:"No duty to control or warn about a third party arises.",primaor:"Driving is not a sport with inherent risks.",altliab:"The calls don't turn on an unknown culprit.",mktshare:"No fungible product.",expaor:"Nobody signed a waiver.",rescue:"The rescue doctrine lets an injured rescuer sue the person who caused the peril; M wasn't injured.", multsuff:"Nothing here involves two independent causes each sufficient on its own.", custom:"No custom in these facts."}
 },
 {
  id:'zoo', title:'The hawk cage', topic:'Premises liability', rubric:'claude', total:0,
@@ -268,13 +268,13 @@ window.SPOT = [
   {lab:'Open and obvious danger', any:['openobv'], sents:['g','i','z'], rule:'No duty to warn invitees of open and obvious dangers.', ana:'The birds’ beaks and talons are arguably obvious; a large stationary bench certainly is.'},
   {lab:'Trespasser', any:['trespasser'], sents:['h','l','r','t','u','x'], rule:'Enters without permission. Duty: refrain from wilful or wanton injury (more only if the occupant knows of the trespasser or of frequent trespass).', ana:'Jumping the fence and entering an “Employees Only” cage made P a trespasser. The zoo did nothing to injure him wilfully; no knowledge of trespassers.'},
   {lab:'Status changes', any:['statushift'], sents:['r','t','w','y'], rule:'An entrant’s status can change as he moves beyond, or back within, the scope of the invitation.', ana:'Invitee, then trespasser in the cage, then probably an invitee again on the path.'},
-  {lab:'Attractive nuisance', any:['attract'], sents:['p','s','r'], rule:'Imposes a duty toward child trespassers who can’t appreciate the danger.', ana:'P is 21, read the signs and entered to show off. Doesn’t apply, so the unlocked padlock doesn’t matter.'},
+  {lab:'Bonus: rule out attractive nuisance', any:['attract'], sents:['p','s','r'], rule:'Imposes a duty toward child trespassers who can’t appreciate the danger.', ana:'P is 21, read the signs and entered to show off, so it doesn’t apply. Worth one sentence only because the open padlock tempts the argument: the model answer raises it to dismiss it.', bonus:true},
   {lab:'Foreseeability of the bench injury', any:['duty','prox','hand'], sents:['z','aa'], rule:'Reasonable care extends to reasonably foreseeable plaintiffs and harms.', ana:'An adult running headlong into a large, visible bench isn’t reasonably foreseeable. No breach.'}
  ],
- ok:{licensee:"Fine to consider and reject: he paid, so he's an invitee, not a licensee.",
+ ok:{specrel:"Arguable: a business open to the public has a special relationship with its visitors, but here that duty shows up as the invitee duty, so it adds nothing.",interv:"Arguable, but there's no third party's act here: P's own trespass and panic aren't intervening causes, and the call asks about breach, not causation.",prox:"Fine: foreseeability is how the bench injury is analysed.",licensee:"Fine to consider and reject: he paid, so he's an invitee, not a licensee.",
      gross:"Fair: wilful or wanton conduct is the standard owed to a trespasser.", custom:"Fair: the zoo's own locking rule is personal custom, which your Outline says is evidence only. It doesn't raise the trespasser duty.",
      respondeat:"Fine: the employee's open padlock is the zoo's conduct either way.", negl:"Fine as framing.", soc:"Fine as framing."},
- bad:{wild:"The facts say to assume no strict liability.", abnorm:"The facts say to assume no strict liability.",
+ bad:{resipsa:"We know exactly how both injuries happened.",ri_neg:"We know exactly how both injuries happened.",ri_ctrl:"We know exactly how both injuries happened.",ri_contrib:"We know exactly how both injuries happened.",ri_evid:"We know exactly how both injuries happened.",negper:"There's no statute or regulation in these facts.",np_specific:"There's no statute or regulation in these facts.",np_class:"There's no statute or regulation in these facts.",np_harm:"There's no statute or regulation in these facts.",np_excuse:"There's no statute or regulation in these facts.",np_effect:"There's no statute or regulation in these facts.",child:"P is 21.",firefight:"No professional rescuer is involved.",rescue:"No rescuer was hurt.",undertake:"No one started a rescue.",goodsam:"No one gave emergency care.",domestic:"Hawks are wild, and the facts say to assume no strict liability anyway.",crime3:"No third-party crime.",expaor:"The call says to disregard defenses.",mitig:"The call says to disregard defenses.",altliab:"We know what caused each injury.",multsuff:"No two independent sufficient causes.",concert:"No one acted in concert.",js:"Only one defendant.",wild:"The facts say to assume no strict liability.", abnorm:"The facts say to assume no strict liability.",
       compfault:"The call says to disregard defenses.", contrib:"The call says to disregard defenses.",
       impaor:"The call says to disregard defenses.", primaor:"The call says to disregard defenses."}
 }
