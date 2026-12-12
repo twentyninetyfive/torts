@@ -687,6 +687,7 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .hbtn{font:inherit;font-weight:700;font-size:13.5px;background:#140709;color:#fff;border:0;padding:6px 10px;cursor:pointer;white-space:nowrap}
 .hbtn:hover{background:#b3122e}
 .link2{font:inherit;font-weight:700;background:none;border:0;color:#b3122e;text-decoration:underline;cursor:pointer;padding:0}
+.okn{font-size:14px;margin:6px 0 0!important;color:#5a2a33}
 .bon,.offn{font-size:14px;margin:6px 0 0!important;color:#3e1b22}
 .sp-tools{background:#140709;color:#fff;border:3px solid #f2c14e;box-shadow:6px 6px 0 #5e0b1c;padding:12px}
 .tth{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
@@ -864,7 +865,7 @@ function resetP(id){delete ST.done[id];delete ST.work[id];persist()}
 function cupFor(pct){return pct>=100?`<span class="sp-cup gold">${CUP}Gold</span>`:pct>=80?`<span class="sp-cup silver">${CUP}Silver</span>`:''}
 function renderList(){
  $('#app').innerHTML=`<div class="sp-warn" role="note"><b>WARNING!</b> Do not rely on this page as your only Essay Question study resource. Quimbee has some excellent essay questions with model answers and AI grading <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">here</a>.</div><h2 style="margin-top:6px">Issue spotting</h2>
- <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. Reach into the <b>toolbox</b>, pick a category, and type the issues you see. When you think you have them all, <b>check your list</b>: Anita tells you how many you're missing and gives hints, a step at a time, until you've found them all. Issues you find without hints score highest. Silver trophy at 80%, gold at 100%.</p>
+ <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. Reach into the <b>toolbox</b>, pick a category, and type the issues you see. When you think you have them all, <b>check your list</b>: Anita tells you how many you're missing and gives hints, a step at a time, until you've found them all. Issues you find without hints score highest. Issues you shouldn't bring up cost a point; ones that are arguable but don't help are free. Silver trophy at 80%, gold at 100%.</p>
  <div class="sp-list">${SPOT.map(p=>{const b=ST.best[p.id];const w=ST.work[p.id];const inprog=w&&w.picks&&w.picks.length&&!ST.done[p.id];
   const any=inprog||ST.done[p.id]||(w&&w.picks&&w.picks.length);
   return `<div class="sp-cw"><button class="sp-card" data-q="${p.id}"><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
@@ -940,7 +941,7 @@ function drawTray(){
  const found=mainRows(P).filter(([r])=>rowFound(r)).length,tot=mainRows(P).length;
  $('#tray').innerHTML=`<div class="th"><h3>Your issues${picks.length?` <span>${picks.length}</span>`:''}</h3>${checked?`<span class="prog">${found} of ${tot} found</span>`:''}
    <div class="tsub"><button class="btn ghost" id="check" ${picks.length?'':'disabled'}>${checked?'Checking as you go':'Check my list'}</button><button class="btn" id="fin" ${picks.length?'':'disabled'}>${(window.APPLY||{})[P.id]?'Next: part 2 →':'Show the answer'}</button></div></div>
-  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(gname(G.g))}</span><div class="tchips">${G.items.map(id=>{const st=status(id);return `<div class="tc ${st}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span>${st?`<span class="sg" aria-hidden="true">${{hit:'✓',bonus:'★',ok:'~',off:'✕'}[st]}</span>`:''}<span class="nm" title="${esc(LAB[id])}${st?' · '+{hit:'On the rubric',bonus:'Bonus',ok:'Fine to raise',off:'Not raised here'}[st]:''}">${esc(LAB[id])}</span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></div>`}).join('')}</div></div>`).join('')}</div>${checked?'<p class="tlegend">✓ on the rubric · ★ bonus · ~ fine to raise · ✕ not raised by these facts</p>':''}`
+  ${picks.length?`<div class="tsets">${groups.map(G=>`<div class="tset"><span class="tsh">${GICON[G.g]||''} ${esc(gname(G.g))}</span><div class="tchips">${G.items.map(id=>{const st=status(id);return `<div class="tc ${st}"><span class="em" aria-hidden="true">${ICON[id]||'•'}</span>${st?`<span class="sg" aria-hidden="true">${{hit:'✓',bonus:'★',ok:'~',off:'✕'}[st]}</span>`:''}<span class="nm" title="${esc(LAB[id])}${st?' · '+{hit:'On the rubric',bonus:'Bonus',ok:'Could bring up, no points',off:"Shouldn't bring up, −1"}[st]:''}">${esc(LAB[id])}</span><button class="x" data-rm="${id}" aria-label="Remove ${esc(LAB[id])}">✕</button></div>`}).join('')}</div></div>`).join('')}</div>${checked?'<p class="tlegend">✓ on the rubric · ★ bonus · ~ could bring up, no points · ✕ shouldn\'t bring up, −1</p>':''}`
   :'<p class="tempty">Nothing yet. Pick a category in the toolbox and type the first issue you spot.</p>'}`;
  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>remove(b.dataset.rm));
  $('#check').onclick=()=>{doCheck();$('#coach').scrollIntoView({behavior:'smooth',block:'nearest'})};$('#check').disabled=!picks.length||checked;
@@ -950,7 +951,7 @@ function drawTray(){
 function drawCoach(){
  const el=$('#coach');if(!checked){el.innerHTML='';return}
  const rows=mainRows(P);const miss=rows.filter(([r])=>!rowFound(r));const found=rows.length-miss.length;
- const extras=picks.filter(id=>status(id)==='off');const bonusRows=P.rows.map((r,i)=>[r,i]).filter(([r])=>r.bonus);
+ const extras=picks.filter(id=>status(id)==='off');const okx=picks.filter(id=>status(id)==='ok');const bonusRows=P.rows.map((r,i)=>[r,i]).filter(([r])=>r.bonus);
  const line=!miss.length?'You found them all!':miss.length===1?'One more to find.':`${miss.length} still to find.`;
  const hintCard=([r,i],n)=>{const lv=hints[i]||0;const c=rowCat(r);
   return `<li class="hc"><div class="hcx"><b>Missing issue ${n+1}</b>${lv>=1?`<span class="h1">It's in ${GICON[c]||''} <b>${esc(gname(c))}</b>.</span>`:''}${lv>=2?`<span class="h2">${r.sents.length?'Reread the highlighted sentences in the prompt.':'Think about what the rubric would expect here.'}</span>`:''}${lv>=3?`<span class="h3">It's <b>${esc(LAB[r.any[0]])}</b>. <button class="link2" data-addh="${r.any[0]}">Add it</button></span>`:''}</div>
@@ -959,7 +960,8 @@ function drawCoach(){
   `<p>You've found ${found} of ${rows.length} issues on the ${P.rubric==='prof'?"professor's ":''}rubric.${miss.length?' Keep going: use the toolbox, or take a hint. Hints cost a little score but teach you where to look.':' Move on to part 2 to apply the rules.'}</p>
   ${miss.length?`<ol class="hlist">${miss.map(hintCard).join('')}</ol>`:''}
   ${bonusRows.length&&!bonusRows.some(([r])=>rowFound(r))?`<p class="bon">Bonus (optional): ${bonusRows.map(([r])=>esc(r.ana||r.rule)).join(' ')} Look for a defense the facts invite.</p>`:''}
-  ${extras.length?`<p class="offn"><b>Not raised by these facts:</b> ${extras.map(id=>`${esc(LAB[id])}${P.bad&&P.bad[id]?` (${esc(P.bad[id])})`:''}`).join('; ')}. No penalty, but on the exam it costs you time.</p>`:''}`);
+  ${extras.length?`<p class="offn"><b>✕ Shouldn't bring up (−1 each):</b> ${extras.map(id=>`${esc(LAB[id])}${P.bad&&P.bad[id]?` (${esc(P.bad[id])})`:''}`).join('; ')}. Remove them before you move on.</p>`:''}
+  ${okx.length?`<p class="okn"><b>~ Could bring up, but won't earn points:</b> ${okx.map(id=>esc(LAB[id])).join('; ')}.</p>`:''}`);
  el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;hints[i]=(hints[i]||0)+1;saveWork();drawAll();if(hints[i]===2){const h=$('#txt .hl');if(h)h.scrollIntoView({behavior:'smooth',block:'center'})}});
  el.querySelectorAll('[data-addh]').forEach(b=>b.onclick=()=>add(b.dataset.addh));
 }
@@ -990,8 +992,9 @@ function grade(p){
   if(r.bonus)return {r,i,hit:!!hitIds.length,hitIds,lv:0,got:0};
   max+=3;const lv=hints[i]||0;const got=hitIds.length?Math.max(0,3-lv):0;score+=got;return {r,i,hit:!!hitIds.length,hitIds,lv,got}});
  const inRows=new Set(p.rows.flatMap(r=>r.any));
- const extras=picks.filter(id=>!inRows.has(id)).map(id=>({id,ok:!!(p.ok&&p.ok[id]),note:(p.ok&&p.ok[id])||(p.bad&&p.bad[id])||"These facts don't raise it."}));
- return {rows,extras,score,max,pct:max?Math.round(100*score/max):0};
+ const extras=picks.filter(id=>!inRows.has(id)).map(id=>({id,ok:!!(p.ok&&p.ok[id]),note:(p.ok&&p.ok[id])||(p.bad&&p.bad[id])||"Neither the facts nor the call raise it."}));
+ const pen=extras.filter(x=>!x.ok).length;score-=pen;
+ return {rows,extras,score,max,pen,pct:max?Math.max(0,Math.round(100*score/max)):0};
 }
 function finish(){
  const g=grade(P);ST.done[P.id]={picks:picks.slice(),hints:{...hints},pct:g.pct,at:Date.now(),app:{}};
@@ -1027,7 +1030,7 @@ function renderResult(){
  const S={};sentsOf(p).forEach(([k,t,why])=>S[k]={t,why});
  const main=g.rows.filter(x=>!x.r.bonus);const found=main.filter(x=>x.hit).length,clean=main.filter(x=>x.hit&&!x.lv).length;
  const line=g.pct>=100?'A flawless issue list, counsel!':g.pct>=80?'Well spotted, counsel.':g.pct>=60?'A respectable list.':'The facts had more to say.';
- const body=`<p>Part 1: you found ${found} of ${main.length} issues, ${clean} without hints.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}${Q.length?` Part 2: ${aRight} of ${Q.length} applications right.`:''}</p><p class="small">${p.rubric==='prof'?"Graded against your professor's rubric.":"No professor's rubric for this one, so Claude built it from the model answer."} Each issue is worth 3 points, minus 1 per hint.</p>`;
+ const body=`<p>Part 1: you found ${found} of ${main.length} issues, ${clean} without hints.${g.pct>=100?' Gold trophy.':g.pct>=80?' Silver trophy.':''}${Q.length?` Part 2: ${aRight} of ${Q.length} applications right.`:''}</p><p class="small">${p.rubric==='prof'?"Graded against your professor's rubric.":"No professor's rubric for this one, so Claude built it from the model answer."} Each issue is worth 3 points, minus 1 per hint. Each issue you shouldn't have brought up costs 1.${g.pen?` You lost ${g.pen} that way.`:''}</p>`;
  const ST2=x=>x.r.bonus?(x.hit?['hit','Bonus']:['part','Optional']):!x.hit?['miss','Missed']:x.lv>=3?['part','Revealed']:x.lv?['part',`${x.lv} hint${x.lv>1?'s':''}`]:['hit','Spotted'];
  const card=(x,n)=>{const r=x.r;const [cls,st]=ST2(x);
   return `<div class="ri ${cls}" data-i="${n}" tabindex="0" role="button" aria-expanded="false"><div class="rih"><span class="st">${st}</span><b>${esc(r.lab)}</b>${r.bonus?'':`<span class="pt">${x.got}/3</span>`}</div>
@@ -1045,7 +1048,7 @@ function renderResult(){
   <div class="xg">
    <div class="sp-text xt" id="xt">${plainText(p)}</div>
    <div class="xr"><div class="why2" id="why2"><b>Why it's here</b><span>Tap a sentence in the prompt.</span></div><div class="rlist" id="rlist">${cards}</div>
-   ${g.extras.length?`<div class="xx"><b>Other issues you raised</b>${g.extras.map(x=>`<p class="${x.ok?'ok':'no'}">${ICON[x.id]||''} <b>${esc(LAB[x.id])}</b> ${x.ok?'(fine to raise)':'(not raised here)'}: ${esc(x.note)}</p>`).join('')}</div>`:''}</div>
+   ${g.extras.length?`<div class="xx"><b>Other issues you raised</b>${g.extras.map(x=>`<p class="${x.ok?'ok':'no'}">${ICON[x.id]||''} <b>${esc(LAB[x.id])}</b> ${x.ok?'(could bring up, no points)':"(shouldn't bring up, −1)"}: ${esc(x.note)}</p>`).join('')}</div>`:''}</div>
   </div>
   ${Q.length?`<h3 class="sp-h">Part 2 review</h3><div class="arev">${Q.map((q,i)=>{const ch=app[i];return `<div class="aq ${ch===q.a?'ok':'no'}"><p class="aqq"><b>${i+1}.</b> ${esc(q.q)}</p>${ch!=null&&ch!==q.a?`<p class="ax w"><b>You said ${L[ch]}:</b> ${esc(q.o[ch])} ${esc(q.x[ch])}</p>`:ch==null?'<p class="ax w"><b>Skipped.</b></p>':''}<p class="ax r"><b>Answer ${L[q.a]}:</b> ${esc(q.o[q.a])} ${esc(q.x[q.a])}</p></div>`}).join('')}</div>`:''}
   <div class="sp-act"><button class="btn" id="again">Try again</button><button class="btn ghost" id="list">All prompts</button></div>

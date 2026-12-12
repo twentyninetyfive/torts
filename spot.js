@@ -126,10 +126,9 @@ window.SPOT = [
  ok:{concert:"Not on the prof's rubric, but your Outline's concert-of-action rule fits a gang acting together well.",
      altliab:"Fine: it's the theory for the arm and ribs.", crime3:"Fine: crime by third parties is how the City's proximate cause problem arises.",
      specrel:"Fine: the tram is a common carrier.", js:"Fine: several gang defendants for one set of injuries.",
-     transint:"Debatable, so fine to raise.", punitive:"Fine: an intentional gang beating invites punitive damages.",
+     transint:"Debatable, so fine to raise.", fi:"Being surrounded by six men is close to confinement, but the facts don't develop it and the prof's rubric doesn't raise it. Harmless.", punitive:"Fine: an intentional gang beating invites punitive damages.",
      interv:"Fine: the gang is the intervening act."},
- bad:{fi:"Being surrounded is close, but the facts don't develop confinement; the prof's rubric doesn't raise it.",
-      selfdef:"Nothing suggests Pablo used force."}
+ bad:{selfdef:"Nothing suggests Pablo used force."}
 },
 {
  id:'crane', title:'The falling log', topic:'Res ipsa loquitur', rubric:'claude', total:0,
@@ -224,8 +223,10 @@ window.SPOT = [
  ok:{goodsam:"Fair to raise: your Outline's Texas Good Samaritan rule (liable only for wilful or wanton conduct in unpaid emergency care) could change M's exposure.",
      specrel:"Fine: part of explaining why no exception applies.", interv:"Beyond the call (it asks about breach), but harmless: the cabbie isn't superseding.",
      np_effect:"Fine: the effect of a per se ruling is the point of the motion.", np_excuse:"Fine to check and dismiss: nothing excuses the overload.",
-     duty:"Fine as framing.", negl:"Fine as framing.", prox:"Beyond the call, but harmless."},
- bad:{rescue:"The rescue doctrine lets an injured rescuer sue the person who caused the peril; M wasn't injured.", butfor:"Neither call asks about causation."}
+     duty:"Fine as framing.", negl:"Fine as framing.", prox:"Beyond the call, but harmless.",
+     butfor:"Relevant to P's overall case, and per se leaves causation still to be proved, but neither call asks about it (call 1 is breach, call 2 is the per se ruling). Harmless, no points.",
+     hand:"Fine: D's ordinary breach is the backdrop to the per se motion.", soc:"Fine as framing.", compfault:"P crawling into traffic could matter later, but the calls don't ask about defenses. Harmless."},
+ bad:{rescue:"The rescue doctrine lets an injured rescuer sue the person who caused the peril; M wasn't injured.", multsuff:"Nothing here involves two independent causes each sufficient on its own.", custom:"No custom in these facts."}
 },
 {
  id:'zoo', title:'The hawk cage', topic:'Premises liability', rubric:'claude', total:0,
@@ -271,7 +272,7 @@ window.SPOT = [
   {lab:'Foreseeability of the bench injury', any:['duty','prox','hand'], sents:['z','aa'], rule:'Reasonable care extends to reasonably foreseeable plaintiffs and harms.', ana:'An adult running headlong into a large, visible bench isn’t reasonably foreseeable. No breach.'}
  ],
  ok:{licensee:"Fine to consider and reject: he paid, so he's an invitee, not a licensee.",
-     custom:"Fair: the zoo's own locking rule is personal custom, which your Outline says is evidence only. It doesn't raise the trespasser duty.",
+     gross:"Fair: wilful or wanton conduct is the standard owed to a trespasser.", custom:"Fair: the zoo's own locking rule is personal custom, which your Outline says is evidence only. It doesn't raise the trespasser duty.",
      respondeat:"Fine: the employee's open padlock is the zoo's conduct either way.", negl:"Fine as framing.", soc:"Fine as framing."},
  bad:{wild:"The facts say to assume no strict liability.", abnorm:"The facts say to assume no strict liability.",
       compfault:"The call says to disregard defenses.", contrib:"The call says to disregard defenses.",
