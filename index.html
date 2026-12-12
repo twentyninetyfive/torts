@@ -494,6 +494,7 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
   <button class="mute" id="mute" aria-pressed="false" aria-label="Sound on">♪ Sound on</button>
   <nav id="nav">
    <a href="#practice">Practice questions</a>
+   <a href="spot.html">Issue spotting</a>
    <a href="#outline">Outline</a>
    <a href="#profile" class="pnav" id="pnav"><span class="pav" id="pnavav" hidden></span><span id="pnavtx">Your profile</span></a>
   </nav>
@@ -1068,7 +1069,7 @@ Wide jury latitude, <b>not</b> unlimited; sympathy/prejudice can't drive it; can
 </li><li>
 <i>Survival claim</i>: <b>not</b> a new cause of action; the decedent's own claim passes on at death (wages lost before death, medical, pain and suffering); <b>no</b> consortium
 </li><li>
-<i>Wrongful death</i>: a <b>new</b> cause of action for the survivors' own loss (pecuniary: support and services they'd have received); <b>includes</b> consortium; some states hybrid, allowing both (TN)
+<i>Wrongful death</i>: a <b>new</b> cause of action for the survivors' own loss (pecuniary: support and services they'd have received); <b>includes</b> consortium; some states hybrid, allowing both (TN). Only the survivors the statute names (or the estate) can bring it, so a friend can't (Song, the bald-tire essay)
 </li><li>
 <i>Property</i>: market value before minus after; most jxs no emotional value (the dog); heirloom exception for sentimental items
 </li></ul>
@@ -1416,7 +1417,7 @@ function drawTro(){
 }
 
 /* save travels as a link: compressed, base64url, in the hash */
-const SAVE_KEYS=['torts-missed','torts-flags','torts-trophies','torts-cats','torts-showcat','torts-session','torts-stats','torts-avatar','torts-name'];
+const SAVE_KEYS=['torts-spot','torts-missed','torts-flags','torts-trophies','torts-cats','torts-showcat','torts-session','torts-stats','torts-avatar','torts-name'];
 const b64u=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function pack(o){const bytes=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream==='function'){const cs=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}return 'j'+b64u(bytes)}
