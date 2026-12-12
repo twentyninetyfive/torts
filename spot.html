@@ -484,7 +484,8 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
 
 
 /* ---- issue spotting ---- */
-.sp-intro{color:#fff;max-width:70ch;font-size:17px;margin:0 0 18px}
+.sp-intro{color:#fff;max-width:75ch;font-size:17px;margin:0 0 18px}
+.sp-intro p{margin:0 0 8px}.sp-intro ol{margin:0 0 8px;padding-left:22px;display:grid;gap:6px}.sp-intro li::marker{color:#f2c14e;font-weight:700}
 .sp-intro b{color:#f2c14e}
 .sp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:0 0 40px}
 .sp-card{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;background:#fff;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;padding:16px 16px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s;min-height:150px}
@@ -873,9 +874,14 @@ function render(){document.body.classList.toggle('sp-has-bar',view==='work');doc
 function resetP(id){delete ST.done[id];delete ST.work[id];persist()}
 function cupFor(pct){return pct>=100?`<span class="sp-cup gold">${CUP}Gold</span>`:pct>=80?`<span class="sp-cup silver">${CUP}Silver</span>`:''}
 function renderList(){
- $('#app').innerHTML=`<div class="sp-warn" role="note"><b>WARNING!</b> Do not rely on this page as your only Essay Question study resource. Quimbee has some excellent essay questions with model answers and AI grading <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">here</a>.</div><h2 style="margin-top:6px">Issue spotting</h2>
+ $('#app').innerHTML=`<h2 style="margin-top:6px">Issue spotting</h2>
  <p class="sp-note">Questions 1 and 2 are based off real Monterey College of Law questions with real rubrics. The others are based off Claude's machine learning. It is HIGHLY recommended that you do Quimbee prompts before Thursday's test as they are real essays and not just issue spotting! See <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">https://www.quimbee.com/essay-practice-exams/torts</a> and log in with your Barbri account.</p>
- <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. Reach into the <b>toolbox</b>, pick a category, and type the issues you see. When you think you have them all, <b>check your list</b>: Anita tells you how many you're missing and gives hints, a step at a time, until you've found them all. Issues you find without hints score highest. Issues you shouldn't bring up cost a point; ones that are arguable but don't help are free. Silver trophy at 80%, gold at 100%.</p>
+ <div class="sp-intro"><p>Train for the essay the way it's graded:</p><ol>
+  <li><b>Spot every issue the facts raise.</b> Every sentence is there for a reason. Reach into the toolbox, pick a category and type the issue.</li>
+  <li><b>Answer the call of the question.</b> Some issues are in the facts but ruled out by the question. Don't raise them: each costs a point here, and wasted time on the exam.</li>
+  <li><b>Check your list.</b> Anita tells you how many you're missing and gives hints, one step at a time. Issues you find without hints score highest; arguable ones that don't help are free.</li>
+  <li><b>Apply the rules.</b> Part 2 asks how the issues come out: yes because, or no because.</li>
+ </ol><p>Silver trophy at 80%, gold at 100%.</p></div>
  <div class="sp-list">${SPOT.map(p=>{const b=ST.best[p.id];const w=ST.work[p.id];const inprog=w&&w.picks&&w.picks.length&&!ST.done[p.id];
   const any=inprog||ST.done[p.id]||(w&&w.picks&&w.picks.length);
   return `<div class="sp-cw"><button class="sp-card" data-q="${p.id}"><span class="qn">Question ${SPOT.indexOf(p)+1}</span><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
