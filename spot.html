@@ -779,6 +779,11 @@ body.sp-wide main.wrap{max-width:none;padding:0 clamp(16px,2vw,32px)}
 .sp-warn{background:#f2c14e;color:#140709;border:3px solid #140709;box-shadow:6px 6px 0 #b3122e;padding:12px 16px;margin:4px 0 20px;font-size:16.5px;line-height:1.45;max-width:80ch}
 .sp-warn b{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:.03em;margin-right:6px}
 .sp-warn a{color:#140709;font-weight:700}
+.sp-cw{display:flex;flex-direction:column}
+.sp-cw .sp-card{flex:1}
+.sp-reset{align-self:flex-end;font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:#f2c14e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px 0}
+.sp-reset.sure{color:#ff8095}
+.sp-reset.top{margin-left:auto;padding:6px 0;align-self:center}
 @media(max-width:860px){.xg{grid-template-columns:minmax(0,1fr)}.xr{position:static;max-height:none}.sp-score .b2{margin-left:0}}
 
 @media(max-width:860px){.sp-right2{position:static;max-height:none;overflow:visible}.sp-tray .tsub{width:100%}.cats2{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
@@ -848,14 +853,17 @@ function route(){
 addEventListener('hashchange',route);
 function render(){document.body.classList.toggle('sp-has-bar',view==='work');document.body.classList.toggle('sp-wide',view!=='list');if(view==='list')renderList();else if(view==='work')renderWork();else if(view==='apply')renderApply();else renderResult()}
 
+function resetP(id){delete ST.done[id];delete ST.work[id];persist()}
 function cupFor(pct){return pct>=100?`<span class="sp-cup gold">${CUP}Gold</span>`:pct>=80?`<span class="sp-cup silver">${CUP}Silver</span>`:''}
 function renderList(){
  $('#app').innerHTML=`<div class="sp-warn" role="note"><b>WARNING!</b> Do not rely on this page as your only Essay Question study resource. Quimbee has some excellent essay questions with model answers and AI grading <a href="https://www.quimbee.com/essay-practice-exams/torts" target="_blank" rel="noopener">here</a>.</div><h2 style="margin-top:6px">Issue spotting</h2>
  <p class="sp-intro">Read the prompt like an exam essay: every sentence is there for a reason. Reach into the <b>toolbox</b>, pick a category, and type the issues you see. When you think you have them all, <b>check your list</b>: Anita tells you how many you're missing and gives hints, a step at a time, until you've found them all. Issues you find without hints score highest. Silver trophy at 80%, gold at 100%.</p>
  <div class="sp-list">${SPOT.map(p=>{const b=ST.best[p.id];const w=ST.work[p.id];const inprog=w&&w.picks&&w.picks.length&&!ST.done[p.id];
-  return `<button class="sp-card" data-q="${p.id}"><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
-   <span class="meta"><span class="sp-tag ${p.rubric==='prof'?'prof':'mine'}">${p.rubric==='prof'?"Prof's rubric":"Claude's rubric"}</span>${b!=null?`<span class="sp-best">Best ${b}%</span>${cupFor(b)}`:''}${inprog?'<span class="sp-cont">In progress</span>':''}</span></button>`}).join('')}</div>`;
+  const any=inprog||ST.done[p.id]||(w&&w.picks&&w.picks.length);
+  return `<div class="sp-cw"><button class="sp-card" data-q="${p.id}"><h3>${esc(p.title)}</h3><span class="tp">${esc(p.topic)}</span>
+   <span class="meta"><span class="sp-tag ${p.rubric==='prof'?'prof':'mine'}">${p.rubric==='prof'?"Prof's rubric":"Claude's rubric"}</span>${b!=null?`<span class="sp-best">Best ${b}%</span>${cupFor(b)}`:''}${inprog?'<span class="sp-cont">In progress</span>':ST.done[p.id]?'<span class="sp-cont">Done</span>':''}</span></button>${any?`<button class="sp-reset" data-reset="${p.id}">↺ Reset</button>`:''}</div>`}).join('')}</div>`;
  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{location.hash='#q='+b.dataset.q});
+ document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){resetP(b.dataset.reset);renderList()}else{b.dataset.sure=1;b.textContent='Tap again to reset';b.classList.add('sure');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='↺ Reset';b.classList.remove('sure')}},3000)}});
 }
 
 const GICON={'Intentional torts':'⚔️','Defenses to intentional torts':'🛡️','Negligence: duty and standard of care':'⚖️','Breach':'🔨','Special duties':'🛟','Premises liability':'🏠','Professionals':'🩺','Causation':'🔗','Defenses to negligence':'🧱','Damages':'💰','Multiple defendants':'👥','Strict liability':'⚡'};
@@ -900,7 +908,7 @@ function textHTML(p){
 
 function renderWork(){
  const p=P;
- $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}</h2></div>
+ $('#app').innerHTML=`<div class="sp-top"><button class="sp-back" id="back">← All prompts</button><h2>${esc(p.title)}</h2><button class="sp-reset top" id="wreset">↺ Start over</button></div>
  <section class="sp-tray" id="tray" aria-label="Your issues"></section>
  <div class="sp-ws">
   <div><div class="sp-text" id="txt"></div></div>
@@ -908,6 +916,7 @@ function renderWork(){
  </div>
  <div class="sp-bar" id="bar"><button id="btools">🧰 Toolbox</button><button id="bcheck">Check my list</button></div>`;
  $('#back').onclick=()=>{location.hash=''};
+ $('#wreset').onclick=()=>{const b=$('#wreset');if(b.dataset.sure){resetP(p.id);load(p);drawAll()}else{b.dataset.sure=1;b.textContent='Tap again to start over';b.classList.add('sure');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='↺ Start over';b.classList.remove('sure')}},3000)}};
  $('#btools').onclick=()=>$('#tools').scrollIntoView({behavior:'smooth',block:'start'});
  $('#bcheck').onclick=()=>{doCheck();$('#coach').scrollIntoView({behavior:'smooth',block:'start'})};
  drawAll();
