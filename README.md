@@ -10,6 +10,7 @@ It's a static site with no build step, served by a Cloudflare Worker (`wrangler.
 
 - `index.html` – the page (layout, styles, quiz logic)
 - `questions.js` – the question bank (`Q`), shared sets of facts (`SCEN`), sources per topic: slides and Underwood pages (`SRC`), and the Topics picker's categories, which follow the Outline's headings (`CATS`)
+- `questions2.js` – Set 2: 153 more questions in the same format, tagged `s:2`. The Question set picker (Set 1 / Set 2 / Both) filters rounds; Missed and Flagged span both sets, and each set has its own trophies
 - `img/` – portraits of Justice Benjamin Cardozer and Anita Abogada, Esq. (`cardozer-happy|stern-open|closed.webp`, `anita-happy|stern-open|closed.webp`)
 
 ## Anita chibi

@@ -329,6 +329,10 @@ nav a[aria-current]{background:#fff;color:#b3122e;box-shadow:0 -4px 0 #140709 in
 .tro summary:hover{background:#3e0a14}
 .tnote{font-size:15px;color:#d8c5ca;margin:14px 0 6px;max-width:70ch}
 .tnote .gold{color:#f2c14e}.tnote .silv{color:#d9dde3}
+.panel .setg{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px dashed #5a2a33}
+.panel .setg .lbl{font-size:17px;color:#f2c14e}
+@media(max-width:760px){.panel .setg{flex-direction:column;align-items:stretch;gap:6px}}
+.tset2{margin-bottom:14px}.tset2>.tsl{display:block;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:15px;color:#f2c14e;margin:4px 0 6px;letter-spacing:.03em}
 .tg{margin-top:14px}
 .tg h4{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:15px;color:#ff9aa8;margin:0 0 6px;display:flex;align-items:center;gap:8px}
 .tlist{display:flex;flex-wrap:wrap;gap:6px 8px}
@@ -507,6 +511,14 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
 
 <section id="practice" aria-label="Practice questions">
  <div class="panel">
+  <div class="grp setg">
+   <span class="lbl" id="l-set">Question set</span>
+   <div class="seg" role="group" aria-labelledby="l-set">
+    <button data-qs="1" aria-pressed="true">Set 1</button>
+    <button data-qs="2" aria-pressed="false">Set 2</button>
+    <button data-qs="all" aria-pressed="false">Both</button>
+   </div>
+  </div>
   <div class="grp catg">
    <details class="cats" id="catbox">
     <summary><span class="ttl">Topics</span><span class="csum" id="csum">All topics</span><span class="cta" id="cta">Choose topics</span></summary>
@@ -517,7 +529,7 @@ html body.dopen main.wrap .panel>.grp{grid-column:1/-1!important}
   <div class="grp catg progg">
    <details class="cats tro" id="trobox">
     <summary><span class="ttl">Trophies &amp; saving</span><span class="csum" id="tsum">0 trophies</span><span class="cta" id="tcta">Open</span></summary>
-    <p class="tnote">Score 80% or more on a topic in a round to earn <b class="silv">silver</b>, 100% for <b class="gold">gold</b>. A topic counts once a round has at least 5 of its questions (or all of them, for small topics); a group needs at least 10.</p>
+    <p class="tnote">Score 80% or more on a topic in a round to earn <b class="silv">silver</b>, 100% for <b class="gold">gold</b>. A topic counts once a round has at least 5 of its questions (or all of them, for small topics); a group needs at least 10. Set 1 and Set 2 each have their own trophies; a round mixing both sets (choose Both) earns the combined ones.</p>
     <div id="tcase"></div>
     <div class="savebox">
      <p class="tnote"><b>Save your progress</b> (missed and flagged questions, trophies, stats, avatar, topic picks and any round in progress). There's no login, so the save travels as a link you can email to yourself and open on any device.</p>
@@ -1157,6 +1169,7 @@ Wild/dangerous animal: strict liability, but only for the kind of harm it's know
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtxt"><div class="mbox"><p id="mtxt">This will end your current quiz and start a new one. Are you sure?</p><div class="mbtns"><button class="btn ghost" id="mno">Keep going</button><button class="btn" id="myes">Start new quiz</button></div></div></div>
 
 <script src="questions.js"></script>
+<script src="questions2.js"></script>
 <script src="avatars.js"></script>
 <script>
 {
@@ -1183,7 +1196,7 @@ const catOf=q=>q.c||CAT_OF[q.t];
 let csel=(()=>{try{const a=JSON.parse(localStorage.getItem('torts-cats')||'null');if(Array.isArray(a))return new Set(a.filter(c=>ALLC.includes(c)))}catch(e){}return new Set(ALLC)})();
 const saveC=()=>{try{localStorage.setItem('torts-cats',JSON.stringify([...csel]))}catch(e){}};
 let showCat=(()=>{try{return localStorage.getItem('torts-showcat')==='1'}catch(e){return false}})();
-let dsel='any',tlim='none',limitMs=0,RES=null,QT=[],NUDGED=[],qT0=0,qArm=-1,nudgeT=null,LS=[],H=[],P=[],X=[],topic='all',deck=[],ans=[],cur=0,mode='go',done=false,review=false,t0=0,tick=null,elapsed=0,acc=0,paused=false,timedOut=false;
+let qset=(()=>{try{const v=localStorage.getItem('torts-set');return v==='2'||v==='all'?v:'1'}catch(e){return '1'}})(),dsel='any',tlim='none',limitMs=0,RES=null,QT=[],NUDGED=[],qT0=0,qArm=-1,nudgeT=null,LS=[],H=[],P=[],X=[],topic='all',deck=[],ans=[],cur=0,mode='go',done=false,review=false,t0=0,tick=null,elapsed=0,acc=0,paused=false,timedOut=false;
 
 /* characters */
 const LINES={ok:['Sustained!','Correct. The court is satisfied.','Well argued, counsel.','Precisely right.','The record supports you.'],no:['Overruled!','Objection noted. You are mistaken.','Counsel, check your outline.','That will not stand.','Hmph. Try again.'],blank:['No answer? The court is not amused.']};
@@ -1206,20 +1219,21 @@ function pause(){if(!tick)return;$('#ptxt').textContent='The timer is stopped an
 function resume(){if(!paused)return;sfx('resume');paused=false;t0=Date.now();tick=setInterval(drawT,250);$('#paused').hidden=true;$('#pause').hidden=false;drawT();armNudge()}
 
 const inExam=q=>true;
-const inPool=(q,n)=>(dsel==='any'||q.d===dsel)&&inExam(q)&&csel.has(catOf(q))&&(topic==='miss'?missed.has(ID[n]):topic==='flag'?flags.has(ID[n]):true);
+const inSet=q=>qset==='all'||String(q.s||1)===qset;
+const inPool=(q,n)=>(dsel==='any'||q.d===dsel)&&inExam(q)&&csel.has(catOf(q))&&(topic==='miss'||topic==='flag'||inSet(q))&&(topic==='miss'?missed.has(ID[n]):topic==='flag'?flags.has(ID[n]):true);
 const revealed=k=>done||(mode==='go'&&ans[k]!=null);
 const nRight=()=>deck.reduce((c,n,k)=>c+(ans[k]===Q[n].a?1:0),0);
 const nAns=()=>ans.filter(x=>x!=null).length;
-function drawCats(){const d=q=>(dsel==='any'||q.d===dsel)&&inExam(q);const n={};Q.forEach(q=>{if(d(q)){const c=catOf(q);n[c]=(n[c]||0)+1}});$('#cats').innerHTML=CATS.map(([g,cs],gi)=>`<div class="cg"><button class="cgl" data-g="${gi}">${esc(g)}</button><div class="chips">${cs.map(([c])=>`<button data-c="${esc(c)}" aria-pressed="${csel.has(c)}" ${n[c]?'':'disabled'}><span>${esc(c)}</span><span class="n">${n[c]||0}</span></button>`).join('')}</div></div>`).join('');const k=ALLC.filter(c=>csel.has(c)).length;$('#csum').textContent=k===ALLC.length?'All topics':k?`${k} of ${ALLC.length} topics`:'No topics selected';$('#cats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>changeCats(()=>{const c=b.dataset.c;csel.has(c)?csel.delete(c):csel.add(c)}));$('#cats').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>changeCats(()=>{const cs=CATS[+b.dataset.g][1].map(x=>x[0]);const on=cs.every(c=>csel.has(c));cs.forEach(c=>on?csel.delete(c):csel.add(c))}))}
+function drawCats(){const d=q=>(dsel==='any'||q.d===dsel)&&inExam(q)&&inSet(q);const n={};Q.forEach(q=>{if(d(q)){const c=catOf(q);n[c]=(n[c]||0)+1}});$('#cats').innerHTML=CATS.map(([g,cs],gi)=>`<div class="cg"><button class="cgl" data-g="${gi}">${esc(g)}</button><div class="chips">${cs.map(([c])=>`<button data-c="${esc(c)}" aria-pressed="${csel.has(c)}" ${n[c]?'':'disabled'}><span>${esc(c)}</span><span class="n">${n[c]||0}</span></button>`).join('')}</div></div>`).join('');const k=ALLC.filter(c=>csel.has(c)).length;$('#csum').textContent=k===ALLC.length?'All topics':k?`${k} of ${ALLC.length} topics`:'No topics selected';$('#cats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>changeCats(()=>{const c=b.dataset.c;csel.has(c)?csel.delete(c):csel.add(c)}));$('#cats').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>changeCats(()=>{const cs=CATS[+b.dataset.g][1].map(x=>x[0]);const on=cs.every(c=>csel.has(c));cs.forEach(c=>on?csel.delete(c):csel.add(c))}))}
 function changeCats(f){sfx('select');const apply=()=>{f();saveC();counts()};live()?guard(apply):(apply(),ready())}
-function counts(){drawCats();const d=q=>(dsel==='any'||q.d===dsel)&&csel.has(catOf(q));$('#n-all').textContent=Q.filter(d).length}
+function counts(){drawCats();const d=q=>(dsel==='any'||q.d===dsel)&&csel.has(catOf(q))&&inSet(q);$('#n-all').textContent=Q.filter(d).length}
 function limitText(n){return tlim==='per'?` You have ${n} minute${n>1?'s':''}, one per question.`:tlim==='custom'?` You have ${+$('#mins').value||0} minutes.`:' The timer counts up from when you press Start.'}
 
 function ready(){
  disarm();stopT();try{localStorage.removeItem('torts-session')}catch(e){}acc=0;limitMs=0;deck=[];ans=[];done=false;review=false;timedOut=false;$('#timer').textContent='0:00';$('#timer').classList.remove('low');$('#score').innerHTML='';$('#meter').style.width='0';$('#grid').innerHTML='';$('#start').textContent='Start';counts();
  const n=Math.min(Q.filter(inPool).length,+$('#len').value);
  const empty=({miss:'No missed questions yet. Nice.',flag:'No flagged questions yet.'}[topic]||'No questions here.')+(dsel!=='any'?` (Difficulty is set to ${DIFF[dsel]}.)`:'')+(csel.size<ALLC.length?' Try selecting more topics.':'');
- $('#q').innerHTML=n?`<div class="ready"><p>${n} question${n>1?'s':''}, graded ${mode==='go'?'as you go':'all at the end'}.${limitText(n)}</p><button class="btn" id="go">Start</button>${FS_OK?'<button class="link fslink" id="fs">Start in full screen</button>':''}</div>`:`<div class="ready"><p>${empty}</p></div>`;
+ $('#q').innerHTML=n?`<div class="ready"><p>${n} question${n>1?'s':''}${topic==='miss'||topic==='flag'?'':qset==='all'?' from both sets':' from Set '+qset}, graded ${mode==='go'?'as you go':'all at the end'}.${limitText(n)}</p><button class="btn" id="go">Start</button>${FS_OK?'<button class="link fslink" id="fs">Start in full screen</button>':''}</div>`:`<div class="ready"><p>${empty}</p></div>`;
  $('#go')?.addEventListener('click',begin);
  $('#fs')?.addEventListener('click',e=>{e.stopPropagation();toggleFS();begin()});
 }
@@ -1321,7 +1335,9 @@ const setMode=c=>{mode=c.dataset.m;document.querySelectorAll('[data-m]').forEach
 const setDiff=c=>{dsel=c.dataset.dd;document.querySelectorAll('[data-dd]').forEach(x=>x.setAttribute('aria-pressed',x===c))};
 const setLim=c=>{tlim=c.dataset.tl;document.querySelectorAll('[data-tl]').forEach(x=>x.setAttribute('aria-pressed',x===c));$('#limwrap').hidden=tlim!=='custom'};
 const wire=(sel,set)=>document.querySelectorAll(sel).forEach(c=>c.onclick=()=>{if(c.getAttribute('aria-pressed')==='true'&&live())return;sfx('select');live()?guard(()=>set(c)):(set(c),ready());if(c.dataset.tl==='custom'&&!live())$('#mins').focus()});
-wire('.seg [data-t]',setTopic);wire('[data-dd]',setDiff);wire('[data-m]',setMode);wire('[data-tl]',setLim);
+const setSet=c=>{qset=c.dataset.qs;try{localStorage.setItem('torts-set',qset)}catch(e){};document.querySelectorAll('[data-qs]').forEach(x=>x.setAttribute('aria-pressed',x===c));counts()};
+document.querySelectorAll('[data-qs]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.qs===qset));
+wire('[data-qs]',setSet);wire('.seg [data-t]',setTopic);wire('[data-dd]',setDiff);wire('[data-m]',setMode);wire('[data-tl]',setLim);
 $('#mins').oninput=()=>{if(!live())ready()};
 $('#len').onchange=()=>{if(live())guard(()=>{lenPrev=$('#len').value},()=>{$('#len').value=lenPrev});else{lenPrev=$('#len').value;ready()}};
 $('#catbox').addEventListener('toggle',()=>{$('#cta').textContent=$('#catbox').open?'Done':'Choose topics'});
@@ -1395,29 +1411,31 @@ drawMute();
 
 /* trophies: 80% = silver, 100% = gold, per topic and per group */
 const CUP='<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v3h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h3v3H8v-3h3v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3V2zm0 5H5v1a3 3 0 0 0 1.6 2.6A6 6 0 0 1 6 8V7zm12 0v1a6 6 0 0 1-.6 2.6A3 3 0 0 0 19 8V7h-1z"/></svg>';
-let TRO=(()=>{try{const o=JSON.parse(localStorage.getItem('torts-trophies')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}})();
+let TRO=(()=>{try{const o=JSON.parse(localStorage.getItem('torts-trophies')||'{}');if(!o||typeof o!=='object')return {};const m={};for(const k in o)m[/^(1|2|both):/.test(k)?k:'1:'+k]=o[k];return m}catch(e){return {}}})();
+const TSETS=[['1','Set 1'],['2','Set 2'],['both','Both sets combined']];
 const saveTro=()=>{try{localStorage.setItem('torts-trophies',JSON.stringify(TRO))}catch(e){}};
 const GROUP_OF={};CATS.forEach(([g,cs])=>cs.forEach(([c])=>GROUP_OF[c]=g));
-const CAT_TOTAL={},GROUP_TOTAL={};Q.forEach(q=>{const c=catOf(q);CAT_TOTAL[c]=(CAT_TOTAL[c]||0)+1;GROUP_TOTAL[GROUP_OF[c]]=(GROUP_TOTAL[GROUP_OF[c]]||0)+1});
+const CAT_TOTAL={},GROUP_TOTAL={};Q.forEach(q=>{const c=catOf(q),g=GROUP_OF[c];[String(q.s||1),'both'].forEach(sk=>{CAT_TOTAL[sk+':'+c]=(CAT_TOTAL[sk+':'+c]||0)+1;GROUP_TOTAL[sk+':'+g]=(GROUP_TOTAL[sk+':'+g]||0)+1})});
 let NEWT=[];
 function awardTrophies(){
  NEWT=[];const c={},g={};
  deck.forEach((n,k)=>{const q=Q[n],ct=catOf(q),gr=GROUP_OF[ct],ok=ans[k]===q.a?1:0;(c[ct]=c[ct]||[0,0]);c[ct][0]+=ok;c[ct][1]++;(g[gr]=g[gr]||[0,0]);g[gr][0]+=ok;g[gr][1]++});
  const rank={silver:1,gold:2};
- const tryAward=(key,label,[r,n],need)=>{if(n<need)return;const p=r/n,lv=p===1?'gold':p>=.8?'silver':null;if(!lv)return;const old=TRO[key];if(!old||rank[lv]>rank[old.l]){TRO[key]={l:lv,d:Date.now()};NEWT.push({key,label,l:lv,r,n})}};
- for(const ct in c)tryAward('c:'+ct,ct,c[ct],Math.min(5,CAT_TOTAL[ct]));
- for(const gr in g)tryAward('g:'+gr,gr,g[gr],Math.min(10,GROUP_TOTAL[gr]));
+ const ss=new Set(deck.map(n=>String(Q[n].s||1))),sk=ss.size>1?'both':[...ss][0],sl=sk==='both'?'Both sets':'Set '+sk;
+ const tryAward=(key0,label0,[r,n],need)=>{const key=sk+':'+key0,label=sl+': '+label0;if(n<need)return;const p=r/n,lv=p===1?'gold':p>=.8?'silver':null;if(!lv)return;const old=TRO[key];if(!old||rank[lv]>rank[old.l]){TRO[key]={l:lv,d:Date.now()};NEWT.push({key,label,l:lv,r,n})}};
+ for(const ct in c)tryAward('c:'+ct,ct,c[ct],Math.min(5,CAT_TOTAL[sk+':'+ct]||5));
+ for(const gr in g)tryAward('g:'+gr,gr,g[gr],Math.min(10,GROUP_TOTAL[sk+':'+gr]||10));
  saveTro();drawTro();
 }
 function drawTro(){
  const tr=(key,label)=>{const t=TRO[key];return `<span class="tr ${t?t.l:''}" title="${t?(t.l==='gold'?'Gold: 100%':'Silver: 80%+'):'Not earned yet'}">${CUP}<span>${esc(label)}</span></span>`};
- $('#tcase').innerHTML=CATS.map(([g,cs])=>{const t=TRO['g:'+g];return `<div class="tg"><h4><span class="tr ${t?t.l:''}" style="border:0;padding:0;transform:none">${CUP}</span>${esc(g)}</h4><div class="tlist">${cs.map(([c])=>tr('c:'+c,c)).join('')}</div></div>`}).join('');
+ $('#tcase').innerHTML=TSETS.map(([sk,sl])=>`<div class="tset2"><span class="tsl">${sl}</span>${CATS.map(([g,cs])=>{const t=TRO[sk+':g:'+g];return `<div class="tg"><h4><span class="tr ${t?t.l:''}" style="border:0;padding:0;transform:none">${CUP}</span>${esc(g)}</h4><div class="tlist">${cs.map(([c])=>tr(sk+':c:'+c,c)).join('')}</div></div>`}).join('')}</div>`).join('');
  const vals=Object.values(TRO),gold=vals.filter(t=>t.l==='gold').length,sil=vals.length-gold;
  $('#tsum').textContent=vals.length?`${gold} gold · ${sil} silver`:'0 trophies';
 }
 
 /* save travels as a link: compressed, base64url, in the hash */
-const SAVE_KEYS=['torts-spot','torts-missed','torts-flags','torts-trophies','torts-cats','torts-showcat','torts-session','torts-stats','torts-avatar','torts-name'];
+const SAVE_KEYS=['torts-set','torts-spot','torts-missed','torts-flags','torts-trophies','torts-cats','torts-showcat','torts-session','torts-stats','torts-avatar','torts-name'];
 const b64u=u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function pack(o){const bytes=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream==='function'){const cs=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}return 'j'+b64u(bytes)}
